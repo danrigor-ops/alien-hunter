@@ -94,19 +94,19 @@ func apply_hidden_visual() -> void:
 	shadow.modulate.a = 0.4 if reveal_cloak else 0.15
 
 func decloak_fx() -> void:
-	FX.burst(fx_layer, position + Vector2(0, -40), Pal.CYAN, 16, 120)
+	FX.burst(fx_layer, position + Vector2(0, -40) * S, Pal.CYAN, 16, 120)
 
 func warn_at() -> Vector2:
-	return position + Vector2(20 * facing, -98)
+	return position + Vector2(20 * facing, -98) * S
 
 func hunter_behind(h: Hunter) -> bool:
-	return h.position.y < position.y - 4 and h.position.y > position.y - 100 and absf(h.position.x - (position.x - 10 * facing)) < 70
+	return h.position.y < position.y - 4 * S and h.position.y > position.y - 100 * S and absf(h.position.x - (position.x - 10 * S * facing)) < 70 * S
 
 func show_part_broken(id: String) -> void:
 	match id:
 		"crest":
 			_swap(crest, "hx-crest-broken")
-			FX.burst(fx_layer, position + Vector2(22 * facing, -80), Color("#7ff8ea"), 24, 160)
+			FX.burst(fx_layer, position + Vector2(22 * facing, -80) * S, Color("#7ff8ea"), 24, 160)
 			_react("react_crest")
 		"scythe_r", "scythe_l":
 			var far := id == "scythe_l"
@@ -114,16 +114,29 @@ func show_part_broken(id: String) -> void:
 			_swap(img, "hx-blade-stump-far" if far else "hx-blade-stump")
 			img.rotation = 0
 			var r: Dictionary = AlienState.part_def(def, id)["region"]
-			var at := position + Vector2(float(r["x"]) * facing, float(r["y"]))
+			var at := position + Vector2(float(r["x"]) * facing, float(r["y"])) * S
 			FX.burst(fx_layer, at, Pal.LIME, 24, 160)
 			_drop_scythe(at, far)
 			_react("react_sever")
 		"plating":
 			_swap(plating, "hx-plating-broken")
-			var at := position + Vector2(PLATING_ANCHOR.x * facing, PLATING_ANCHOR.y)
+			var at := position + Vector2(PLATING_ANCHOR.x * facing, PLATING_ANCHOR.y) * S
 			FX.burst(fx_layer, at, Color("#7fb8bc"), 20, 150)
 			FX.burst(fx_layer, at, Pal.MAGENTA, 10, 90)
 			_react("plating_broken")
+		"legs":
+			# Placeholder: cracked plates over the hind legs, a dust burst, and it drops low (topple).
+			var cracked := _part("hx-plating-broken", Vector2(-30, -6), Vector2(15, 12))
+			cracked.scale = Vector2(0.8, 0.6)
+			var at := position + Vector2(-30 * facing, -8) * S
+			FX.burst(fx_layer, at, Color("#7fb8bc"), 22, 150)
+			FX.ring(fx_layer, position, Pal.AMBER, 30 * S, 600)
+			Shake.add(5.0, 0.5)
+			var tw := create_tween()
+			tw.tween_property(rig, "rotation", 0.18 * facing, 0.25).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+			tw.tween_interval(2.0)
+			tw.tween_property(rig, "rotation", 0.0, 0.35)
+			_react("stagger")
 	crest.scale = Vector2.ONE
 
 ## The severed scythe spins off and lands on the floor, where it stays.
@@ -132,8 +145,9 @@ func _drop_scythe(at: Vector2, far: bool) -> void:
 	s.texture = Art.tex("hx-blade-severed-far" if far else "hx-blade-severed")
 	s.position = at
 	s.flip_h = facing < 0
+	s.scale = Vector2(S, S)
 	world.entities.add_child(s)
-	var drop := Vector2(at.x + 30 * facing, position.y + (8 if far else 14))
+	var drop := Vector2(at.x + 30 * S * facing, position.y + (8 if far else 14) * S)
 	var tw := s.create_tween().set_parallel(true)
 	tw.tween_property(s, "position:x", drop.x, 0.55)
 	tw.tween_property(s, "position:y", drop.y, 0.55).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
@@ -165,6 +179,7 @@ func on_death() -> void:
 func move_options(dist: float) -> Array:
 	var m: Dictionary = def["moves"]
 	var opts := []
+	dist /= S  # distances below are for a size-1 Hexstalker
 	if dist < 78:
 		opts.append_array(_slash_options())
 	if m.has("surge") and surge_cd <= 0 and rings.is_empty() and dist < 170:
@@ -204,10 +219,10 @@ func _arm_rest(img: Sprite2D) -> float:
 ## Reach and half-angle of each scythe attack's wedge. The left chop is longer and narrower.
 func _wedge(id: String) -> Vector2:
 	if id == "slashL":
-		return Vector2(76, 0.55)
+		return Vector2(76 * S, 0.55)
 	if id == "weakSlash":
-		return Vector2(60, 0.95)
-	return Vector2(82, 0.95)
+		return Vector2(60 * S, 0.95)
+	return Vector2(82 * S, 0.95)
 
 func aim_for(mv: Dictionary, h: Hunter) -> float:
 	var a := (h.position - position).angle()
@@ -217,7 +232,7 @@ func aim_for(mv: Dictionary, h: Hunter) -> float:
 	return base + clampf(wrapf(a - base, -PI, PI), -1.1, 1.1)
 
 func _wedge_center() -> Vector2:
-	return position + Vector2(cos(aim), sin(aim)) * 6
+	return position + Vector2(cos(aim), sin(aim)) * 6 * S
 
 func draw_telegraph(mv: Dictionary, k: float, _h: Hunter) -> void:
 	var id: String = mv["id"]
@@ -232,8 +247,8 @@ func draw_telegraph(mv: Dictionary, k: float, _h: Hunter) -> void:
 			tele.add(["line", c, c + Vector2(cos(aim), sin(aim)) * w.x, Color(Pal.AMBER, 0.5 + 0.5 * k), 2.0])
 	elif id == "lunge":
 		rig.scale = Vector2(facing, 1 - 0.08 * k)
-		var L := 170.0
-		var W := 30.0
+		var L := 170.0 * S
+		var W := 30.0 * S
 		var u := Vector2(cos(aim), sin(aim))
 		var n := Vector2(-u.y, u.x) * W / 2
 		var quad := func(len: float) -> PackedVector2Array:
@@ -246,17 +261,17 @@ func draw_telegraph(mv: Dictionary, k: float, _h: Hunter) -> void:
 		outline.append(outline[0])
 		tele.add(["polyline", outline, Color(Pal.AMBER, 0.9), 1.0])
 		for i in range(1, 5):
-			var d := fmod(i * 40 + ai_ms * 0.12, L)
+			var d := fmod(i * 40 * S + ai_ms * 0.12 * S, L)
 			var p := position + u * d
-			tele.add(["polyline", PackedVector2Array([p + n * 0.6 - u * 6, p, p - n * 0.6 - u * 6]), Color(Pal.AMBER, 0.8), 2.0])
+			tele.add(["polyline", PackedVector2Array([p + n * 0.6 - u * 6 * S, p, p - n * 0.6 - u * 6 * S]), Color(Pal.AMBER, 0.8), 2.0])
 	elif id == "crestPulse":
 		crest.scale = Vector2.ONE * (1 + 0.25 * k)
 		tele.clear()
 		for i in range(0, 24, 2):
 			var a0 := float(i) / 24 * TAU + ai_ms / 400.0
 			var a1 := float(i + 1) / 24 * TAU + ai_ms / 400.0
-			tele.add(["line", position + Vector2(cos(a0) * 96, sin(a0) * 53), position + Vector2(cos(a1) * 96, sin(a1) * 53), Color(Pal.MAGENTA, 0.9), 1.0])
-		tele.add(["ellipse", position, 96 * k, 53 * k, Color(Pal.MAGENTA, 0.1 + 0.2 * k), 1.0, true])
+			tele.add(["line", position + Vector2(cos(a0) * 96, sin(a0) * 53) * S, position + Vector2(cos(a1) * 96, sin(a1) * 53) * S, Color(Pal.MAGENTA, 0.9), 1.0])
+		tele.add(["ellipse", position, 96 * k * S, 53 * k * S, Color(Pal.MAGENTA, 0.1 + 0.2 * k), 1.0, true])
 	elif id == "cloak":
 		rig.modulate.a = 1 - k * (1 - CLOAK_ALPHA)
 	elif id == "surge":
@@ -264,8 +279,8 @@ func draw_telegraph(mv: Dictionary, k: float, _h: Hunter) -> void:
 		tele.clear()
 		for i in 3:
 			var r := fmod(ai_ms / 6 + i * 22, 66) + 10
-			tele.add(["ellipse", position, r, r * 0.55, Color(Pal.VIOLET, 0.8 * (1 - r / 76)), 2.0])
-		tele.add(["ellipse", position, 20 * k, 11 * k, Color(Pal.MAGENTA, 0.1 + 0.25 * k), 1.0, true])
+			tele.add(["ellipse", position, r * S, r * 0.55 * S, Color(Pal.VIOLET, 0.8 * (1 - r / 76)), 2.0])
+		tele.add(["ellipse", position, 20 * k * S, 11 * k * S, Color(Pal.MAGENTA, 0.1 + 0.25 * k), 1.0, true])
 
 func on_telegraph_start(_mv: Dictionary, _h: Hunter) -> void:
 	chained = chaining
@@ -289,7 +304,7 @@ func on_active_start(mv: Dictionary, h: Hunter) -> void:
 		cloaked = true
 		apply_hidden_visual()
 		var side := 1.0 if h.position.x > position.x else -1.0
-		cloak_target = Vector2(h.position.x + side * 60, h.position.y - 20 + floor(rng.next() * 41))
+		cloak_target = Vector2(h.position.x + side * 60 * S, h.position.y + (-20 + floor(rng.next() * 41)) * S)
 
 func active_step(mv: Dictionary, k: float, h: Hunter, _ms: float) -> Dictionary:
 	var id: String = mv["id"]
@@ -312,7 +327,7 @@ func active_step(mv: Dictionary, k: float, h: Hunter, _ms: float) -> Dictionary:
 		rig.scale = Vector2(facing, 1)
 		blade.rotation = 0.5
 		tele.clear()
-		if h.position.distance_to(position) < 30:
+		if h.position.distance_to(position) < 30 * S:
 			strike(h, float(mv["damage"]))
 		if k >= 1 and is_alpha and not chained and h.state != "down":
 			chaining = true
@@ -320,14 +335,14 @@ func active_step(mv: Dictionary, k: float, h: Hunter, _ms: float) -> Dictionary:
 			nxt["telegraphMs"] = 450
 			start_move(nxt, h)
 			return still()
-		return {"v": Vector2(cos(aim), sin(aim)) * 310, "walking": false}
+		return {"v": Vector2(cos(aim), sin(aim)) * 310 * S, "walking": false}
 	elif id == "crestPulse":
-		var r := 96 * k
+		var r := 96 * k * S
 		tele.clear()
 		tele.add(["ellipse", position, r, r * 0.55, Color(Pal.MAGENTA, 1 - k * 0.5), 3.0])
 		tele.add(["ellipse", position, r - 2, r * 0.55 - 1, Color(1, 1, 1, 0.8), 1.0])
 		var hd := Vector2(h.position.x - position.x, (h.position.y - position.y) / 0.55).length()
-		if absf(hd - r) < 12:
+		if absf(hd - r) < 12 * S:
 			strike(h, float(mv["damage"]))
 	elif id == "cloak":
 		var td := cloak_target - position
@@ -340,7 +355,7 @@ func active_step(mv: Dictionary, k: float, h: Hunter, _ms: float) -> Dictionary:
 			start_move(slash, h)
 			cloak_cooldown = 7000
 			return still()
-		return {"v": steer_to(cloak_target, 130), "walking": true}
+		return {"v": steer_to(cloak_target, 130 * sqrt(S)), "walking": true}
 	return still()
 
 func on_active_end(_mv: Dictionary) -> void:
@@ -382,13 +397,13 @@ func _update_rings(ms: float, h: Hunter) -> void:
 		if r["delay"] > 0:
 			r["delay"] -= ms
 			continue
-		r["r"] += SURGE_SPEED * ms / 1000.0
-		var fade: float = 1.0 - r["r"] / SURGE_MAX
+		r["r"] += SURGE_SPEED * S * ms / 1000.0
+		var fade: float = 1.0 - r["r"] / (SURGE_MAX * S)
 		ring_tele.add(["ellipse", r["c"], r["r"], r["r"] * 0.55, Color(Pal.VIOLET, 0.9 * fade), 4.0])
 		var hd := Vector2(h.position.x - r["c"].x, (h.position.y - r["c"].y) / 0.55).length()
 		if not r["hit"] and absf(hd - r["r"]) < 8 and hurt_by(h, dmg, r["c"]):
 			r["hit"] = true
-	rings = rings.filter(func(r): return r["r"] < SURGE_MAX)
+	rings = rings.filter(func(r): return r["r"] < SURGE_MAX * S)
 
 func on_park() -> void:
 	rings.clear()
@@ -410,7 +425,7 @@ func animate(walking: bool, ms: float) -> void:
 		ripple_ms -= ms
 		if cloaked and ripple_ms <= 0:
 			ripple_ms = 260
-			FX.ring(fx_layer, position + Vector2(randf_range(-30, 30), 0), Pal.CYAN, 10, 500)
+			FX.ring(fx_layer, position + Vector2(randf_range(-30, 30) * S, 0), Pal.CYAN, 10, 500)
 	else:
 		_swap(body_img, "hx-body-%s0" % rage)
 	# Crest glow: a slow pulse, brighter while it charges a crest move or is enraged.

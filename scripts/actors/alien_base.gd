@@ -21,6 +21,11 @@ var state: Dictionary
 var world: TileWorld
 var fx_layer: Node
 var rig: Node2D
+## Size: species base scale (aliens.json "sizeScale") x this hunt's roll (AlienSize). The rig and its
+## hurtboxes sit under `sizer`, so they grow together; gameplay distances multiply by S.
+var S := 1.0
+var size_mult := 1.0
+var sizer: Node2D
 var shadow: Sprite2D
 var tele: TeleDraw
 var warn: Label
@@ -76,21 +81,26 @@ func setup(d: Dictionary, w: TileWorld, fx_parent: Node, seed_rng: Rng.Mulberry3
 	collision_layer = 4
 	collision_mask = 1
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	var fp: Dictionary = d["footprint"]
+	S = float(d.get("sizeScale", 1.0)) * size_mult
+	var fp := footprint()
 	var cs := CollisionShape2D.new()
 	var rs := RectangleShape2D.new()
-	rs.size = Vector2(float(fp["w"]), float(fp["h"]))
+	rs.size = fp
 	cs.shape = rs
-	cs.position = Vector2(0, -float(fp["h"]) / 2.0)
+	cs.position = Vector2(0, -fp.y / 2.0)
 	add_child(cs)
+	sizer = Node2D.new()
+	sizer.name = "Size"
+	sizer.scale = Vector2(S, S)
+	add_child(sizer)
 	shadow = Sprite2D.new()
 	shadow.texture = HunterVisual._shadow_tex()
-	shadow.scale = Vector2(float(fp["w"]) / 22.0, float(fp["h"]) / 7.0)
+	shadow.scale = Vector2(float(d["footprint"]["w"]) / 22.0, float(d["footprint"]["h"]) / 7.0)
 	shadow.z_index = -1
-	add_child(shadow)
+	sizer.add_child(shadow)
 	rig = Node2D.new()
 	rig.name = "Rig"
-	add_child(rig)
+	sizer.add_child(rig)
 	build_sprites()
 	for p in d["parts"]:
 		_add_hurtbox(p["id"], p["region"], Color(Pal.AMBER, 0.9))
@@ -107,6 +117,10 @@ func setup(d: Dictionary, w: TileWorld, fx_parent: Node, seed_rng: Rng.Mulberry3
 	fx_parent.add_child(warn)
 	rig.scale.x = facing
 	apply_hidden_visual()
+
+## Collision footprint in world pixels (grows with size).
+func footprint() -> Vector2:
+	return Vector2(float(def["footprint"]["w"]), float(def["footprint"]["h"])) * S
 
 func _add_hurtbox(id: String, r: Dictionary, col: Color) -> void:
 	var hb := Hurtbox.new()
@@ -131,10 +145,10 @@ func show_part_broken(_id: String) -> void: pass
 func animate(_walking: bool, _ms: float) -> void: pass
 func tick(_ms: float, _h: Hunter) -> void: pass
 func aim_for(_mv: Dictionary, h: Hunter) -> float: return (h.position - position).angle()
-func warn_at() -> Vector2: return position + Vector2(0, -60)
+func warn_at() -> Vector2: return position + Vector2(0, -60) * S
 func hunter_behind(h: Hunter) -> bool:
-	return h.position.y < position.y - 2 and h.position.y > position.y - 60 and absf(h.position.x - position.x) < 40
-func decloak_fx() -> void: FX.burst(fx_layer, position + Vector2(0, -20), Pal.CYAN, 14, 110)
+	return h.position.y < position.y - 2 and h.position.y > position.y - 60 * S and absf(h.position.x - position.x) < 40 * S
+func decloak_fx() -> void: FX.burst(fx_layer, position + Vector2(0, -20) * S, Pal.CYAN, 14, 110)
 func on_enraged() -> void: pass
 func on_retreat_start() -> void: pass
 func on_park() -> void: pass
@@ -173,7 +187,7 @@ func regions() -> Array:
 				continue
 		elif not AlienState.is_zone_exposed(def, state, id):
 			continue
-		out.append({"id": id, "x": hb.global_position.x, "y": hb.global_position.y, "r": hb.radius})
+		out.append({"id": id, "x": hb.global_position.x, "y": hb.global_position.y, "r": hb.radius * S})
 	return out
 
 ## Parts first when overlapping; the nearest centre wins.
@@ -251,8 +265,11 @@ func _break_part(id: String) -> void:
 	for m in AlienState.part_def(def, id).get("onBreakDisableMoves", []):
 		disabled_moves[m] = true
 	show_part_broken(id)
+	var pd := AlienState.part_def(def, id)
+	power["speed"] = float(power["speed"]) * float(pd.get("breakSlow", 1.0))
 	if ai != "retreat" and ai != "rest" and ai != "trapped":
 		_set_ai("stagger")
+		stagger_for = float(pd.get("toppleMs", 0))  # legs: a long topple instead of a short flinch
 		move = {}
 		tele.clear()
 		warn.visible = false
@@ -412,11 +429,11 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 	var dist := delta.length()
 	var speed_mul: float = (enraged_speed_mul if enraged else 1.0) * (float(Content.environment.get("SCALD_SPEED", 0.6)) if slow_ms > 0 else 1.0) * power["speed"]
 	var tele_mul := enraged_tele_mul if enraged else 1.0
-	var spd := float(def["speed"])
+	var spd := float(def["speed"]) * sqrt(S)  # bigger strides, but not fully proportional
 	var m := still()
 	match ai:
 		"hidden":
-			if dist < reveal_dist:
+			if dist < reveal_dist * S:
 				reveal()
 		"reveal":
 			face_to(delta.x)
@@ -429,7 +446,7 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 				if not mv.is_empty():
 					start_move(mv, h)
 			if ai == "pursue" and h.state != "down":
-				var want := float(def["keepDistance"])
+				var want := float(def["keepDistance"]) * S
 				if dist > want + approach_slack:
 					m = {"v": steer_to(h.position, spd * speed_mul), "walking": true}
 				elif backs_off and dist < want - 24:
@@ -483,7 +500,7 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 				returned.emit()
 		"trapped":
 			rig.position.x = sin(ai_ms / 25.0) * 1.2
-			var r := float(def["footprint"]["w"]) * 0.75
+			var r := footprint().x * 0.75
 			tele.clear().add(["ellipse", position, r, r * 0.4, Color(Pal.CYAN, 0.5 + 0.4 * sin(ai_ms / 70.0)), 2.0])
 			if ai_ms >= trap_ms:
 				tele.clear()
@@ -525,6 +542,7 @@ func wedge_telegraph(c: Vector2, radius: float, half: float, k: float) -> void:
 	tele.add(["slice_outline", c, radius, aim - half, aim + half, Color(Pal.AMBER, 0.9), 1.0])
 
 func in_wedge(h: Hunter, c: Vector2, radius: float, half: float, close := 14.0) -> bool:
+	close *= S
 	var d := h.position.distance_to(c)
 	if d > radius:
 		return false

@@ -3,11 +3,11 @@ extends Node
 ## Saves are JSON in user://, written to a temp file and renamed so a crash never leaves half a save.
 
 const SAVE_VERSION := 17
-const CONTENT_VERSION := "0.41.0-godot"
+const CONTENT_VERSION := "0.42.0-godot"
 const SAVE_PATH := "user://alien_hunter_save.json"
 const OPTIONS_PATH := "user://alien_hunter_options.json"
 const MAX_MEDGELS := 3
-const VERSION_LABEL := "v0.41.0 Godot port"
+const VERSION_LABEL := "v0.42.0 Godot port"
 
 var save: Dictionary = {}
 var options := {"screenShake": true, "showHitboxes": false, "tips": true, "reduceFlash": false}
@@ -36,7 +36,7 @@ static func default_save() -> Dictionary:
 		"augments": [null, null, null], "unlockedContractIds": ["HX-017"], "flags": ["region.ghost_rail.training_access"],
 		"bestHunts": {}, "clears": {}, "completedHuntIds": [], "huntCounter": 0,
 		"progression": {"hrXp": 0, "hunterRank": 1}, "research": {}, "ledger": [], "wishlist": [],
-		"expeditions": 0, "gathered": {}, "story": {"done": [], "seen": [], "choices": {}}, "sideQuests": {}, "standing": {},
+		"expeditions": 0, "gathered": {}, "story": {"done": [], "seen": [], "choices": {}}, "sideQuests": {}, "standing": {}, "sizeRecords": {},
 	}
 
 func has_save() -> bool:

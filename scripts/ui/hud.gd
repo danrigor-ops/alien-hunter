@@ -49,7 +49,7 @@ func _ready() -> void:
 	target_label = _l(UI.label("", 12, Pal.MAGENTA, true, 4), UI.W / 2.0 - 250, 12)
 	target_label.size.x = 500
 	target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	for i in 4:
+	for i in 6:
 		var l := _l(UI.label("", 18, Pal.PAPER, false, 4), UI.W / 2.0 - 170 + (i % 2) * 180, 48 + int(i / 2) * 26)
 		part_labels.append(l)
 	objective_label = _l(UI.para("", 260, 20), UI.W - 274, 112)
@@ -179,7 +179,7 @@ func _draw_hud() -> void:
 		var i := 0
 		for p in a.def["parts"]:
 			var ps: Dictionary = a.state["parts"][p["id"]]
-			if not ps["broken"] and i < 4:
+			if not ps["broken"] and i < 6:
 				Bars.draw_bar(ci, UI.W / 2.0 - 170 + (i % 2) * 180, 48 + int(i / 2) * 26 + 19, 160, 3, float(ps["hp"]) / float(ps["maxHp"]), Pal.AMBER)
 			i += 1
 	# Minimap

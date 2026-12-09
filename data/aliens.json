@@ -85,6 +85,22 @@
       "y": -34,
       "r": 15
      }
+    },
+    {
+     "id": "legs",
+     "name": "Hind Legs",
+     "maxHp": 260,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [],
+     "toppleMs": 2600,
+     "breakSlow": 0.85,
+     "rewardTableId": "hx2_legs_break",
+     "region": {
+      "x": -30,
+      "y": -8,
+      "r": 13
+     }
     }
    ],
    "weakZones": [
@@ -110,7 +126,7 @@
     "h": 14
    },
    "keepDistance": 52,
-   "partsTip": "Crest on its head, two scythes in front, plating on its back. Each part you break earns extra loot.",
+   "partsTip": "Crest on its head, two scythes in front, plating on its back, hind legs low behind. Break the legs to topple it. Each part you break earns extra loot.",
    "enrageText": "Faster attacks. Watch for it vanishing.",
    "moves": {
     "slashR": {
@@ -161,7 +177,8 @@
      "activeMs": 2600,
      "recoverMs": 300
     }
-   }
+   },
+   "sizeScale": 1.45
   },
   "rifthound": {
    "id": "rifthound",
@@ -296,7 +313,8 @@
      "activeMs": 1600,
      "recoverMs": 200
     }
-   }
+   },
+   "sizeScale": 1.0
   },
   "glasswraith": {
    "id": "glasswraith",
@@ -423,7 +441,8 @@
      "activeMs": 140,
      "recoverMs": 450
     }
-   }
+   },
+   "sizeScale": 1.0
   },
   "voltshrike": {
    "id": "voltshrike",
@@ -586,7 +605,8 @@
      "activeMs": 300,
      "recoverMs": 1000
     }
-   }
+   },
+   "sizeScale": 1.0
   },
   "mirebelcher": {
    "id": "mirebelcher",
@@ -725,7 +745,8 @@
      "activeMs": 650,
      "recoverMs": 800
     }
-   }
+   },
+   "sizeScale": 1.0
   },
   "sporemother": {
    "id": "sporemother",
@@ -889,7 +910,8 @@
      "activeMs": 400,
      "recoverMs": 300
     }
-   }
+   },
+   "sizeScale": 1.0
   },
   "guttermaw": {
    "id": "guttermaw",
@@ -1045,7 +1067,8 @@
      "activeMs": 600,
      "recoverMs": 850
     }
-   }
+   },
+   "sizeScale": 1.0
   },
   "ironmaw": {
    "id": "ironmaw",
@@ -1201,7 +1224,8 @@
      "activeMs": 200,
      "recoverMs": 650
     }
-   }
+   },
+   "sizeScale": 1.0
   },
   "ashcrawler": {
    "id": "ashcrawler",
@@ -1340,7 +1364,8 @@
      "activeMs": 220,
      "recoverMs": 600
     }
-   }
+   },
+   "sizeScale": 1.0
   },
   "rifthound_alpha": {
    "id": "rifthound_alpha",
@@ -1484,7 +1509,8 @@
    "variantNotes": [
     "Double Pounce: after it lands it can leap again at once. Keep rolling after the first landing.",
     "Quill Storm: its volley fires five quills in a wider fan."
-   ]
+   ],
+   "sizeScale": 1.0
   },
   "hexstalker_alpha": {
    "id": "hexstalker_alpha",
@@ -1571,6 +1597,22 @@
       "y": -34,
       "r": 15
      }
+    },
+    {
+     "id": "legs",
+     "name": "Hind Legs",
+     "maxHp": 260,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [],
+     "toppleMs": 2600,
+     "breakSlow": 0.85,
+     "rewardTableId": "hx2_legs_break",
+     "region": {
+      "x": -30,
+      "y": -8,
+      "r": 13
+     }
     }
    ],
    "weakZones": [
@@ -1597,7 +1639,7 @@
     "h": 14
    },
    "keepDistance": 52,
-   "partsTip": "Same anatomy as a Hexstalker, heavier plating. Severing a scythe still removes its attacks.",
+   "partsTip": "Crest on its head, two scythes in front, plating on its back, hind legs low behind. Break the legs to topple it. Each part you break earns extra loot.",
    "enrageText": "Its scythes blur. Expect follow-up cuts.",
    "moves": {
     "slashR": {
@@ -1658,7 +1700,8 @@
     "Twin Reap: a right-scythe sweep chains straight into a left-scythe chop. Sever either scythe to break the chain.",
     "Rail Lunge chains: after a lunge it can lunge again from where it stopped.",
     "It breaks off twice, at about 60% and 30% health."
-   ]
+   ],
+   "sizeScale": 1.45
   },
   "glasswraith_mutated": {
    "id": "glasswraith_mutated",
@@ -1804,7 +1847,8 @@
     "Crystal Bloom: grows three crystal nodes around you. While any node stands it takes half damage.",
     "Each node bursts after a few seconds. One hit from most weapons shatters a node.",
     "Cracking the heart prism stops both the decoys and the bloom. Immune to thermal hazards."
-   ]
+   ],
+   "sizeScale": 1.0
   },
   "hexstalker_mutated": {
    "id": "hexstalker_mutated",
@@ -1893,6 +1937,22 @@
       "y": -34,
       "r": 15
      }
+    },
+    {
+     "id": "legs",
+     "name": "Hind Legs",
+     "maxHp": 260,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [],
+     "toppleMs": 2600,
+     "breakSlow": 0.85,
+     "rewardTableId": "hx2_legs_break",
+     "region": {
+      "x": -30,
+      "y": -8,
+      "r": 13
+     }
     }
    ],
    "weakZones": [
@@ -1918,7 +1978,7 @@
     "h": 14
    },
    "keepDistance": 52,
-   "partsTip": "Crest, two scythes, rear plating. Its swollen neural cluster under the plating drives the surge.",
+   "partsTip": "Crest on its head, two scythes in front, plating on its back, hind legs low behind. Break the legs to topple it. Each part you break earns extra loot.",
    "enrageText": "Neural static everywhere. Surges come faster.",
    "moves": {
     "slashR": {
@@ -1987,7 +2047,8 @@
     "Neural Surge: three shock rings roll outward one after another. Roll through each ring as it reaches you.",
     "Breaking the rear plating ends the surge for good.",
     "Resists arc hazards; thermal vents hurt it more."
-   ]
+   ],
+   "sizeScale": 1.45
   }
  }
 }

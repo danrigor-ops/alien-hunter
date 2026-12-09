@@ -85,8 +85,51 @@ func species_key(def: Dictionary) -> String:
 	return def.get("baseId", def["id"])
 
 ## Area map for a region site, e.g. ghost_rail / training_sector.
-func area_map(region_id: String, area_id: String) -> Dictionary:
-	return regions.get(region_id, {}).get("areas", {}).get(area_id, {}).get("map", {})
+## k > 1 returns the map enlarged k times (each tile becomes k x k, all positions scale), used to give
+## the huge aliens room. Props keep their size, so the area reads as wider, not zoomed.
+func area_map(region_id: String, area_id: String, k := 1) -> Dictionary:
+	var m: Dictionary = regions.get(region_id, {}).get("areas", {}).get(area_id, {}).get("map", {})
+	if k <= 1 or m.is_empty():
+		return m
+	var key := "%s/%s/%d" % [region_id, area_id, k]
+	if not _scaled_maps.has(key):
+		_scaled_maps[key] = scale_map(m, k)
+	return _scaled_maps[key]
+
+var _scaled_maps := {}
+
+static func scale_map(m: Dictionary, k: int) -> Dictionary:
+	var o: Dictionary = m.duplicate(true)
+	o["w"] = int(m["w"]) * k
+	o["h"] = int(m["h"]) * k
+	var rows := []
+	for row in m["tiles"]:
+		var wide := []
+		for t in row:
+			for i in k:
+				wide.append(t)
+		for i in k:
+			rows.append(wide.duplicate())
+	o["tiles"] = rows
+	var sp := func(p: Dictionary) -> void:
+		for f in ["x", "y", "w", "h"]:
+			if p.has(f):
+				p[f] = float(p[f]) * k
+	for p in o.get("props", []):
+		sp.call(p)
+	sp.call(o["spawn"])
+	for id in o.get("points", {}):
+		sp.call(o["points"][id])
+	for n in o.get("nodes", []):
+		sp.call(n)
+	for z in o.get("hazards", []):
+		sp.call(z["rect"])
+	for e in o.get("exits", []):
+		sp.call(e["rect"])
+		sp.call(e["entry"])
+		e["at"] = int(e["at"]) * k
+		e["width"] = int(e["width"]) * k
+	return o
 
 func area_name(region_id: String, area_id: String) -> String:
 	return regions.get(region_id, {}).get("areas", {}).get(area_id, {}).get("name", area_id)

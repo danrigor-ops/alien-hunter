@@ -116,7 +116,7 @@ func on_hunt_ready(s: HuntScene) -> void:
 		return
 	hunt_scene = s
 	s.bot = HuntBot.new()
-	Engine.time_scale = 6.0 if bot_test else 2.0
+	Engine.time_scale = 6.0 if bot_test else 4.0
 	await wait(2.5)
 	await shot("05-hunt-start")
 
@@ -211,7 +211,7 @@ class HuntBot extends RefCounted:
 			dodged = false
 		if a.ai == "telegraph" and not a.move.is_empty() and not dodged:
 			var T := float(a.move["telegraphMs"]) * (a.enraged_tele_mul if a.enraged else 1.0)
-			var reach := 130.0 if a.move["id"] == "crestPulse" else (200.0 if a.move["id"] == "lunge" else 110.0)
+			var reach := (130.0 if a.move["id"] == "crestPulse" else (200.0 if a.move["id"] == "lunge" else 110.0)) * a.S
 			if to_a.length() < reach and a.ai_ms > T - 200:
 				dodged = true
 				var away := -to_a.normalized()
@@ -248,7 +248,10 @@ class HuntBot extends RefCounted:
 		var rp := Vector2(target_region["x"], target_region["y"])
 		var outward := rp - a.position
 		var sx := signf(outward.x) if absf(outward.x) > 4 else (-1.0 if h.position.x < a.position.x else 1.0)
-		var goal := Vector2(rp.x + sx * 18, a.position.y + 4)
+		# Stand where the hunter's swing (16 px above its feet) lands on the part, beside it.
+		var goal := Vector2(rp.x + sx * 18, rp.y + 16)
+		if s.world.is_solid_at(goal):
+			goal = Vector2(rp.x - sx * 18, rp.y + 16)
 		var d := goal - h.position
 		if d.length() > 6:
 			if d.length() < last_d - 0.3:
@@ -263,7 +266,7 @@ class HuntBot extends RefCounted:
 			out["moveX"] = v.x
 			out["moveY"] = v.y
 			attack_cd -= 1
-			if to_a.length() < 44 and not winding and attack_cd <= 0:
+			if (to_a.length() < 44 * a.S or rp.distance_to(h.position + Vector2(0, -16)) < float(target_region["r"]) + 34) and not winding and attack_cd <= 0:
 				attack_cd = 6
 				var f2 := (rp - (h.position + Vector2(0, -16))).normalized()
 				out["moveX"] = f2.x * 0.5

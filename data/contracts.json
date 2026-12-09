@@ -45,6 +45,7 @@
     "hx2_scythe_l_sever",
     "hx2_scythe_r_sever",
     "hx2_plating_break",
+    "hx2_legs_break",
     "hx_no_downs"
    ],
    "briefing": "Night crews on the abandoned Ghost Rail line keep vanishing between stations. Something tall and bladed is wearing the tunnel lights like a coat. Read its tracks, force it out of hiding, and bring back what you can carve off it.",
@@ -1074,6 +1075,7 @@
     "hx2_scythe_l_sever",
     "hx2_scythe_r_sever",
     "hx2_plating_break",
+    "hx2_legs_break",
     "hxa_no_downs"
    ],
    "briefing": "A maintenance crew found a carriage on the Ghost Rail cut into three pieces, two clean cuts a heartbeat apart. An Alpha Hexstalker is working the full line. It chains its scythes and does not stop after one lunge. Sever a scythe and the chain breaks.",
@@ -1152,6 +1154,7 @@
     "hx2_scythe_l_sever",
     "hx2_scythe_r_sever",
     "hx2_plating_break",
+    "hx2_legs_break",
     "hxm_no_downs"
    ],
    "briefing": "The lights in the Alien Nest pulse in rings, and every rail sensor for a kilometre reads static. Something has fused with the old power grid: a Hexstalker whose neural cluster has swollen through its plating. It throws shock rings across the floor. Break the plating to shut it down.",

@@ -32,6 +32,12 @@ func _ready() -> void:
 	var head := "TARGET %s: %s" % ["CAPTURED" if pr.get("outcome") == "capture" else "ELIMINATED", alien["species"].to_upper()] if ok else "The %s got away." % alien["species"]
 	p.add_child(UI.place(UI.label(head, 22), 20, y))
 	p.add_child(UI.place(UI.label("Incapacitations: %d" % int(pr["downs"]), 20), 700, y))
+	if pr.has("size"):
+		var sz: Dictionary = pr["size"]
+		var crown: String = sz.get("crown", "")
+		var size_col := Pal.AMBER if crown == "giant" else (Pal.CYAN if crown == "mini" else Pal.MUTED)
+		var size_txt := "SIZE " + AlienSize.label(sz) + ("   NEW SIZE RECORD" if sz.get("newRecord", false) else "")
+		p.add_child(UI.place(UI.label(size_txt, 20, size_col), 330, y))
 	y += 24
 	var rk: Dictionary = pr.get("rank", {})
 	var rs: Dictionary = pr.get("research", {})
@@ -47,7 +53,7 @@ func _ready() -> void:
 		parts.append("%s: %s" % [part["name"].to_upper(), String(outs.get(part["id"], "intact")).to_upper()])
 	p.add_child(UI.place(UI.label("PARTS", 10, Pal.LIME, true), 20, y + 4))
 	p.add_child(UI.place(UI.para("   ".join(parts), 800, 20, Pal.AMBER), 90, y))
-	y += 50
+	y += 50 if parts.size() <= 4 else 64
 	p.add_child(UI.place(UI.label("REWARD OPPORTUNITIES EARNED", 10, Pal.LIME, true), 20, y))
 	y += 22
 	var result: Dictionary = pr["result"]

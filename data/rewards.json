@@ -1926,6 +1926,27 @@
      "quantityMax": 1
     }
    ]
+  },
+  {
+   "id": "hx2_legs_break",
+   "opportunity": "partBreak:legs",
+   "label": "Hind legs broken",
+   "credits": 100,
+   "rolls": [
+    {
+     "itemId": "hex_chitin",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "razor_talon",
+     "chance": 0.25,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
   }
  ]
 }

@@ -14,6 +14,7 @@ var overlay: Node2D
 var hunter: Hunter
 var alien: AlienBase
 var camera: Camera2D
+var arena_k := 1  # map enlargement for huge aliens
 var hud: Hud
 var tracks: Array = []
 var tracking := 0
@@ -47,7 +48,11 @@ func _ready() -> void:
 	combat_rng = Rng.make(Rng.hash_string("%s|combat" % hunt["huntId"]))
 	var region: String = contract["zoneId"]
 	var lair: Dictionary = contract["lairSite"]
-	var map := Content.area_map(region, lair["area"])
+	# Huge aliens get a wider arena: the map is doubled when the target is 1.3x its old size or more.
+	var tdef: Dictionary = Content.aliens[contract["targetAlienId"]]
+	var size_s := float(tdef.get("sizeScale", 1.0)) * float(hunt.get("size", {}).get("mult", 1.0))
+	arena_k = 2 if size_s >= 1.3 else 1
+	var map := Content.area_map(region, lair["area"], arena_k)
 	area_name = Content.area_name(region, lair["area"])
 	world = TileWorld.new()
 	add_child(world)
@@ -68,6 +73,7 @@ func _ready() -> void:
 	alien = _make_alien(contract["targetAlienId"])
 	alien.position = Vector2(float(lp["x"]), float(lp["y"]))
 	world.entities.add_child(alien)
+	alien.size_mult = float(hunt.get("size", {}).get("mult", 1.0))
 	alien.setup(Content.aliens[contract["targetAlienId"]], world, overlay, Rng.make(Rng.hash_string("%s|alien" % hunt["huntId"])))
 	alien.set_sight({"revealCloak": stats["revealCloak"], "revealDecoys": stats["revealDecoys"]})
 	for k in pts:
@@ -81,12 +87,14 @@ func _ready() -> void:
 	alien.returned.connect(func(): objective = _goal())
 	for i in contract["trackSites"].size():
 		var site: Dictionary = contract["trackSites"][i]
-		var tp: Dictionary = Content.area_map(region, site["area"])["points"][site["point"]]
+		var tp: Dictionary = Content.area_map(region, site["area"], arena_k)["points"][site["point"]]
 		_add_track(i, Vector2(float(tp["x"]), float(tp["y"])), contract["tracks"][i])
 	tracking = int(Research.research_of(Game.save, Content.species_key(alien.def))["intel"])
 	objective = _tracking_objective()
 	camera = Camera2D.new()
-	camera.zoom = Vector2(ZOOM, ZOOM)
+	# Pull the camera back for bigger aliens so the whole body and its telegraphs stay on screen.
+	var z := ZOOM / (1.0 + (alien.S - 1.0) * 0.55)
+	camera.zoom = Vector2(z, z)
 	camera.limit_left = 0
 	camera.limit_top = 0
 	camera.limit_right = int(world.pixel_size().x)
@@ -284,7 +292,7 @@ func _step(dt: float, f: Dictionary) -> void:
 		reveal_handled = true
 		Hunt.register_sighting(hunt)
 		var d := alien.def
-		hud.banner("TARGET SIGHTED", "%s // %s // Tier %d" % [d["species"].to_upper(), d["faction"], int(d["tier"])], Pal.MAGENTA)
+		hud.banner("GIANT TARGET SIGHTED" if hunt.get("size", {}).get("crown", "") == "giant" else "TARGET SIGHTED", "%s // %s // Tier %d // %s" % [d["species"].to_upper(), d["faction"], int(d["tier"]), AlienSize.label(hunt.get("size", {}))], Pal.MAGENTA)
 		objective = _goal()
 		for t in tracks:
 			if not t["done"]:
@@ -408,5 +416,5 @@ func _draw_debug() -> void:
 	if not hb.is_empty():
 		debug_draw.draw_arc(Vector2(hb["x"], hb["y"]), hb["r"], 0, TAU, 24, Pal.CYAN, 1)
 	debug_draw.draw_rect(Rect2(hunter.position + Vector2(-6, -7), Vector2(12, 8)), Pal.LIME, false, 1)
-	var fp: Dictionary = alien.def["footprint"]
-	debug_draw.draw_rect(Rect2(alien.position + Vector2(-float(fp["w"]) / 2, -float(fp["h"])), Vector2(float(fp["w"]), float(fp["h"]))), Pal.RED, false, 1)
+	var fp := alien.footprint()
+	debug_draw.draw_rect(Rect2(alien.position + Vector2(-fp.x / 2, -fp.y), fp), Pal.RED, false, 1)

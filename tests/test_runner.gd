@@ -153,3 +153,21 @@ func _extra_checks() -> void:
 	check(int(up["credits"]) == c0 + 400 and int(up["inventory"]["hex_chitin"]) == 6 and int(up["inventory"]["razor_talon"]) == 1, "v17 refund")
 	check(up["wishlist"] == ["talon_edge"] and int(up["version"]) == 17, "v17 wishlist + version")
 	check(same(Game._normalize(up.duplicate(true)), up), "v17 upgrade runs once")
+	# v0.42 size roll: deterministic, averages 1.0 (3x the hunter), rare giants and runts.
+	check(AlienSize.roll(12345) == AlienSize.roll(12345), "size roll is deterministic")
+	var total := 0.0
+	var giants := 0
+	var minis := 0
+	for i in 2000:
+		var z := AlienSize.roll(i * 7919)
+		total += float(z["mult"])
+		giants += 1 if z["crown"] == "giant" else 0
+		minis += 1 if z["crown"] == "mini" else 0
+	var avg := total / 2000.0
+	check(absf(avg - 1.0) < 0.03, "size average near 1.0 (%.3f)" % avg)
+	check(giants > 40 and giants < 160 and minis > 40 and minis < 180, "rare crowns (%d giants, %d runts)" % [giants, minis])
+	var sz := Hunt.start(Game.default_save(), "HX-017", "size")
+	check(sz["hunt"].has("size"), "hunt carries its size roll")
+	Hunt.complete(sz["hunt"], 1000, "elimination")
+	var fz := Hunt.finalize(sz["save"], sz["hunt"])
+	check(fz["sizeRecords"].has("Hexstalker") and fz["pendingRewards"].has("size"), "size record kept on success")

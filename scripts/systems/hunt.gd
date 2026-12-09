@@ -38,6 +38,7 @@ static func start(save: Dictionary, contract_id: String, nonce: String, mods: Ar
 		"brokenParts": [], "opportunities": [], "downs": 0, "elapsedMs": 0,
 		"research": {"clues": [], "sighted": false},
 	}
+	h["size"] = AlienSize.roll(int(h["seed"]))
 	if not mods.is_empty():
 		h["modifiers"] = mods.duplicate()
 	return {"save": s, "hunt": h}
@@ -149,6 +150,17 @@ static func finalize(save: Dictionary, hunt: Dictionary) -> Dictionary:
 		pending["partOutcomes"] = hunt["partOutcomes"].duplicate()
 	if hunt.has("modifiers"):
 		pending["modifiers"] = hunt["modifiers"].duplicate()
+	if hunt.has("size"):
+		pending["size"] = hunt["size"].duplicate()
+		if success:
+			# Size records per species, like crowns: smallest and largest target brought down.
+			var sp: String = Content.aliens[Content.contracts_by_id[hunt["contractId"]]["targetAlienId"]]["species"]
+			var recs: Dictionary = s.get("sizeRecords", {})
+			var m := float(hunt["size"]["mult"])
+			var rec: Dictionary = recs.get(sp, {"min": m, "max": m})
+			pending["size"]["newRecord"] = recs.has(sp) and (m < float(rec["min"]) or m > float(rec["max"]))
+			recs[sp] = {"min": minf(m, float(rec["min"])), "max": maxf(m, float(rec["max"]))}
+			s["sizeRecords"] = recs
 	s["pendingRewards"] = pending
 	s["flags"] = studied["flags"]
 	s["progression"] = rank["save"]["progression"]
