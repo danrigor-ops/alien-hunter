@@ -85,7 +85,7 @@ func set_stats(s: Dictionary) -> void:
 	cur = cls["combo"][0]
 	_refill_ammo()
 	hp = mini(hp, int(stats["maxHp"]))
-	visual.set_looks(s["looks"], cls["id"])
+	visual.set_looks(s["looks"], cls["id"], s.get("gear", {}))
 
 func _refill_ammo() -> void:
 	var a = cls.get("ranged", {}).get("ammo")

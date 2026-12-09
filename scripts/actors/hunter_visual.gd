@@ -4,14 +4,21 @@ extends Node2D
 ##   idle_<dir>, walk_<dir>, attack_windup_<dir>, attack_<dir>, dodge_<dir>, hurt_<dir>, heal_<dir>, down
 ## where <dir> is down, up or side (side faces right and is mirrored for left).
 ## Placeholder: frames are cut at runtime from the code-drawn sheet for the current gear.
-## Final art: put a SpriteFrames resource at res://art/hunter/hunter_frames.tres (SpriteCook's
-## Godot export makes one) using the same names; missing names fall back to the nearest one.
+## Final art (see art/hunter/README.md): base outfit at res://art/hunter/base/hunter_frames.tres and
+## optional per-piece reskins at res://art/hunter/gear/<item_id>/hunter_frames.tres. The hunter is then
+## drawn as three layers (helmet, upper body, lower body), each from the piece equipped in that slot.
 
-const FINAL_FRAMES := "res://art/hunter/hunter_frames.tres"
+const BASE_FRAMES := "res://art/hunter/base/hunter_frames.tres"
+const LEGACY_FRAMES := "res://art/hunter/hunter_frames.tres"
+const LAYERS_CFG := "res://art/hunter/layers.json"
+const BAND_SHADER := preload("res://shaders/band_clip.gdshader")
+## Layer order bottom to top, and the armor slot each one shows.
+const LAYER_SLOTS := ["legs", "body", "head"]
 const POSES := ["idle0", "idle1", "walk0", "walk1", "walk2", "walk3", "atk0", "atk1", "dodge", "down"]
 const DIRS := ["down", "up", "side"]
 
-var body: AnimatedSprite2D
+var body: AnimatedSprite2D  # upper-body layer; drives the animation the others follow
+var layers: Array[AnimatedSprite2D] = []  # legs, body, head (only body is used for placeholders)
 var weapon: Sprite2D
 var offhand: Sprite2D
 var trail: Node2D
@@ -30,9 +37,14 @@ func _ready() -> void:
 	shadow.scale = Vector2(0.6, 0.7)
 	shadow.z_index = -1
 	add_child(shadow)
-	body = AnimatedSprite2D.new()
-	body.centered = false
-	add_child(body)
+	for slot in LAYER_SLOTS:
+		var l := AnimatedSprite2D.new()
+		l.centered = false
+		l.name = "Layer_%s" % slot
+		add_child(l)
+		layers.append(l)
+		if slot == "body":
+			body = l
 	weapon = Sprite2D.new()
 	weapon.centered = false
 	add_child(weapon)
@@ -52,17 +64,38 @@ static func _shadow_tex() -> Texture2D:
 			img.set_pixel(x, y, Color(0, 0, 0, 0.45 if d <= 1.0 else 0.0))
 	return ImageTexture.create_from_image(img)
 
-func set_looks(l: Dictionary, cls: String) -> void:
+## gear: armor slot -> equipped item id (from Stats.hunter_stats()["gear"]).
+func set_looks(l: Dictionary, cls: String, gear := {}) -> void:
 	if body == null:
 		_ready_now()
 	looks = l
 	cls_id = cls
-	if ResourceLoader.exists(FINAL_FRAMES):
-		body.sprite_frames = load(FINAL_FRAMES)
-		final_art = true
-		body.centered = true
-		body.offset = Vector2(0, -body.sprite_frames.get_frame_texture(body.sprite_frames.get_animation_names()[0], 0).get_height() / 2.0)
+	var base := final_frames_for("")
+	final_art = base != null
+	if final_art:
+		var cfg := layer_config()
+		var h := float(base.get_frame_texture(base.get_animation_names()[0], 0).get_height())
+		var top := -float(cfg["footY"])  # frame top relative to the feet
+		var cuts := [top + h * float(cfg["upperBottom"]), top + h * float(cfg["headBottom"])]
+		for i in layers.size():
+			var lay := layers[i]
+			var sf := final_frames_for(str(gear.get(LAYER_SLOTS[i], "")))
+			lay.sprite_frames = sf if sf != null else base
+			lay.centered = true
+			lay.offset = Vector2(0, top + h / 2.0)
+			lay.scale = Vector2.ONE * float(cfg["scale"])
+			lay.visible = true
+			var m := ShaderMaterial.new()
+			m.shader = BAND_SHADER
+			m.set_shader_parameter("y_min", -10000.0 if i == 2 else (cuts[0] if i == 0 else cuts[1]))
+			m.set_shader_parameter("y_max", 10000.0 if i == 0 else (cuts[0] if i == 1 else cuts[1]))
+			lay.material = m
 	else:
+		for lay in layers:
+			lay.visible = lay == body
+			lay.material = null
+			lay.scale = Vector2.ONE
+			lay.centered = false
 		body.sprite_frames = placeholder_frames(Art.hunter_sheet_key(l))
 		body.offset = Vector2(-16, -46)
 	var wt := Art.tex("wpn-%s" % l.get("weapon", "salvage"))
@@ -70,6 +103,29 @@ func set_looks(l: Dictionary, cls: String) -> void:
 		s.texture = wt
 		if wt:
 			s.offset = Vector2(-2, -wt.get_height() / 2.0)
+
+## SpriteFrames for one armor piece's art, or the base outfit for "" / pieces without their own art.
+## Returns null when there is no final hunter art at all (placeholders are used).
+static func final_frames_for(item_id: String) -> SpriteFrames:
+	var paths := []
+	if item_id != "":
+		# Pieces of one armor family can share a reskin: items.json "art" names the folder (default: the id).
+		var folder := str(Content.items.get(item_id, {}).get("art", item_id))
+		paths.append("res://art/hunter/gear/%s/hunter_frames.tres" % folder)
+	paths.append_array([BASE_FRAMES, LEGACY_FRAMES])
+	for p in paths:
+		if ResourceLoader.exists(p):
+			return load(p)
+	return null
+
+## Band split points and placement, from art/hunter/layers.json (written by tools/sc_import.py).
+static func layer_config() -> Dictionary:
+	var cfg := {"headBottom": 0.3, "upperBottom": 0.6, "footY": 0.0, "scale": 1.0}
+	if FileAccess.file_exists(LAYERS_CFG):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(LAYERS_CFG))
+		if d is Dictionary:
+			cfg.merge(d, true)
+	return cfg
 
 func _ready_now() -> void:
 	if body == null:
@@ -115,6 +171,10 @@ func _play(logical: String, dir: String) -> void:
 		if sf.has_animation(n):
 			if body.animation != StringName(n) or not body.is_playing():
 				body.play(n)
+				if final_art:
+					for lay in layers:
+						if lay != body and lay.sprite_frames.has_animation(n):
+							lay.play(n)
 			return
 
 ## Called by the hunter after each step.
@@ -138,13 +198,18 @@ func refresh(h: Hunter) -> void:
 		"down":
 			logical = "down"
 	_play(logical, "side" if logical == "down" else dir)
-	body.flip_h = (dir == "side" or logical == "down") and h.fx < 0
+	var flip := (dir == "side" or logical == "down") and h.fx < 0
 	var blink := h.iframe_ms > 0 and h.state != "dodge" and int(h.state_ms / 60) % 2 == 1
-	body.modulate = Color(1, 1, 1, 0.4 if blink else 1.0)
+	var tint := Color(1, 1, 1, 0.4 if blink else 1.0)
 	if h.flash_ms > 0:
-		body.modulate = Color(4, 4, 4, 1)
+		tint = Color(4, 4, 4, 1)
 	elif h.state == "heal":
-		body.modulate = Color(0.62, 1, 0.62)
+		tint = Color(0.62, 1, 0.62)
+	for lay in layers:
+		lay.flip_h = flip
+		lay.modulate = tint
+		if final_art and lay != body and lay.animation == body.animation:
+			lay.set_frame_and_progress(body.frame, body.frame_progress)
 	_update_weapon(h, dir)
 	trail.queue_redraw()
 

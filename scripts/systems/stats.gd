@@ -9,6 +9,7 @@ static func hunter_stats(save: Dictionary) -> Dictionary:
 		"corrosionResist": false, "statusGuard": false, "stunResist": false, "steadfast": false, "burnResist": false,
 		"weaponClass": "mono_blade", "moveSpeedMult": 1.0, "dodgeCostMult": 1.0, "dodgeIframeMs": 0, "skillCostMult": 1.0,
 		"staminaRegenMult": 1.0, "healMult": 1.0,
+		"gear": {},
 		"looks": {"weapon": "salvage", "head": "cyan", "body": "jacket", "legs": "guild"},
 	}
 	for slot in Content.gear_slots:
@@ -16,6 +17,7 @@ static func hunter_stats(save: Dictionary) -> Dictionary:
 		if id == null or not Content.items.has(id):
 			continue
 		var def: Dictionary = Content.items[id]
+		s["gear"][slot] = id
 		if not def.has("stats"):
 			continue
 		var st: Dictionary = def["stats"]

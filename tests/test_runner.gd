@@ -71,7 +71,9 @@ func _ready() -> void:
 		var want_st: Dictionary = _three_slot(fx["stats"][i])
 		if i == 1:
 			want_st["defense"] = int(want_st["defense"]) + 6  # v0.41: Chitin Plate Rig absorbed Hex Gauntlets (+6)
-		check(same(Stats.hunter_stats(looks[i]), want_st), "stats %d: %s" % [i, str(Stats.hunter_stats(looks[i]))])
+		var got_st := Stats.hunter_stats(looks[i])
+		got_st.erase("gear")  # port-only field (equipped ids for the layered hunter art)
+		check(same(got_st, want_st), "stats %d: %s" % [i, str(Stats.hunter_stats(looks[i]))])
 	var rich := s0.duplicate(true)
 	rich["credits"] = 99999
 	rich["inventory"].merge({"hex_chitin": 30, "razor_talon": 10, "scythe_fragment": 10, "optical_membrane": 5, "phase_lens": 5})
