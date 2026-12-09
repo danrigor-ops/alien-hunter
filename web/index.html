@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#07061a" />
+    <title>Alien Hunter</title>
+    <style>
+      html, body { margin: 0; padding: 0; height: 100%; background: #07061a; overflow: hidden; touch-action: none; }
+      #game { position: fixed; top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px); left: env(safe-area-inset-left, 0px); overflow: hidden; }
+      canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+      #rotate { display: none; position: fixed; inset: 0; color: #3ff0ff; font: 16px monospace; align-items: center; justify-content: center; text-align: center; background: #07061a; z-index: 10; }
+      @media (orientation: portrait) and (max-width: 700px) { #rotate { display: flex; } }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="rotate">Rotate your phone to landscape<br />to start the hunt.</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
