@@ -1,0 +1,13 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg
+/android/
+
+# Web build
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+
+.DS_Store

@@ -1,0 +1,178 @@
+class_name ForgePanel
+extends Overlay
+## The Bioforge (port of scenes/ForgeScene.ts): CRAFT gear and supplies from hunt materials,
+## EQUIP owned gear by slot. Select a row, then act.
+
+var tab := "craft"
+var body: Control
+var detail: Control
+var list_sc: ScrollContainer
+var credits_label: Label
+var rows: Array = []
+var selected := -1
+var message := ""
+
+func _init(start_tab := "craft") -> void:
+	super._init()
+	tab = start_tab
+
+func _ready() -> void:
+	var frame := UI.panel(18, 16, 924, 508, Pal.AMBER)
+	add_child(frame)
+	frame.add_child(UI.place(UI.label("BIOFORGE", 14, Pal.AMBER, true), 18, 16))
+	credits_label = UI.label("", 22)
+	frame.add_child(UI.place(credits_label, 18, 40))
+	var x := 520.0
+	for t in ["craft", "equip"]:
+		var b := UI.button(t.to_upper(), func(): _set_tab(t), 120, 30, 11, Pal.AMBER)
+		frame.add_child(UI.place(b, x, 14))
+		x += 132
+	frame.add_child(UI.place(UI.button("BACK", close, 110, 30, 11), 790, 14))
+	body = Control.new()
+	body.position = Vector2(0, 0)
+	frame.add_child(body)
+	_set_tab(tab)
+
+func _set_tab(t: String) -> void:
+	tab = t
+	selected = -1
+	message = ""
+	_rebuild(0)
+
+func _rebuild(keep: int) -> void:
+	for c in body.get_children():
+		c.queue_free()
+	credits_label.text = "Credits: %d" % int(Game.save["credits"])
+	rows = []
+	var list := []
+	if tab == "craft":
+		for r in Content.recipes:
+			var chk: Dictionary = Crafting.check_recipe(Game.save, r)
+			var tag := "OWNED" if chk["reason"] == "owned" else ("READY" if chk["ok"] else "")
+			rows.append(r)
+			list.append({"text": "%s  %s" % [r.get("label", Content.item_name(r["outputItemId"])), tag], "color": Pal.LIME if tag == "READY" else (Pal.STEEL_LIGHT if tag == "OWNED" else Pal.PAPER)})
+	else:
+		for slot in Content.gear_slots:
+			for id in Content.items:
+				var d: Dictionary = Content.items[id]
+				if d["kind"] == "gear" and d.get("slot") == slot and int(Game.save["inventory"].get(id, 0)) > 0:
+					rows.append(d)
+					var on: bool = Game.save["equipped"].get(slot) == id
+					list.append({"text": "%s: %s%s" % [Content.slot_names.get(slot, slot).to_upper(), d["name"], "  [E]" if on else ""], "color": Pal.CYAN if on else Pal.PAPER})
+	list_sc = Overlay.list(list, _select, 330, 440, 30)
+	list_sc.position = Vector2(14, 70)
+	body.add_child(list_sc)
+	detail = Control.new()
+	detail.position = Vector2(360, 64)
+	body.add_child(detail)
+	selected = -1
+	if rows.size() > 0:
+		var idx := clampi(keep, 0, rows.size() - 1)
+		_select(idx)
+		var b: Button = list_sc.get_child(0).get_child(idx)
+		b.call_deferred("grab_focus")
+		list_sc.call_deferred("ensure_control_visible", b)
+
+func _select(i: int) -> void:
+	if i == selected:
+		return
+	selected = i
+	for c in detail.get_children():
+		c.queue_free()
+	if tab == "craft":
+		_craft_detail(rows[i])
+	else:
+		_equip_detail(rows[i])
+
+func _item_header(id: String, y: float) -> float:
+	var def: Dictionary = Content.items.get(id, {})
+	var ic := Art.icon_rect(id, 96)
+	detail.add_child(UI.place(ic, 0, y))
+	detail.add_child(UI.place(UI.label(def.get("name", id), 12, UI.rarity_color(def.get("rarity", "common")), true), 112, y + 6))
+	var kind: String = def.get("kind", "")
+	var sub := kind.to_upper()
+	if kind == "gear":
+		sub = "%s // %s" % [Content.slot_names.get(def["slot"], def["slot"]).to_upper(), def.get("rarity", "").to_upper()]
+		if def["slot"] == "weapon":
+			sub += " // %s" % Content.weapon_class(def.get("weaponClass", "mono_blade"))["name"].to_upper()
+	detail.add_child(UI.place(UI.label(sub, 18, Pal.MUTED), 112, y + 26))
+	detail.add_child(UI.place(UI.para(def.get("description", ""), 420, 20), 112, y + 46))
+	var st: Dictionary = def.get("stats", {})
+	var bits := []
+	for k in ["attack", "defense", "maxHp"]:
+		if st.has(k):
+			bits.append("%s %+d" % [{"attack": "ATK", "defense": "DEF", "maxHp": "HP"}[k], int(st[k])])
+	if st.has("partDamageMult"):
+		bits.append("PART DMG x%.2f" % float(st["partDamageMult"]))
+	for f in ["revealCloak", "revealDecoys", "corrosionResist", "statusGuard", "stunResist", "steadfast", "burnResist"]:
+		if st.get(f, false):
+			bits.append({"revealCloak": "SEES CLOAKS", "revealDecoys": "SEES DECOYS", "corrosionResist": "NO CORROSION", "statusGuard": "STATUS /2",
+				"stunResist": "NO STUN", "steadfast": "NO KNOCKBACK", "burnResist": "NO BURNING"}[f])
+	if not bits.is_empty():
+		detail.add_child(UI.place(UI.label("  ".join(bits), 20, Pal.CYAN), 112, y + 100))
+	return y + 130
+
+func _craft_detail(r: Dictionary) -> void:
+	var y := _item_header(r["outputItemId"], 0)
+	if int(r["outputQty"]) > 1:
+		detail.add_child(UI.place(UI.label("Makes %d" % int(r["outputQty"]), 20, Pal.MUTED), 112, y - 26))
+	detail.add_child(UI.place(UI.label("REQUIRED MATERIALS", 10, Pal.LIME, true), 0, y))
+	y += 20
+	for id in r["materials"]:
+		var need := int(r["materials"][id])
+		var have := int(Game.save["inventory"].get(id, 0))
+		detail.add_child(UI.place(Art.icon_rect(id, 24), 0, y))
+		detail.add_child(UI.place(UI.label(Content.item_name(id), 20), 32, y))
+		detail.add_child(UI.place(UI.label("%d/%d  %s" % [mini(have, need), need, "OK" if have >= need else "NEED %d" % (need - have)], 20, Pal.LIME if have >= need else Pal.RED), 330, y))
+		y += 26
+	var ok_c := int(Game.save["credits"]) >= int(r["credits"])
+	detail.add_child(UI.place(UI.label("Credits", 20), 32, y))
+	detail.add_child(UI.place(UI.label("%d" % int(r["credits"]), 20, Pal.LIME if ok_c else Pal.RED), 330, y))
+	y += 28
+	detail.add_child(UI.place(UI.para("Source: %s" % r.get("source", ""), 540, 18, Pal.MUTED), 0, y))
+	var chk: Dictionary = Crafting.check_recipe(Game.save, r)
+	var label: String = "CRAFT" if chk["ok"] else {"owned": "OWNED", "missing": "MISSING MATERIALS", "credits": "NOT ENOUGH CREDITS"}.get(chk["reason"], "CRAFT")
+	var b := UI.button(label, func(): _craft(r), 220, 36, 12, Pal.AMBER if chk["ok"] else Pal.STEEL)
+	b.disabled = not chk["ok"]
+	detail.add_child(UI.place(b, 330, 396))
+	if message != "":
+		detail.add_child(UI.place(UI.label(message, 20, Pal.LIME), 0, 404))
+	_link(b)
+
+func _craft(r: Dictionary) -> void:
+	var res: Dictionary = Crafting.craft(Game.save, r)
+	if not res["crafted"]:
+		Sfx.play("denied")
+		return
+	Game.save = res["save"]
+	Game.write_save()
+	Sfx.play("craft")
+	message = "Crafted %s." % Content.item_name(r["outputItemId"])
+	var keep := selected
+	_rebuild(keep)
+
+func _equip_detail(d: Dictionary) -> void:
+	_item_header(d["id"], 0)
+	var on: bool = Game.save["equipped"].get(d["slot"]) == d["id"]
+	var cur = Game.save["equipped"].get(d["slot"])
+	if cur != null and not on:
+		detail.add_child(UI.place(UI.label("Now equipped: %s" % Content.item_name(cur), 20, Pal.MUTED), 0, 150))
+	var before: Dictionary = Game.stats()
+	var after: Dictionary = Stats.hunter_stats(Crafting.equip(Game.save, d["id"]))
+	var cmp := "ATK %d > %d   DEF %d > %d   HP %d > %d" % [int(before["attack"]), int(after["attack"]), int(before["defense"]), int(after["defense"]), int(before["maxHp"]), int(after["maxHp"])]
+	detail.add_child(UI.place(UI.label(cmp, 20, Pal.CYAN), 0, 176))
+	var b := UI.button("EQUIPPED" if on else "EQUIP", func(): _equip(d["id"]), 220, 36, 12, Pal.CYAN if not on else Pal.STEEL)
+	b.disabled = on
+	detail.add_child(UI.place(b, 330, 396))
+	_link(b)
+
+func _equip(id: String) -> void:
+	Game.save = Crafting.equip(Game.save, id)
+	Game.write_save()
+	Sfx.play("ui")
+	_rebuild(selected)
+
+func _link(b: Button) -> void:
+	var row: Button = list_sc.get_child(0).get_child(selected)
+	row.focus_neighbor_right = b.get_path()
+	b.focus_neighbor_left = row.get_path()

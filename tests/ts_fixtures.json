@@ -1,0 +1,2597 @@
+{
+ "hash": [
+  [
+   "",
+   1572119809
+  ],
+  [
+   "a",
+   1469464775
+  ],
+  [
+   "HX-017#1-abc",
+   4047686211
+  ],
+  [
+   "hello world",
+   2057719112
+  ],
+  [
+   "12345|completion",
+   1497996491
+  ]
+ ],
+ "mulberry": [
+  [
+   1,
+   [
+    0.6270739405881613,
+    0.002735721180215478,
+    0.5274470399599522,
+    0.9810509674716741,
+    0.9683778982143849,
+    0.281103502959013
+   ]
+  ],
+  [
+   42,
+   [
+    0.6011037519201636,
+    0.44829055899754167,
+    0.8524657934904099,
+    0.6697340414393693,
+    0.17481389874592423,
+    0.5265925421845168
+   ]
+  ],
+  [
+   3735928559,
+   [
+    0.9413696140982211,
+    0.26719574979506433,
+    0.772033357527107,
+    0.35816076025366783,
+    0.47554167779162526,
+    0.8382313968613744
+   ]
+  ]
+ ],
+ "loot": [
+  {
+   "seed": 7,
+   "opps": [
+    "completion",
+    "elimination"
+   ],
+   "result": {
+    "items": {
+     "hex_chitin": 5,
+     "razor_talon": 1,
+     "optical_membrane": 1
+    },
+    "credits": 800,
+    "opportunities": [
+     {
+      "opportunity": "completion",
+      "tableId": "hx2_completion",
+      "label": "Contract completion",
+      "items": {
+       "hex_chitin": 3,
+       "razor_talon": 1
+      },
+      "credits": 800
+     },
+     {
+      "opportunity": "elimination",
+      "tableId": "hx2_elimination",
+      "label": "Elimination carve",
+      "items": {
+       "hex_chitin": 2,
+       "optical_membrane": 1
+      },
+      "credits": 0
+     }
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "opps": [
+    "partBreak:crest",
+    "completion",
+    "elimination",
+    "optional:noDowns"
+   ],
+   "result": {
+    "items": {
+     "hex_chitin": 6,
+     "razor_talon": 1,
+     "optical_membrane": 1,
+     "optical_fragment": 2
+    },
+    "credits": 1050,
+    "opportunities": [
+     {
+      "opportunity": "completion",
+      "tableId": "hx2_completion",
+      "label": "Contract completion",
+      "items": {
+       "hex_chitin": 3,
+       "razor_talon": 1
+      },
+      "credits": 800
+     },
+     {
+      "opportunity": "elimination",
+      "tableId": "hx2_elimination",
+      "label": "Elimination carve",
+      "items": {
+       "hex_chitin": 2,
+       "optical_membrane": 1
+      },
+      "credits": 0
+     },
+     {
+      "opportunity": "partBreak:crest",
+      "tableId": "hx2_crest_break",
+      "label": "Optical crest broken",
+      "items": {
+       "optical_fragment": 2
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "optional:noDowns",
+      "tableId": "hx_no_downs",
+      "label": "No incapacitations",
+      "items": {
+       "hex_chitin": 1
+      },
+      "credits": 150
+     }
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "opps": [
+    "partSever:scythe_l",
+    "partSever:scythe_r",
+    "partBreak:plating",
+    "partBreak:crest",
+    "completion",
+    "elimination",
+    "optional:noDowns"
+   ],
+   "result": {
+    "items": {
+     "hex_chitin": 6,
+     "razor_talon": 1,
+     "optical_membrane": 1,
+     "optical_fragment": 2,
+     "scythe_shard": 2,
+     "reinforced_chitin": 2
+    },
+    "credits": 1350,
+    "opportunities": [
+     {
+      "opportunity": "completion",
+      "tableId": "hx2_completion",
+      "label": "Contract completion",
+      "items": {
+       "hex_chitin": 3,
+       "razor_talon": 1
+      },
+      "credits": 800
+     },
+     {
+      "opportunity": "elimination",
+      "tableId": "hx2_elimination",
+      "label": "Elimination carve",
+      "items": {
+       "hex_chitin": 2,
+       "optical_membrane": 1
+      },
+      "credits": 0
+     },
+     {
+      "opportunity": "partBreak:crest",
+      "tableId": "hx2_crest_break",
+      "label": "Optical crest broken",
+      "items": {
+       "optical_fragment": 2
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "partSever:scythe_l",
+      "tableId": "hx2_scythe_l_sever",
+      "label": "Left scythe severed",
+      "items": {
+       "scythe_shard": 1
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "partSever:scythe_r",
+      "tableId": "hx2_scythe_r_sever",
+      "label": "Right scythe severed",
+      "items": {
+       "scythe_shard": 1
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "partBreak:plating",
+      "tableId": "hx2_plating_break",
+      "label": "Rear plating broken",
+      "items": {
+       "reinforced_chitin": 2
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "optional:noDowns",
+      "tableId": "hx_no_downs",
+      "label": "No incapacitations",
+      "items": {
+       "hex_chitin": 1
+      },
+      "credits": 150
+     }
+    ]
+   }
+  },
+  {
+   "seed": 123456,
+   "opps": [
+    "completion",
+    "elimination"
+   ],
+   "result": {
+    "items": {
+     "hex_chitin": 5,
+     "optical_membrane": 1
+    },
+    "credits": 800,
+    "opportunities": [
+     {
+      "opportunity": "completion",
+      "tableId": "hx2_completion",
+      "label": "Contract completion",
+      "items": {
+       "hex_chitin": 3
+      },
+      "credits": 800
+     },
+     {
+      "opportunity": "elimination",
+      "tableId": "hx2_elimination",
+      "label": "Elimination carve",
+      "items": {
+       "hex_chitin": 2,
+       "optical_membrane": 1
+      },
+      "credits": 0
+     }
+    ]
+   }
+  },
+  {
+   "seed": 123456,
+   "opps": [
+    "partBreak:crest",
+    "completion",
+    "elimination",
+    "optional:noDowns"
+   ],
+   "result": {
+    "items": {
+     "hex_chitin": 6,
+     "optical_membrane": 1,
+     "optical_fragment": 2
+    },
+    "credits": 1050,
+    "opportunities": [
+     {
+      "opportunity": "completion",
+      "tableId": "hx2_completion",
+      "label": "Contract completion",
+      "items": {
+       "hex_chitin": 3
+      },
+      "credits": 800
+     },
+     {
+      "opportunity": "elimination",
+      "tableId": "hx2_elimination",
+      "label": "Elimination carve",
+      "items": {
+       "hex_chitin": 2,
+       "optical_membrane": 1
+      },
+      "credits": 0
+     },
+     {
+      "opportunity": "partBreak:crest",
+      "tableId": "hx2_crest_break",
+      "label": "Optical crest broken",
+      "items": {
+       "optical_fragment": 2
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "optional:noDowns",
+      "tableId": "hx_no_downs",
+      "label": "No incapacitations",
+      "items": {
+       "hex_chitin": 1
+      },
+      "credits": 150
+     }
+    ]
+   }
+  },
+  {
+   "seed": 123456,
+   "opps": [
+    "partSever:scythe_l",
+    "partSever:scythe_r",
+    "partBreak:plating",
+    "partBreak:crest",
+    "completion",
+    "elimination",
+    "optional:noDowns"
+   ],
+   "result": {
+    "items": {
+     "hex_chitin": 6,
+     "optical_membrane": 1,
+     "optical_fragment": 2,
+     "scythe_shard": 2,
+     "reinforced_chitin": 2
+    },
+    "credits": 1350,
+    "opportunities": [
+     {
+      "opportunity": "completion",
+      "tableId": "hx2_completion",
+      "label": "Contract completion",
+      "items": {
+       "hex_chitin": 3
+      },
+      "credits": 800
+     },
+     {
+      "opportunity": "elimination",
+      "tableId": "hx2_elimination",
+      "label": "Elimination carve",
+      "items": {
+       "hex_chitin": 2,
+       "optical_membrane": 1
+      },
+      "credits": 0
+     },
+     {
+      "opportunity": "partBreak:crest",
+      "tableId": "hx2_crest_break",
+      "label": "Optical crest broken",
+      "items": {
+       "optical_fragment": 2
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "partSever:scythe_l",
+      "tableId": "hx2_scythe_l_sever",
+      "label": "Left scythe severed",
+      "items": {
+       "scythe_shard": 1
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "partSever:scythe_r",
+      "tableId": "hx2_scythe_r_sever",
+      "label": "Right scythe severed",
+      "items": {
+       "scythe_shard": 1
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "partBreak:plating",
+      "tableId": "hx2_plating_break",
+      "label": "Rear plating broken",
+      "items": {
+       "reinforced_chitin": 2
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "optional:noDowns",
+      "tableId": "hx_no_downs",
+      "label": "No incapacitations",
+      "items": {
+       "hex_chitin": 1
+      },
+      "credits": 150
+     }
+    ]
+   }
+  },
+  {
+   "seed": 3622531648,
+   "opps": [
+    "completion",
+    "elimination"
+   ],
+   "result": {
+    "items": {
+     "hex_chitin": 5,
+     "razor_talon": 1
+    },
+    "credits": 800,
+    "opportunities": [
+     {
+      "opportunity": "completion",
+      "tableId": "hx2_completion",
+      "label": "Contract completion",
+      "items": {
+       "hex_chitin": 3,
+       "razor_talon": 1
+      },
+      "credits": 800
+     },
+     {
+      "opportunity": "elimination",
+      "tableId": "hx2_elimination",
+      "label": "Elimination carve",
+      "items": {
+       "hex_chitin": 2
+      },
+      "credits": 0
+     }
+    ]
+   }
+  },
+  {
+   "seed": 3622531648,
+   "opps": [
+    "partBreak:crest",
+    "completion",
+    "elimination",
+    "optional:noDowns"
+   ],
+   "result": {
+    "items": {
+     "hex_chitin": 6,
+     "razor_talon": 1,
+     "optical_fragment": 2
+    },
+    "credits": 1050,
+    "opportunities": [
+     {
+      "opportunity": "completion",
+      "tableId": "hx2_completion",
+      "label": "Contract completion",
+      "items": {
+       "hex_chitin": 3,
+       "razor_talon": 1
+      },
+      "credits": 800
+     },
+     {
+      "opportunity": "elimination",
+      "tableId": "hx2_elimination",
+      "label": "Elimination carve",
+      "items": {
+       "hex_chitin": 2
+      },
+      "credits": 0
+     },
+     {
+      "opportunity": "partBreak:crest",
+      "tableId": "hx2_crest_break",
+      "label": "Optical crest broken",
+      "items": {
+       "optical_fragment": 2
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "optional:noDowns",
+      "tableId": "hx_no_downs",
+      "label": "No incapacitations",
+      "items": {
+       "hex_chitin": 1
+      },
+      "credits": 150
+     }
+    ]
+   }
+  },
+  {
+   "seed": 3622531648,
+   "opps": [
+    "partSever:scythe_l",
+    "partSever:scythe_r",
+    "partBreak:plating",
+    "partBreak:crest",
+    "completion",
+    "elimination",
+    "optional:noDowns"
+   ],
+   "result": {
+    "items": {
+     "hex_chitin": 6,
+     "razor_talon": 1,
+     "optical_fragment": 2,
+     "scythe_shard": 2,
+     "reinforced_chitin": 2
+    },
+    "credits": 1350,
+    "opportunities": [
+     {
+      "opportunity": "completion",
+      "tableId": "hx2_completion",
+      "label": "Contract completion",
+      "items": {
+       "hex_chitin": 3,
+       "razor_talon": 1
+      },
+      "credits": 800
+     },
+     {
+      "opportunity": "elimination",
+      "tableId": "hx2_elimination",
+      "label": "Elimination carve",
+      "items": {
+       "hex_chitin": 2
+      },
+      "credits": 0
+     },
+     {
+      "opportunity": "partBreak:crest",
+      "tableId": "hx2_crest_break",
+      "label": "Optical crest broken",
+      "items": {
+       "optical_fragment": 2
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "partSever:scythe_l",
+      "tableId": "hx2_scythe_l_sever",
+      "label": "Left scythe severed",
+      "items": {
+       "scythe_shard": 1
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "partSever:scythe_r",
+      "tableId": "hx2_scythe_r_sever",
+      "label": "Right scythe severed",
+      "items": {
+       "scythe_shard": 1
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "partBreak:plating",
+      "tableId": "hx2_plating_break",
+      "label": "Rear plating broken",
+      "items": {
+       "reinforced_chitin": 2
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "optional:noDowns",
+      "tableId": "hx_no_downs",
+      "label": "No incapacitations",
+      "items": {
+       "hex_chitin": 1
+      },
+      "credits": 150
+     }
+    ]
+   }
+  }
+ ],
+ "hits": [
+  {
+   "region": "crest",
+   "base": 33.7,
+   "mult": 1,
+   "out": {
+    "mainDamage": 42,
+    "partDamage": 34,
+    "killed": false
+   },
+   "hp": 1358
+  },
+  {
+   "region": "crest",
+   "base": 60,
+   "mult": 1.25,
+   "out": {
+    "mainDamage": 75,
+    "partDamage": 75,
+    "killed": false
+   },
+   "hp": 1283
+  },
+  {
+   "region": "body",
+   "base": 40.4,
+   "mult": 1,
+   "out": {
+    "mainDamage": 40,
+    "partDamage": 0,
+    "killed": false
+   },
+   "hp": 1243
+  },
+  {
+   "region": "plating",
+   "base": 120,
+   "mult": 1,
+   "out": {
+    "mainDamage": 84,
+    "partDamage": 120,
+    "killed": false
+   },
+   "hp": 1159
+  },
+  {
+   "region": "plating",
+   "base": 250,
+   "mult": 1,
+   "out": {
+    "mainDamage": 175,
+    "partDamage": 180,
+    "brokePart": "plating",
+    "killed": false
+   },
+   "hp": 984
+  },
+  {
+   "region": "neural",
+   "base": 50,
+   "mult": 1,
+   "out": {
+    "mainDamage": 75,
+    "partDamage": 0,
+    "killed": false
+   },
+   "hp": 909
+  },
+  {
+   "region": "scythe_r",
+   "base": 80,
+   "mult": 1,
+   "out": {
+    "mainDamage": 72,
+    "partDamage": 80,
+    "killed": false
+   },
+   "hp": 837
+  },
+  {
+   "region": "crest",
+   "base": 140,
+   "mult": 1,
+   "out": {
+    "mainDamage": 175,
+    "partDamage": 71,
+    "brokePart": "crest",
+    "killed": false
+   },
+   "hp": 662
+  }
+ ],
+ "raw": 34.144,
+ "stats": [
+  {
+   "maxHp": 100,
+   "attack": 22,
+   "defense": 5,
+   "partDamageMult": 1,
+   "revealCloak": false,
+   "revealDecoys": false,
+   "corrosionResist": false,
+   "statusGuard": false,
+   "stunResist": false,
+   "steadfast": false,
+   "burnResist": false,
+   "weaponClass": "mono_blade",
+   "moveSpeedMult": 1,
+   "dodgeCostMult": 1,
+   "dodgeIframeMs": 0,
+   "skillCostMult": 1,
+   "staminaRegenMult": 1,
+   "healMult": 1,
+   "looks": {
+    "weapon": "salvage",
+    "head": "cyan",
+    "body": "jacket",
+    "arms": "guild",
+    "waist": "guild",
+    "legs": "guild"
+   }
+  },
+  {
+   "maxHp": 125,
+   "attack": 30,
+   "defense": 40,
+   "partDamageMult": 1,
+   "revealCloak": true,
+   "revealDecoys": false,
+   "corrosionResist": false,
+   "statusGuard": false,
+   "stunResist": false,
+   "steadfast": false,
+   "burnResist": false,
+   "weaponClass": "mono_blade",
+   "moveSpeedMult": 1,
+   "dodgeCostMult": 1,
+   "dodgeIframeMs": 0,
+   "skillCostMult": 1,
+   "staminaRegenMult": 1,
+   "healMult": 1,
+   "looks": {
+    "weapon": "talon",
+    "head": "stalker",
+    "body": "chitin",
+    "arms": "guild",
+    "waist": "guild",
+    "legs": "guild"
+   }
+  },
+  {
+   "maxHp": 100,
+   "attack": 24,
+   "defense": 5,
+   "partDamageMult": 1.25,
+   "revealCloak": false,
+   "revealDecoys": false,
+   "corrosionResist": false,
+   "statusGuard": false,
+   "stunResist": false,
+   "steadfast": false,
+   "burnResist": false,
+   "weaponClass": "impact_hammer",
+   "moveSpeedMult": 1,
+   "dodgeCostMult": 1,
+   "dodgeIframeMs": 0,
+   "skillCostMult": 1,
+   "staminaRegenMult": 1,
+   "healMult": 1,
+   "looks": {
+    "weapon": "hammer",
+    "head": "cyan",
+    "body": "jacket",
+    "arms": "guild",
+    "waist": "guild",
+    "legs": "guild"
+   }
+  }
+ ],
+ "craft": [
+  {
+   "id": "field_medgel",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "shock_trap",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "gravity_snare",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "talon_edge",
+   "crafted": true,
+   "credits": 99749,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 26,
+    "razor_talon": 8,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5,
+    "talon_edge": 1
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "chitin_plate",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "stalker_visor",
+   "crafted": true,
+   "credits": 99649,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 3,
+    "phase_lens": 4,
+    "stalker_visor": 1
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "hex_phase_blade_t3",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "hex_plate_rig",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "riftfang_coat",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "rift_razors",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "guild_hammer",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "guild_lance",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "guild_greatsword",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "wraith_rifle",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "guild_caster",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "prism_visor",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "stormtalon_blade",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "shrike_mantle",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "mire_caster",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "mire_waders",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "brood_caster",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "sporeveil_hood",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "gutcrusher",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "maw_hauberk",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "siegebreaker",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "ironclad_carapace",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "cinder_rifle",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "ashweave_gauntlets",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "hex_gauntlets",
+   "crafted": true,
+   "credits": 99599,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 26,
+    "razor_talon": 9,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5,
+    "hex_gauntlets": 1
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "hex_belt",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "hex_greaves",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "riftfang_mask",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "rift_bracers",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "rift_belt",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "rift_boots",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "veil_mantle",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "glass_gauntlets",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "veil_sash",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "glass_greaves",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "phase_optic",
+   "crafted": true,
+   "credits": 99099,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 3,
+    "phase_lens": 4,
+    "phase_optic": 1
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "prism_optic",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "sinew_servos",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "talon_tendons",
+   "crafted": true,
+   "credits": 99299,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 26,
+    "razor_talon": 8,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5,
+    "talon_tendons": 1
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "reflex_link",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "focus_core",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "pack_gland",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "adrenal_culture",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "hex_phase_blade",
+   "crafted": false,
+   "credits": 99999,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 4,
+    "hex_chitin": 30,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  },
+  {
+   "id": "medgel_pack",
+   "crafted": true,
+   "credits": 99979,
+   "inventory": {
+    "salvage_blade": 1,
+    "salvage_razors": 1,
+    "salvage_hammer": 1,
+    "salvage_lance": 1,
+    "salvage_greatsword": 1,
+    "salvage_rifle": 1,
+    "salvage_caster": 1,
+    "cyan_visor": 1,
+    "street_jacket": 1,
+    "guild_gloves": 1,
+    "guild_belt": 1,
+    "guild_boots": 1,
+    "medgel": 6,
+    "hex_chitin": 29,
+    "razor_talon": 10,
+    "scythe_fragment": 10,
+    "optical_membrane": 5,
+    "phase_lens": 5
+   },
+   "equipped": {
+    "weapon": "salvage_blade",
+    "head": "cyan_visor",
+    "body": "street_jacket",
+    "arms": "guild_gloves",
+    "waist": "guild_belt",
+    "legs": "guild_boots"
+   }
+  }
+ ],
+ "finalize": {
+  "huntId": "HX-017#1-fixture",
+  "seed": 3000681118,
+  "pending": {
+   "huntId": "HX-017#1-fixture",
+   "contractId": "HX-017",
+   "success": true,
+   "elapsedMs": 123456,
+   "brokenParts": [
+    "crest",
+    "scythe_r"
+   ],
+   "downs": 0,
+   "result": {
+    "items": {
+     "hex_chitin": 6,
+     "optical_fragment": 2,
+     "scythe_shard": 1
+    },
+    "credits": 1150,
+    "opportunities": [
+     {
+      "opportunity": "completion",
+      "tableId": "hx2_completion",
+      "label": "Contract completion",
+      "items": {
+       "hex_chitin": 3
+      },
+      "credits": 800
+     },
+     {
+      "opportunity": "elimination",
+      "tableId": "hx2_elimination",
+      "label": "Elimination carve",
+      "items": {
+       "hex_chitin": 2
+      },
+      "credits": 0
+     },
+     {
+      "opportunity": "partBreak:crest",
+      "tableId": "hx2_crest_break",
+      "label": "Optical crest broken",
+      "items": {
+       "optical_fragment": 2
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "partSever:scythe_r",
+      "tableId": "hx2_scythe_r_sever",
+      "label": "Right scythe severed",
+      "items": {
+       "scythe_shard": 1
+      },
+      "credits": 100
+     },
+     {
+      "opportunity": "optional:noDowns",
+      "tableId": "hx_no_downs",
+      "label": "No incapacitations",
+      "items": {
+       "hex_chitin": 1
+      },
+      "credits": 150
+     }
+    ]
+   },
+   "claimed": false,
+   "outcome": "elimination",
+   "rank": {
+    "xp": 130,
+    "lines": [
+     {
+      "label": "Contract",
+      "xp": 80
+     },
+     {
+      "label": "Parts x2",
+      "xp": 30
+     },
+     {
+      "label": "No incapacitations",
+      "xp": 20
+     }
+    ],
+    "before": 1,
+    "after": 2
+   },
+   "research": {
+    "species": "hexstalker",
+    "total": 155,
+    "lines": [
+     {
+      "label": "Tracks x2",
+      "xp": 30
+     },
+     {
+      "label": "Sighting",
+      "xp": 25
+     },
+     {
+      "label": "Parts x2",
+      "xp": 40
+     },
+     {
+      "label": "Elimination",
+      "xp": 60
+     }
+    ],
+    "before": 1,
+    "after": 2,
+    "src": 1
+   }
+  },
+  "flags": [
+   "region.ghost_rail.training_access",
+   "cleared:HX-017",
+   "tutorial.hexstalker.completed"
+  ],
+  "progression": {
+   "hrXp": 130,
+   "hunterRank": 2
+  },
+  "research": {
+   "hexstalker": {
+    "rlXp": 155,
+    "src": 1
+   }
+  },
+  "clears": {
+   "HX-017": 1
+  },
+  "bestHunts": {
+   "HX-017": 123456
+  }
+ },
+ "finalizeFail": {
+  "huntId": "HX-017#1-fail",
+  "pending": {
+   "huntId": "HX-017#1-fail",
+   "contractId": "HX-017",
+   "success": false,
+   "elapsedMs": 5000,
+   "brokenParts": [
+    "plating"
+   ],
+   "downs": 1,
+   "result": {
+    "items": {},
+    "credits": 0,
+    "opportunities": []
+   },
+   "claimed": false,
+   "rank": {
+    "xp": 15,
+    "lines": [
+     {
+      "label": "Parts x1",
+      "xp": 15
+     }
+    ],
+    "before": 1,
+    "after": 1
+   },
+   "research": {
+    "species": "hexstalker",
+    "total": 20,
+    "lines": [
+     {
+      "label": "Parts x1",
+      "xp": 20
+     }
+    ],
+    "before": 1,
+    "after": 1,
+    "src": 0
+   }
+  },
+  "progression": {
+   "hrXp": 15,
+   "hunterRank": 1
+  },
+  "research": {
+   "hexstalker": {
+    "rlXp": 20,
+    "src": 0
+   }
+  }
+ }
+}

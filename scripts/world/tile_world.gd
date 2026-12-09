@@ -1,0 +1,182 @@
+class_name TileWorld
+extends Node2D
+## A map from the content data: a TileMapLayer with collision on solid tiles, props with
+## their own bodies and glows, and an A* grid that aliens use to path around walls.
+
+const TILE := 16
+var map: Dictionary
+var w := 0
+var h := 0
+var solid := {}
+var layer: TileMapLayer
+var astar := AStarGrid2D.new()
+## Props that block (for the nav grid), in pixels.
+var blockers: Array[Rect2] = []
+## Entities y-sort here.
+var entities: Node2D
+var ground_fx: Node2D
+var props_by_id := {}
+
+static var _tileset: TileSet
+
+static func tileset() -> TileSet:
+	if _tileset:
+		return _tileset
+	var ts := TileSet.new()
+	ts.tile_size = Vector2i(TILE, TILE)
+	ts.add_physics_layer()
+	ts.set_physics_layer_collision_layer(0, 1)
+	ts.set_physics_layer_collision_mask(0, 0)
+	var src := TileSetAtlasSource.new()
+	src.texture = Art.tex("tiles")
+	src.texture_region_size = Vector2i(TILE, TILE)
+	ts.add_source(src, 0)
+	var solids: Array = Content.maps["SOLID_TILES"]
+	var count := int(src.texture.get_width() / TILE)
+	for i in count:
+		src.create_tile(Vector2i(i, 0))
+		if solids.has(float(i)) or solids.has(i):
+			var td := src.get_tile_data(Vector2i(i, 0), 0)
+			td.add_collision_polygon(0)
+			var hh := TILE / 2.0
+			td.set_collision_polygon_points(0, 0, PackedVector2Array([Vector2(-hh, -hh), Vector2(hh, -hh), Vector2(hh, hh), Vector2(-hh, hh)]))
+	_tileset = ts
+	return ts
+
+func build(m: Dictionary) -> void:
+	map = m
+	w = int(m["w"])
+	h = int(m["h"])
+	layer = TileMapLayer.new()
+	layer.tile_set = tileset()
+	layer.z_index = -10
+	add_child(layer)
+	var solids := {}
+	for s in Content.maps["SOLID_TILES"]:
+		solids[int(s)] = true
+	for y in h:
+		var row: Array = m["tiles"][y]
+		for x in w:
+			var t := int(row[x])
+			layer.set_cell(Vector2i(x, y), 0, Vector2i(t, 0))
+			if solids.has(t):
+				solid[Vector2i(x, y)] = true
+	ground_fx = Node2D.new()
+	ground_fx.name = "GroundFx"
+	ground_fx.z_index = -5
+	add_child(ground_fx)
+	entities = Node2D.new()
+	entities.name = "Entities"
+	entities.y_sort_enabled = true
+	add_child(entities)
+	for p in m.get("props", []):
+		_add_prop(p)
+	_build_nav()
+
+func _add_prop(p: Dictionary) -> void:
+	var key: String = p["key"]
+	var node := Node2D.new()
+	node.position = Vector2(float(p["x"]), float(p["y"]))
+	node.name = p.get("id", key)
+	var t := Art.tex(key)
+	if t:
+		var s := Sprite2D.new()
+		s.texture = t
+		s.centered = false
+		s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
+		node.add_child(s)
+	if p.has("glow"):
+		var g := Art.glow_sprite(Color(p["glow"]), 1.4, 0.35)
+		g.position = Vector2(0, -(t.get_height() if t else 16) * 0.6)
+		g.z_index = 1
+		node.add_child(g)
+	if p.has("label"):
+		var l := UI.label(p["label"], 8, Color(p.get("glow", "#ffffff")), true)
+		l.position = Vector2(-60, -(t.get_height() if t else 16) * 0.5 - 6)
+		l.size = Vector2(120, 10)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.scale = Vector2(0.5, 0.5)
+		l.position.x = -30
+		node.add_child(l)
+	if p.has("body"):
+		var bw := float(p["body"]["w"])
+		var bh := float(p["body"]["h"])
+		var body := StaticBody2D.new()
+		body.collision_layer = 1
+		body.collision_mask = 0
+		var cs := CollisionShape2D.new()
+		var rs := RectangleShape2D.new()
+		rs.size = Vector2(bw, bh)
+		cs.shape = rs
+		cs.position = Vector2(0, -bh / 2.0)
+		body.add_child(cs)
+		node.add_child(body)
+		blockers.append(Rect2(node.position.x - bw / 2.0, node.position.y - bh, bw, bh))
+	entities.add_child(node)
+	if p.has("id"):
+		props_by_id[p["id"]] = node
+
+func _build_nav() -> void:
+	astar.region = Rect2i(0, 0, w, h)
+	astar.cell_size = Vector2(TILE, TILE)
+	astar.offset = Vector2(TILE / 2.0, TILE / 2.0)
+	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	astar.update()
+	for c in solid:
+		astar.set_point_solid(c, true)
+	for r in blockers:
+		for y in range(int(r.position.y / TILE), int(r.end.y / TILE) + 1):
+			for x in range(int(r.position.x / TILE), int(r.end.x / TILE) + 1):
+				if x >= 0 and y >= 0 and x < w and y < h:
+					astar.set_point_solid(Vector2i(x, y), true)
+	# Large aliens need a margin: cells beside a wall cost more so paths keep to open floor.
+	for y in h:
+		for x in w:
+			var c := Vector2i(x, y)
+			if astar.is_point_solid(c):
+				continue
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var n: Vector2i = c + d
+				if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h or astar.is_point_solid(n):
+					astar.set_point_weight_scale(c, 4.0)
+					break
+
+func cell_of(p: Vector2) -> Vector2i:
+	return Vector2i(clampi(int(p.x / TILE), 0, w - 1), clampi(int(p.y / TILE), 0, h - 1))
+
+func is_solid_at(p: Vector2) -> bool:
+	var c := Vector2i(int(floor(p.x / TILE)), int(floor(p.y / TILE)))
+	if c.x < 0 or c.y < 0 or c.x >= w or c.y >= h:
+		return true
+	return astar.is_point_solid(c)
+
+## True when a straight walk from a to b crosses no blocked cell (sampled every half tile).
+func line_clear(a: Vector2, b: Vector2) -> bool:
+	var d := a.distance_to(b)
+	var steps := int(d / (TILE * 0.5)) + 1
+	for i in steps + 1:
+		if is_solid_at(a.lerp(b, float(i) / steps)):
+			return false
+	return true
+
+## Waypoints in pixels from a to b around walls; empty when there is no way.
+func path(a: Vector2, b: Vector2) -> PackedVector2Array:
+	var from := _nearest_open(cell_of(a))
+	var to := _nearest_open(cell_of(b))
+	if from.x < 0 or to.x < 0:
+		return PackedVector2Array()
+	return astar.get_point_path(from, to, true)
+
+func _nearest_open(c: Vector2i) -> Vector2i:
+	if not astar.is_point_solid(c):
+		return c
+	for r in range(1, 4):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var n := c + Vector2i(dx, dy)
+				if n.x >= 0 and n.y >= 0 and n.x < w and n.y < h and not astar.is_point_solid(n):
+					return n
+	return Vector2i(-1, -1)
+
+func pixel_size() -> Vector2:
+	return Vector2(w * TILE, h * TILE)

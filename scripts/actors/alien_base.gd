@@ -1,0 +1,542 @@
+class_name AlienBase
+extends CharacterBody2D
+## Shared alien behaviour from Spec 01 (port of entities/AlienBase.ts): hurtbox regions, part
+## breaks, enrage, one damage path, limited retreat and rest, death. Combat runs a common cycle
+## (pursue, telegraph, active, recover); a species fills in its moves, telegraphs and look.
+## New in the port: pursuit and retreat follow an A* path around walls when the way is blocked.
+
+signal part_broken(part_id: String)
+signal enraged_now
+signal retreated
+signal returned
+
+const RETREAT_MAX_MS := 7000.0
+const REST_MAX_MS := 20000.0
+const REST_WAKE_DIST := 120.0
+const HIDDEN_ALPHA := 0.08
+const TRAPPABLE_AI := ["pursue", "telegraph", "active", "recover", "stagger", "rest"]
+
+var def: Dictionary
+var state: Dictionary
+var world: TileWorld
+var fx_layer: Node
+var rig: Node2D
+var shadow: Sprite2D
+var tele: TeleDraw
+var warn: Label
+var hurtboxes: Array[Hurtbox] = []
+
+var ai := "hidden"
+var ai_ms := 0.0
+var facing := -1
+var enraged := false
+var cloaked := true
+var move: Dictionary = {}
+var aim := 0.0
+var hit_done := false
+var cooldown_ms := 0.0
+var walk_ms := 0.0
+var rng: Rng.Mulberry32
+var power := {"speed": 1.0, "damage": 1.0}
+var last_hit_swing := -1
+var disabled_moves := {}
+var sight := {"revealCloak": false, "revealDecoys": false}
+var retreat_points: Array = []
+var retreats_used := 0
+var retreat_target := Vector2.ZERO
+var last_hunter := Vector2.ZERO
+var lift := 0.0
+var flash_ms := 0.0
+var stagger_for := 0.0
+var slow_ms := 0.0
+var trap_ms := 0.0
+var parked := false
+var hunter_defense := 0
+var on_hurt: Callable
+var _path := PackedVector2Array()
+var _path_ms := 0.0
+var _path_goal := Vector2.INF
+
+# Species tuning; defaults suit a mid-sized target.
+var reveal_dist := 80.0
+var reveal_ms := 1100.0
+var stagger_ms := 1000.0
+var enraged_speed_mul := 1.25
+var enraged_tele_mul := 0.85
+var retreat_speed_mul := 2.0
+var backs_off := true
+var approach_slack := 6.0
+
+func setup(d: Dictionary, w: TileWorld, fx_parent: Node, seed_rng: Rng.Mulberry32) -> void:
+	def = d
+	world = w
+	fx_layer = fx_parent
+	rng = seed_rng
+	state = AlienState.create(d)
+	collision_layer = 4
+	collision_mask = 1
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	var fp: Dictionary = d["footprint"]
+	var cs := CollisionShape2D.new()
+	var rs := RectangleShape2D.new()
+	rs.size = Vector2(float(fp["w"]), float(fp["h"]))
+	cs.shape = rs
+	cs.position = Vector2(0, -float(fp["h"]) / 2.0)
+	add_child(cs)
+	shadow = Sprite2D.new()
+	shadow.texture = HunterVisual._shadow_tex()
+	shadow.scale = Vector2(float(fp["w"]) / 22.0, float(fp["h"]) / 7.0)
+	shadow.z_index = -1
+	add_child(shadow)
+	rig = Node2D.new()
+	rig.name = "Rig"
+	add_child(rig)
+	build_sprites()
+	for p in d["parts"]:
+		_add_hurtbox(p["id"], p["region"], Color(Pal.AMBER, 0.9))
+	for z in d.get("weakZones", []):
+		_add_hurtbox(z["id"], z["region"], Color(Pal.MAGENTA, 0.9))
+	_add_hurtbox("body", d["bodyRegion"], Color(1, 1, 1, 0.9))
+	tele = TeleDraw.new()
+	world.ground_fx.add_child(tele)
+	warn = UI.label("!", 16, Pal.AMBER, true, 6)
+	warn.visible = false
+	warn.z_index = 70
+	warn.size = Vector2(20, 20)
+	warn.scale = Vector2(0.5, 0.5)
+	fx_parent.add_child(warn)
+	rig.scale.x = facing
+	apply_hidden_visual()
+
+func _add_hurtbox(id: String, r: Dictionary, col: Color) -> void:
+	var hb := Hurtbox.new()
+	hb.region_id = id
+	hb.radius = float(r["r"])
+	hb.position = Vector2(float(r["x"]), float(r["y"]))
+	hb.color = col
+	hb.name = "Hurtbox_%s" % id
+	rig.add_child(hb)
+	hurtboxes.append(hb)
+
+# ---------- species hooks ----------
+func build_sprites() -> void: pass
+func move_options(_dist: float) -> Array: return []
+func draw_telegraph(_mv: Dictionary, _k: float, _h: Hunter) -> void: pass
+## Runs while a move is active; returns the motion this step: {v: Vector2, walking: bool}.
+func active_step(_mv: Dictionary, _k: float, _h: Hunter, _ms: float) -> Dictionary: return still()
+func on_telegraph_start(_mv: Dictionary, _h: Hunter) -> void: pass
+func on_active_start(_mv: Dictionary, _h: Hunter) -> void: pass
+func on_active_end(_mv: Dictionary) -> void: pass
+func show_part_broken(_id: String) -> void: pass
+func animate(_walking: bool, _ms: float) -> void: pass
+func tick(_ms: float, _h: Hunter) -> void: pass
+func aim_for(_mv: Dictionary, h: Hunter) -> float: return (h.position - position).angle()
+func warn_at() -> Vector2: return position + Vector2(0, -60)
+func hunter_behind(h: Hunter) -> bool:
+	return h.position.y < position.y - 2 and h.position.y > position.y - 60 and absf(h.position.x - position.x) < 40
+func decloak_fx() -> void: FX.burst(fx_layer, position + Vector2(0, -20), Pal.CYAN, 14, 110)
+func on_enraged() -> void: pass
+func on_retreat_start() -> void: pass
+func on_park() -> void: pass
+func on_death() -> void: pass
+func damage_scale() -> float: return 1.0
+
+static func still() -> Dictionary:
+	return {"v": Vector2.ZERO, "walking": false}
+
+# ---------- shared ----------
+var alive: bool:
+	get: return state["hp"] > 0
+var revealed: bool:
+	get: return ai != "hidden"
+var hp_frac: float:
+	get: return float(state["hp"]) / float(state["maxHp"])
+var trapped: bool:
+	get: return ai == "trapped"
+var is_alpha: bool:
+	get: return def.get("variant") == "alpha"
+
+func set_sight(s: Dictionary) -> void:
+	sight = s.duplicate()
+	if cloaked:
+		apply_hidden_visual()
+
+## Hittable regions now, in world space: intact parts, exposed weak zones, the body.
+func regions() -> Array:
+	var out := []
+	for hb in hurtboxes:
+		var id := hb.region_id
+		if id == "body":
+			pass
+		elif state["parts"].has(id):
+			if state["parts"][id]["broken"]:
+				continue
+		elif not AlienState.is_zone_exposed(def, state, id):
+			continue
+		out.append({"id": id, "x": hb.global_position.x, "y": hb.global_position.y, "r": hb.radius})
+	return out
+
+## Parts first when overlapping; the nearest centre wins.
+func resolve_hit(hx: float, hy: float, hr: float) -> Dictionary:
+	var best := {}
+	var best_score := INF
+	for r in regions():
+		var d := Vector2(hx - r["x"], hy - r["y"]).length()
+		if d > hr + r["r"]:
+			continue
+		var score: float = d / r["r"] - (0.0 if r["id"] == "body" else 0.5)
+		if score < best_score:
+			best_score = score
+			best = r
+	return best
+
+func can_be_hit_by(swing_id: int) -> bool:
+	return alive and ai != "hidden" and ai != "reveal" and swing_id != last_hit_swing and not parked
+
+func receive_hit(swing_id: int, region: Dictionary, base: float, part_mult: float) -> Dictionary:
+	last_hit_swing = swing_id
+	var out := AlienState.apply_hit(def, state, region["id"], base * damage_scale(), part_mult)
+	flash_ms = 60
+	if out["brokePart"] != "":
+		_break_part(out["brokePart"])
+	_after_damage(out["killed"])
+	return out
+
+func _after_damage(killed: bool) -> void:
+	if killed:
+		_die()
+		return
+	if not enraged and hp_frac <= float(def["phaseTwoAt"]):
+		_enrage()
+	if ai != "trapped" and AlienState.should_retreat(def, retreats_used, hp_frac):
+		_start_retreat()
+
+func reveal() -> void:
+	if ai != "hidden":
+		return
+	_set_ai("reveal")
+	decloak()
+	Sfx.play("roar")
+	Shake.add(2.4, 0.4)
+
+func decloak() -> void:
+	cloaked = false
+	apply_visible_visual()
+	decloak_fx()
+
+func _set_ai(s: String) -> void:
+	ai = s
+	ai_ms = 0.0
+	stagger_for = 0.0
+
+func apply_hidden_visual() -> void:
+	rig.modulate.a = 0.4 if sight["revealCloak"] else HIDDEN_ALPHA
+	shadow.modulate.a = 0.4 if sight["revealCloak"] else 0.15
+
+func apply_visible_visual() -> void:
+	rig.modulate.a = 1.0
+	shadow.modulate.a = 0.8
+
+func face_to(dx: float) -> void:
+	if absf(dx) < 6:
+		return
+	var f := 1 if dx > 0 else -1
+	if f != facing:
+		facing = f
+		rig.scale.x = facing * absf(rig.scale.x)
+
+func _break_part(id: String) -> void:
+	Sfx.play("break")
+	Shake.add(3.4, 0.22)
+	for m in AlienState.part_def(def, id).get("onBreakDisableMoves", []):
+		disabled_moves[m] = true
+	show_part_broken(id)
+	if ai != "retreat" and ai != "rest" and ai != "trapped":
+		_set_ai("stagger")
+		move = {}
+		tele.clear()
+		warn.visible = false
+	part_broken.emit(id)
+
+func _enrage() -> void:
+	enraged = true
+	if ai != "retreat" and ai != "rest" and ai != "trapped":
+		_set_ai("stagger")
+		move = {}
+		tele.clear()
+	on_enraged()
+	Sfx.play("roar")
+	Shake.add(3.4, 0.5)
+	enraged_now.emit()
+
+func _start_retreat() -> void:
+	retreats_used += 1
+	if retreat_points.is_empty():
+		return
+	var best: Vector2 = retreat_points[0]
+	var bd := -1.0
+	for p in retreat_points:
+		var d: float = (p as Vector2).distance_to(last_hunter)
+		if d > bd:
+			bd = d
+			best = p
+	retreat_target = best
+	move = {}
+	tele.clear()
+	warn.visible = false
+	rig.scale.y = 1
+	if cloaked:
+		decloak()
+	on_retreat_start()
+	_set_ai("retreat")
+	_path = PackedVector2Array()
+	Sfx.play("roar")
+	retreated.emit()
+
+func _die() -> void:
+	_set_ai("dying")
+	move = {}
+	tele.clear()
+	warn.visible = false
+	velocity = Vector2.ZERO
+	collision_layer = 0
+	Sfx.play("roar")
+	Shake.add(4.3, 0.7)
+	on_death()
+	var tw := create_tween()
+	tw.tween_property(rig, "scale:y", 0.6, 1.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	for i in 9:
+		get_tree().create_timer(0.12 * i).timeout.connect(func():
+			FX.burst(fx_layer, position + Vector2(randf_range(-20, 20), -randf_range(6, 30)), Pal.LIME, 5, 70))
+	get_tree().create_timer(1.2).timeout.connect(func():
+		_set_ai("dead")
+		rig.modulate = Color("#5a6a80"))
+
+func park() -> void:
+	parked = true
+	move = {}
+	tele.clear()
+	warn.visible = false
+	on_park()
+	visible = false
+	velocity = Vector2.ZERO
+	collision_layer = 0
+
+func trap(ms: float) -> bool:
+	if ms <= 0 or not alive or parked or not TRAPPABLE_AI.has(ai):
+		return false
+	move = {}
+	tele.clear()
+	warn.visible = false
+	if cloaked:
+		decloak()
+	lift = 0
+	trap_ms = ms
+	_set_ai("trapped")
+	Sfx.play("break")
+	return true
+
+func _pick_move(dist: float) -> Dictionary:
+	var opts := []
+	for o in move_options(dist):
+		if not disabled_moves.has(o[0]["id"]):
+			opts.append(o)
+	if opts.is_empty():
+		return {}
+	var total := 0.0
+	for o in opts:
+		total += o[1]
+	var r := rng.next() * total
+	for o in opts:
+		r -= o[1]
+		if r <= 0:
+			return o[0]
+	return opts[0][0]
+
+func start_move(mv: Dictionary, h: Hunter) -> void:
+	move = mv
+	face_to(h.position.x - position.x)
+	aim = aim_for(mv, h)
+	_set_ai("telegraph")
+	on_telegraph_start(mv, h)
+	if float(mv["damage"]) > 0:
+		Sfx.play("telegraph")
+
+## Deals a move's damage to the hunter once per move.
+func strike(h: Hunter, damage: float) -> void:
+	if hit_done:
+		return
+	hit_done = true
+	var dmg := Combat.incoming_damage(damage * (1.15 if enraged else 1.0) * power["damage"], hunter_defense)
+	if h.take_hit(dmg, position) and on_hurt.is_valid():
+		on_hurt.call(dmg)
+
+## Damage from things that are not the current move (projectiles, rings), not limited to once.
+func hurt_by(h: Hunter, damage: float, from: Vector2) -> bool:
+	var dmg := Combat.incoming_damage(damage * (1.15 if enraged else 1.0) * power["damage"], hunter_defense)
+	if h.take_hit(dmg, from):
+		if on_hurt.is_valid():
+			on_hurt.call(dmg)
+		return true
+	return false
+
+## Heads for `goal` at `spd`: straight when the way is open, else along an A* path.
+func steer_to(goal: Vector2, spd: float) -> Vector2:
+	if world == null or world.line_clear(position + Vector2(0, -4), goal + Vector2(0, -4)):
+		_path = PackedVector2Array()
+		var d := goal - position
+		return d.normalized() * spd if d.length() > 0.5 else Vector2.ZERO
+	if _path.is_empty() or _path_ms <= 0 or _path_goal.distance_to(goal) > 24:
+		_path = world.path(position, goal)
+		_path_ms = 400
+		_path_goal = goal
+	while _path.size() > 1 and position.distance_to(_path[0]) < 8:
+		_path.remove_at(0)
+	if _path.is_empty():
+		return (goal - position).normalized() * spd
+	return (_path[0] - position).normalized() * spd
+
+func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
+	if parked:
+		return
+	var ms := dt * 1000.0
+	hunter_defense = defense
+	on_hurt = hurt_cb
+	last_hunter = h.position
+	ai_ms += ms
+	cooldown_ms = maxf(0, cooldown_ms - ms)
+	slow_ms = maxf(0, slow_ms - ms)
+	_path_ms -= ms
+	flash_ms = maxf(0, flash_ms - ms)
+	var delta := h.position - position
+	var dist := delta.length()
+	var speed_mul: float = (enraged_speed_mul if enraged else 1.0) * (float(Content.environment.get("SCALD_SPEED", 0.6)) if slow_ms > 0 else 1.0) * power["speed"]
+	var tele_mul := enraged_tele_mul if enraged else 1.0
+	var spd := float(def["speed"])
+	var m := still()
+	match ai:
+		"hidden":
+			if dist < reveal_dist:
+				reveal()
+		"reveal":
+			face_to(delta.x)
+			if ai_ms > reveal_ms:
+				_set_ai("pursue")
+		"pursue":
+			face_to(delta.x)
+			if cooldown_ms <= 0 and h.state != "down":
+				var mv := _pick_move(dist)
+				if not mv.is_empty():
+					start_move(mv, h)
+			if ai == "pursue" and h.state != "down":
+				var want := float(def["keepDistance"])
+				if dist > want + approach_slack:
+					m = {"v": steer_to(h.position, spd * speed_mul), "walking": true}
+				elif backs_off and dist < want - 24:
+					m = {"v": -delta.normalized() * spd * 0.8, "walking": true}
+		"telegraph":
+			var mv := move
+			var T := float(mv["telegraphMs"]) * tele_mul
+			var k := minf(1.0, ai_ms / T)
+			draw_telegraph(mv, k, h)
+			if float(mv["damage"]) > 0:
+				warn.visible = int(ai_ms / 90) % 2 == 0
+				warn.position = warn_at() - Vector2(5, 16)
+			if ai_ms >= T:
+				warn.visible = false
+				hit_done = false
+				_set_ai("active")
+				on_active_start(mv, h)
+		"active":
+			var mv := move
+			var k := minf(1.0, ai_ms / float(mv["activeMs"]))
+			m = active_step(mv, k, h, ms)
+			if ai == "active" and move == mv and ai_ms >= float(mv["activeMs"]):
+				tele.clear()
+				on_active_end(mv)
+				_set_ai("recover")
+		"recover":
+			if ai_ms >= float(move["recoverMs"]) * (0.75 if enraged else 1.0):
+				_set_ai("pursue")
+				cooldown_ms = (250 + floor(rng.next() * 451)) * (0.6 if enraged else 1.0)
+				move = {}
+		"stagger":
+			rig.position.x = sin(ai_ms / 30.0) * 1.5
+			if ai_ms >= (stagger_for if stagger_for > 0 else stagger_ms):
+				_set_ai("pursue")
+				cooldown_ms = 300
+		"retreat":
+			var td := retreat_target - position
+			face_to(td.x)
+			if td.length() > 10 and ai_ms < RETREAT_MAX_MS:
+				var sp := spd * retreat_speed_mul * (float(Content.environment.get("SCALD_SPEED", 0.6)) if slow_ms > 0 else 1.0)
+				m = {"v": steer_to(retreat_target, sp), "walking": true}
+			else:
+				_set_ai("rest")
+		"rest":
+			face_to(delta.x)
+			if dist < REST_WAKE_DIST or ai_ms >= REST_MAX_MS:
+				Sfx.play("roar")
+				Shake.add(2.4, 0.3)
+				_set_ai("pursue")
+				cooldown_ms = 500
+				returned.emit()
+		"trapped":
+			rig.position.x = sin(ai_ms / 25.0) * 1.2
+			var r := float(def["footprint"]["w"]) * 0.75
+			tele.clear().add(["ellipse", position, r, r * 0.4, Color(Pal.CYAN, 0.5 + 0.4 * sin(ai_ms / 70.0)), 2.0])
+			if ai_ms >= trap_ms:
+				tele.clear()
+				_set_ai("pursue")
+				cooldown_ms = 400
+				if AlienState.should_retreat(def, retreats_used, hp_frac):
+					_start_retreat()
+	tick(ms, h)
+	if ai != "dying" and ai != "dead" and ai != "captured":
+		velocity = m["v"]
+		move_and_slide()
+	if m["walking"]:
+		walk_ms += ms
+	if ai != "dying" and ai != "dead" and ai != "captured" and ai != "trapped":
+		animate(m["walking"], ms)
+	if ai != "stagger" and ai != "trapped":
+		rig.position.x = 0
+	rig.position.y = -lift
+	if not cloaked and ai != "dead":
+		var target := 0.6 if hunter_behind(h) else 1.0
+		rig.modulate.a += (target - rig.modulate.a) * 0.2
+	_apply_flash()
+
+func _apply_flash() -> void:
+	if ai == "dead":
+		return
+	var a := rig.modulate.a
+	if flash_ms > 0:
+		rig.modulate = Color(4, 4, 4, a)
+	else:
+		var tint: Color = Color.hex((int(def["look"]["tint"]) << 8) | 0xff) if def.has("look") else Color.WHITE
+		rig.modulate = Color(tint.r, tint.g, tint.b, a)
+
+## Red wedge from the alien toward `aim`, with an amber outline.
+func wedge_telegraph(c: Vector2, radius: float, half: float, k: float) -> void:
+	tele.clear()
+	tele.add(["slice", c, radius, aim - half, aim + half, Color(Pal.RED, 0.12)])
+	tele.add(["slice", c, radius * k, aim - half, aim + half, Color(Pal.RED, 0.22 + 0.2 * k)])
+	tele.add(["slice_outline", c, radius, aim - half, aim + half, Color(Pal.AMBER, 0.9), 1.0])
+
+func in_wedge(h: Hunter, c: Vector2, radius: float, half: float, close := 14.0) -> bool:
+	var d := h.position.distance_to(c)
+	if d > radius:
+		return false
+	var diff := absf(wrapf((h.position - c).angle() - aim, -PI, PI))
+	return diff <= half or d < close
+
+func set_debug(on: bool) -> void:
+	for hb in hurtboxes:
+		hb.set_debug(on and alive)
+
+func _exit_tree() -> void:
+	if is_instance_valid(tele):
+		tele.queue_free()
+	if is_instance_valid(warn):
+		warn.queue_free()

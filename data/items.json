@@ -1,0 +1,1301 @@
+{
+ "ARMOR_SLOTS": [
+  "head",
+  "body",
+  "legs"
+ ],
+ "GEAR_SLOTS": [
+  "weapon",
+  "head",
+  "body",
+  "legs"
+ ],
+ "SLOT_NAMES": {
+  "weapon": "Weapon",
+  "head": "Helmet",
+  "body": "Upper Body",
+  "legs": "Lower Body"
+ },
+ "AUGMENT_SLOTS": 3,
+ "AUGMENT_CATEGORY_COLORS": {
+  "optic": "#3ff0ff",
+  "motor": "#ffb03b",
+  "neural": "#ff4fd8",
+  "bio": "#5cff9d"
+ },
+ "ITEMS": {
+  "hex_chitin": {
+   "id": "hex_chitin",
+   "name": "Hex Chitin",
+   "kind": "material",
+   "rarity": "common",
+   "value": 15,
+   "description": "Hexagonal shell plating. Light, tough and faintly warm."
+  },
+  "razor_talon": {
+   "id": "razor_talon",
+   "name": "Razor Talon",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 40,
+   "description": "A serrated foreclaw that still hums with stored charge."
+  },
+  "scythe_shard": {
+   "id": "scythe_shard",
+   "name": "Scythe Fragment",
+   "kind": "material",
+   "rarity": "common",
+   "value": 25,
+   "description": "A splinter of a severed scythe arm. Holds an edge forever."
+  },
+  "optical_fragment": {
+   "id": "optical_fragment",
+   "name": "Optical Fragment",
+   "kind": "material",
+   "rarity": "common",
+   "value": 20,
+   "description": "A shard of crest membrane that still bends light a little."
+  },
+  "reinforced_chitin": {
+   "id": "reinforced_chitin",
+   "name": "Reinforced Chitin",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 45,
+   "description": "Layered rear plating, fused with machine-grown ceramic."
+  },
+  "phase_membrane": {
+   "id": "phase_membrane",
+   "name": "Phase Membrane",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 160,
+   "description": "The film under the rear plating. It flickers half out of this world."
+  },
+  "optical_membrane": {
+   "id": "optical_membrane",
+   "name": "Optical Membrane",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 60,
+   "description": "Light-bending tissue peeled from a broken optical crest."
+  },
+  "phase_lens": {
+   "id": "phase_lens",
+   "name": "Phase Lens",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 150,
+   "description": "A crest lens that sees half a second into the Veil."
+  },
+  "pristine_scythe": {
+   "id": "pristine_scythe",
+   "name": "Pristine Scythe",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 220,
+   "description": "An unbroken blade arm. Severing one cleanly is a hunter's boast."
+  },
+  "neural_core": {
+   "id": "neural_core",
+   "name": "Neural Core",
+   "kind": "material",
+   "rarity": "very_rare",
+   "value": 600,
+   "description": "The Hexstalker's machine-grown brain. Almost never survives the hunt."
+  },
+  "rift_hide": {
+   "id": "rift_hide",
+   "name": "Rift Hide",
+   "kind": "material",
+   "rarity": "common",
+   "value": 12,
+   "description": "Short bristled hide that sheds rain like oil."
+  },
+  "rift_fang": {
+   "id": "rift_fang",
+   "name": "Rift Fang",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 35,
+   "description": "A hooked fang from the split jaw. Still sharp enough to cut glass."
+  },
+  "rift_quill": {
+   "id": "rift_quill",
+   "name": "Rift Quill",
+   "kind": "material",
+   "rarity": "common",
+   "value": 18,
+   "description": "A barbed dorsal quill. Light, hollow and very stiff."
+  },
+  "rift_sinew": {
+   "id": "rift_sinew",
+   "name": "Haunch Sinew",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 40,
+   "description": "Spring-tight tendon from the hind legs that power its leaps."
+  },
+  "rift_gland": {
+   "id": "rift_gland",
+   "name": "Pack Gland",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 140,
+   "description": "The scent gland that keeps a Rifthound pack in step."
+  },
+  "glass_shard": {
+   "id": "glass_shard",
+   "name": "Wraith Glass",
+   "kind": "material",
+   "rarity": "common",
+   "value": 14,
+   "description": "Cold, curved glass that was part of something alive a moment ago."
+  },
+  "prism_fragment": {
+   "id": "prism_fragment",
+   "name": "Prism Fragment",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 45,
+   "description": "A splinter of the heart prism. Splits light into colours that do not exist."
+  },
+  "mirror_fin": {
+   "id": "mirror_fin",
+   "name": "Mirror Fin",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 40,
+   "description": "A thin reflective fin. Your face in it is a half-second late."
+  },
+  "veil_silk": {
+   "id": "veil_silk",
+   "name": "Veil Silk",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 50,
+   "description": "Gauzy shroud tissue that drifts even when the air is still."
+  },
+  "wraith_prism": {
+   "id": "wraith_prism",
+   "name": "Intact Wraith Prism",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 180,
+   "description": "A whole heart prism. It still throws reflections of the place it came from."
+  },
+  "storm_plume": {
+   "id": "storm_plume",
+   "name": "Storm Plume",
+   "kind": "material",
+   "rarity": "common",
+   "value": 14,
+   "description": "A stiff feather of wire and keratin. It crackles when you brush it."
+  },
+  "coil_filament": {
+   "id": "coil_filament",
+   "name": "Coil Filament",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 45,
+   "description": "Copper winding from the crest, grown rather than wound."
+  },
+  "arc_talon": {
+   "id": "arc_talon",
+   "name": "Arc Talon",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 45,
+   "description": "A hooked talon that still stings the hand holding it."
+  },
+  "capacitor_cell": {
+   "id": "capacitor_cell",
+   "name": "Capacitor Cell",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 50,
+   "description": "A storage cell from the tail capacitor. Half alive, half Grid 7."
+  },
+  "storm_heart": {
+   "id": "storm_heart",
+   "name": "Storm Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 200,
+   "description": "The organ that charges the capacitor. It hums at the frequency of the city grid."
+  },
+  "mire_hide": {
+   "id": "mire_hide",
+   "name": "Mire Hide",
+   "kind": "material",
+   "rarity": "common",
+   "value": 14,
+   "description": "Slick, pitted skin that never quite dries. Smells of the drains."
+  },
+  "acid_sac": {
+   "id": "acid_sac",
+   "name": "Acid Sac",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 45,
+   "description": "A sealed bladder of corrosive bile. Handle by the stalk."
+  },
+  "bile_gland": {
+   "id": "bile_gland",
+   "name": "Bile Gland",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 45,
+   "description": "The throat gland that pressurises its belch. Still twitches."
+  },
+  "rust_shell": {
+   "id": "rust_shell",
+   "name": "Rust Shell Plate",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 50,
+   "description": "Shell grown from scavenged iron. Acid runs off it without biting."
+  },
+  "mire_pearl": {
+   "id": "mire_pearl",
+   "name": "Mire Pearl",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 200,
+   "description": "A green pearl that forms round swallowed metal. It neutralises acid it touches."
+  },
+  "spore_cap": {
+   "id": "spore_cap",
+   "name": "Spore Cap",
+   "kind": "material",
+   "rarity": "common",
+   "value": 16,
+   "description": "A rubbery cap the size of a fist. Squeeze it and it sighs violet dust."
+  },
+  "veil_spore": {
+   "id": "veil_spore",
+   "name": "Veil Spore",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 50,
+   "description": "Crown spores that flicker in and out of sight. Keep them sealed."
+  },
+  "brood_pod": {
+   "id": "brood_pod",
+   "name": "Brood Pod",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 45,
+   "description": "An unopened pod from its flank. Something inside still drifts."
+  },
+  "tendril_fiber": {
+   "id": "tendril_fiber",
+   "name": "Tendril Fiber",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 45,
+   "description": "Tough feeding fiber. Pulls tight when it gets warm."
+  },
+  "mycelial_heart": {
+   "id": "mycelial_heart",
+   "name": "Mycelial Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 220,
+   "description": "A knot of living mycelium that pulses slowly. Status effects slide off whoever carries it."
+  },
+  "maw_hide": {
+   "id": "maw_hide",
+   "name": "Maw Hide",
+   "kind": "material",
+   "rarity": "common",
+   "value": 18,
+   "description": "Thick, rubbery hide scarred by years of scraping through pipes."
+  },
+  "grinder_tooth": {
+   "id": "grinder_tooth",
+   "name": "Grinder Tooth",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 55,
+   "description": "A flat molar the size of a brick. It has ground through rebar."
+  },
+  "bellow_membrane": {
+   "id": "bellow_membrane",
+   "name": "Bellow Membrane",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 55,
+   "description": "Taut membrane from the bellow sac. Tap it and your ears ring."
+  },
+  "digging_claw": {
+   "id": "digging_claw",
+   "name": "Digging Claw",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 55,
+   "description": "A spade-shaped claw worn smooth by concrete."
+  },
+  "sump_plate": {
+   "id": "sump_plate",
+   "name": "Sump Plate",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 60,
+   "description": "Hide plate hardened by sewer minerals. Heavy, and nearly bulletproof."
+  },
+  "maw_heart": {
+   "id": "maw_heart",
+   "name": "Maw Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 260,
+   "description": "A slow, enormous heart. It beats once every few seconds and the floor feels it."
+  },
+  "iron_hide": {
+   "id": "iron_hide",
+   "name": "Iron Hide",
+   "kind": "material",
+   "rarity": "common",
+   "value": 20,
+   "description": "Hide grown through with rusted wire and bolts. It sparks when you cut it."
+  },
+  "mandible_shard": {
+   "id": "mandible_shard",
+   "name": "Mandible Shard",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 60,
+   "description": "A sliver of scrap mandible. Its edge was once a car door."
+  },
+  "ram_plate": {
+   "id": "ram_plate",
+   "name": "Ram Plate",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 60,
+   "description": "Layered brow plate, dented by a hundred walls and still in one piece."
+  },
+  "greave_bolt": {
+   "id": "greave_bolt",
+   "name": "Greave Bolt",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 60,
+   "description": "A bolt as thick as a thumb, grown into the leg armor like bone."
+  },
+  "siege_shell": {
+   "id": "siege_shell",
+   "name": "Siege Shell",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 65,
+   "description": "A riveted shell segment. Heavy enough that it hurts to carry."
+  },
+  "furnace_core": {
+   "id": "furnace_core",
+   "name": "Furnace Core",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 280,
+   "description": "The Ironmaw's furnace organ. It is still warm, and it smells of the smelters."
+  },
+  "ash_scale": {
+   "id": "ash_scale",
+   "name": "Ash Scale",
+   "kind": "material",
+   "rarity": "common",
+   "value": 20,
+   "description": "A grey scale that crumbles to warm ash at the edges."
+  },
+  "cinder_gland": {
+   "id": "cinder_gland",
+   "name": "Cinder Gland",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 60,
+   "description": "A throat gland packed with glowing grit. Keep it away from your pack."
+  },
+  "vent_chimney": {
+   "id": "vent_chimney",
+   "name": "Vent Chimney",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 60,
+   "description": "A hollow spine vent, sooted black inside. Air whistles through it."
+  },
+  "slag_club": {
+   "id": "slag_club",
+   "name": "Slag Club",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 60,
+   "description": "The fused slag knot from the end of its tail. Heavy as a brick."
+  },
+  "ember_heart": {
+   "id": "ember_heart",
+   "name": "Ember Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 270,
+   "description": "A heart that never stops smouldering. It lights the inside of your hand red."
+  },
+  "scrap_alloy": {
+   "id": "scrap_alloy",
+   "name": "Scrap Alloy",
+   "kind": "material",
+   "rarity": "common",
+   "value": 8,
+   "description": "Bent panels and bolts from the street. The Guild buys it by the kilo."
+  },
+  "copper_coil": {
+   "id": "copper_coil",
+   "name": "Copper Coil",
+   "kind": "material",
+   "rarity": "common",
+   "value": 12,
+   "description": "Salvaged winding from a dead transformer. Still warm."
+  },
+  "glowmoss": {
+   "id": "glowmoss",
+   "name": "Glowmoss",
+   "kind": "material",
+   "rarity": "common",
+   "value": 10,
+   "description": "Moss that grew under neon until it learned to glow. Medics brew it into gel."
+  },
+  "coolant_gel": {
+   "id": "coolant_gel",
+   "name": "Coolant Gel",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 20,
+   "description": "Blue gel from leaking cooling lines. A stable base for field medgels."
+  },
+  "preserved_neural_tissue": {
+   "id": "preserved_neural_tissue",
+   "name": "Preserved Neural Tissue",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 120,
+   "description": "Live Hexstalker nerve tissue, sealed at capture. Only a captured Hexstalker gives it."
+  },
+  "intact_optical_membrane": {
+   "id": "intact_optical_membrane",
+   "name": "Intact Optical Membrane",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 110,
+   "description": "A whole crest membrane, lifted from a living Hexstalker. Capture only."
+  },
+  "preserved_rift_marrow": {
+   "id": "preserved_rift_marrow",
+   "name": "Preserved Rift Marrow",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 100,
+   "description": "Marrow drawn from a contained Rifthound. Capture only."
+  },
+  "living_capacitor": {
+   "id": "living_capacitor",
+   "name": "Living Capacitor",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 120,
+   "description": "A capacitor sac drawn from a contained Voltshrike, still holding its charge. Capture only."
+  },
+  "living_bile_culture": {
+   "id": "living_bile_culture",
+   "name": "Living Bile Culture",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 120,
+   "description": "A sealed jar of live bile drawn from a contained Mirebelcher. Capture only."
+  },
+  "living_spore_colony": {
+   "id": "living_spore_colony",
+   "name": "Living Spore Colony",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 130,
+   "description": "A sealed dish of breathing spores from a contained Sporemother. Capture only."
+  },
+  "living_maw_gland": {
+   "id": "living_maw_gland",
+   "name": "Living Maw Gland",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 150,
+   "description": "The vibration-sensing gland from a contained Guttermaw, still twitching at footsteps. Capture only."
+  },
+  "living_iron_marrow": {
+   "id": "living_iron_marrow",
+   "name": "Living Iron Marrow",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 160,
+   "description": "Magnetised marrow drawn from a contained Ironmaw. Iron filings creep toward the jar. Capture only."
+  },
+  "living_cinder_sac": {
+   "id": "living_cinder_sac",
+   "name": "Living Cinder Sac",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 150,
+   "description": "A live cinder sac drawn from a contained Ashcrawler, glowing in a sealed flask. Capture only."
+  },
+  "living_veil_strand": {
+   "id": "living_veil_strand",
+   "name": "Living Veil Strand",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 110,
+   "description": "A strand of veil that still shimmers, taken from a contained Glasswraith. Capture only."
+  },
+  "alpha_rift_mane": {
+   "id": "alpha_rift_mane",
+   "name": "Alpha Rift Mane",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 70,
+   "description": "Thick bristles from a pack leader's neck. Only an Alpha Rifthound grows them."
+  },
+  "alpha_rift_heart": {
+   "id": "alpha_rift_heart",
+   "name": "Pack Leader Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 260,
+   "description": "Still beating faintly. The Riftlings follow its rhythm."
+  },
+  "bloom_crystal": {
+   "id": "bloom_crystal",
+   "name": "Bloom Crystal",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 85,
+   "description": "Pink crystal seeded by a Mutated Glasswraith. Warm to the touch."
+  },
+  "mutated_heart_prism": {
+   "id": "mutated_heart_prism",
+   "name": "Mutated Heart Prism",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 320,
+   "description": "A heart prism grown through with pink crystal. It bends light into knots."
+  },
+  "alpha_scythe_edge": {
+   "id": "alpha_scythe_edge",
+   "name": "Alpha Scythe Edge",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 90,
+   "description": "A scythe edge honed by a thousand cuts. Only an Alpha Hexstalker keeps one this sharp."
+  },
+  "alpha_neural_core": {
+   "id": "alpha_neural_core",
+   "name": "Alpha Neural Core",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 340,
+   "description": "Dense neural tissue that coordinates two blades at once."
+  },
+  "static_ganglion": {
+   "id": "static_ganglion",
+   "name": "Static Ganglion",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 95,
+   "description": "A nerve knot that crackles with stored charge. From a Mutated Hexstalker."
+  },
+  "mutated_neural_core": {
+   "id": "mutated_neural_core",
+   "name": "Mutated Neural Core",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 380,
+   "description": "A neural core fused with grid copper. It hums at mains frequency."
+  },
+  "shock_trap": {
+   "id": "shock_trap",
+   "name": "Shock Trap",
+   "kind": "consumable",
+   "rarity": "uncommon",
+   "value": 40,
+   "description": "Lay it in the target's path; it pins Rifthounds and Hexstalkers in a shock field. Up to 2 per hunt."
+  },
+  "gravity_snare": {
+   "id": "gravity_snare",
+   "name": "Gravity Snare",
+   "kind": "consumable",
+   "rarity": "uncommon",
+   "value": 50,
+   "description": "A gravity well that holds phasing bodies: Glasswraiths and Hexstalkers. Up to 2 per hunt."
+  },
+  "medgel": {
+   "id": "medgel",
+   "name": "Medgel",
+   "kind": "consumable",
+   "rarity": "common",
+   "value": 10,
+   "description": "Restores 45 HP. Up to 3 can be carried into a hunt."
+  },
+  "salvage_blade": {
+   "id": "salvage_blade",
+   "name": "Salvage Blade",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "common",
+   "stats": {
+    "attack": 22
+   },
+   "look": "salvage",
+   "weaponClass": "mono_blade",
+   "description": "Starter blade cut from rail scrap. Reliable, unremarkable."
+  },
+  "talon_edge": {
+   "id": "talon_edge",
+   "name": "Talon Edge",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 30
+   },
+   "look": "talon",
+   "weaponClass": "mono_blade",
+   "description": "Mono Blade MK-II. Razor talons bound to a chitin spine. Bites deeper."
+  },
+  "hex_phase_blade": {
+   "id": "hex_phase_blade",
+   "name": "Hexstalker Phase Blade",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "very_rare",
+   "stats": {
+    "attack": 42,
+    "partDamageMult": 1.5
+   },
+   "look": "phase",
+   "weaponClass": "mono_blade",
+   "description": "Phases through shell to cut what lies beneath. Part damage x1.5."
+  },
+  "salvage_razors": {
+   "id": "salvage_razors",
+   "name": "Salvage Razors",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "common",
+   "stats": {
+    "attack": 22
+   },
+   "look": "razors",
+   "weaponClass": "twin_razors",
+   "description": "Twin Razors. A matched pair of sharpened rail clips. Guild issue."
+  },
+  "salvage_hammer": {
+   "id": "salvage_hammer",
+   "name": "Salvage Breaker",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "common",
+   "stats": {
+    "attack": 24
+   },
+   "look": "hammer",
+   "weaponClass": "impact_hammer",
+   "description": "Impact Hammer. A rail coupling welded to a pipe. Slow, and it hurts."
+  },
+  "guild_hammer": {
+   "id": "guild_hammer",
+   "name": "Guild Breaker MK-II",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 32
+   },
+   "look": "guild_hammer",
+   "weaponClass": "impact_hammer",
+   "description": "Impact Hammer MK-II. Guild-engineered, chitin-faced head with a kinetic core."
+  },
+  "salvage_lance": {
+   "id": "salvage_lance",
+   "name": "Salvage Lance",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "common",
+   "stats": {
+    "attack": 22
+   },
+   "look": "lance",
+   "weaponClass": "mag_lance",
+   "description": "Mag Lance. A charged rail spike on a long haft. Keeps teeth at a distance."
+  },
+  "guild_lance": {
+   "id": "guild_lance",
+   "name": "Guild Coil Lance MK-II",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 30
+   },
+   "look": "guild_lance",
+   "weaponClass": "mag_lance",
+   "description": "Mag Lance MK-II. Guild-engineered coil haft with a mirror-glass tip."
+  },
+  "salvage_greatsword": {
+   "id": "salvage_greatsword",
+   "name": "Salvage Greatblade",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "common",
+   "stats": {
+    "attack": 24
+   },
+   "look": "greatsword",
+   "weaponClass": "great_sword",
+   "description": "Great Sword. A slab of rail track ground to an edge. Needs both hands and a wide berth."
+  },
+  "guild_greatsword": {
+   "id": "guild_greatsword",
+   "name": "Guild Cleaver MK-II",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 32
+   },
+   "look": "guild_greatsword",
+   "weaponClass": "great_sword",
+   "description": "Great Sword MK-II. Guild-engineered, chitin-backed blade with a scythe-steel edge."
+  },
+  "salvage_rifle": {
+   "id": "salvage_rifle",
+   "name": "Salvage Rail Rifle",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "common",
+   "stats": {
+    "attack": 22
+   },
+   "look": "rifle",
+   "weaponClass": "rail_rifle",
+   "description": "Rail Rifle. A coil gun stripped from a transit turret. Six rounds, then reload."
+  },
+  "wraith_rifle": {
+   "id": "wraith_rifle",
+   "name": "Wraithglass Rail Rifle",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 30
+   },
+   "look": "wraith_rifle",
+   "weaponClass": "rail_rifle",
+   "description": "Rail Rifle MK-II. Glasswraith prism optics focus every round."
+  },
+  "cinder_rifle": {
+   "id": "cinder_rifle",
+   "name": "Cinder Rail Rifle",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "rare",
+   "stats": {
+    "attack": 38
+   },
+   "look": "cinder_rifle",
+   "weaponClass": "rail_rifle",
+   "description": "Rail Rifle MK-III. Vent chimneys cool the rails and an ember heart heats every round."
+  },
+  "salvage_caster": {
+   "id": "salvage_caster",
+   "name": "Salvage Bio-Caster",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "common",
+   "stats": {
+    "attack": 22
+   },
+   "look": "caster",
+   "weaponClass": "bio_caster",
+   "description": "Bio-Caster. A pressurised culture flask on a grip. Three charges that grow back."
+  },
+  "guild_caster": {
+   "id": "guild_caster",
+   "name": "Guild Bio-Caster MK-II",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 30
+   },
+   "look": "guild_caster",
+   "weaponClass": "bio_caster",
+   "description": "Bio-Caster MK-II. Guild-engineered, quill-needle nozzle and a hardier culture."
+  },
+  "mire_caster": {
+   "id": "mire_caster",
+   "name": "Mirebelch Caster",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 32
+   },
+   "look": "mire_caster",
+   "weaponClass": "bio_caster",
+   "description": "Bio-Caster MK-II. An acid sac flask on a shell-plate grip. The Mirebelcher signature."
+  },
+  "brood_caster": {
+   "id": "brood_caster",
+   "name": "Broodbloom Caster",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "rare",
+   "stats": {
+    "attack": 38
+   },
+   "look": "brood_caster",
+   "weaponClass": "bio_caster",
+   "description": "Bio-Caster MK-III. A living spore culture fed through a tendril coil. Upgrades the Mirebelch Caster."
+  },
+  "siegebreaker": {
+   "id": "siegebreaker",
+   "name": "Siegebreaker",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "rare",
+   "stats": {
+    "attack": 46
+   },
+   "look": "siegebreaker",
+   "weaponClass": "impact_hammer",
+   "description": "A ram plate forged onto a Gutcrusher haft, with a furnace core in the head. It rings like a bell on every hit."
+  },
+  "gutcrusher": {
+   "id": "gutcrusher",
+   "name": "Gutcrusher",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "rare",
+   "stats": {
+    "attack": 40
+   },
+   "look": "gutcrusher",
+   "weaponClass": "impact_hammer",
+   "description": "Impact Hammer MK-III. Grinder teeth set in a sump-plate head. The Guttermaw signature."
+  },
+  "rift_razors": {
+   "id": "rift_razors",
+   "name": "Riftfang Razors",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 30
+   },
+   "look": "rift_razors",
+   "weaponClass": "twin_razors",
+   "description": "Twin Razors MK-II. Rifthound fangs set in sinew-wrapped grips."
+  },
+  "stormtalon_blade": {
+   "id": "stormtalon_blade",
+   "name": "Stormtalon Blade",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 32
+   },
+   "look": "storm",
+   "weaponClass": "mono_blade",
+   "description": "Mono Blade MK-II. Arc talons along a coil-wound spine. The Voltshrike signature."
+  },
+  "cyan_visor": {
+   "id": "cyan_visor",
+   "name": "Cyan Visor Helm",
+   "kind": "gear",
+   "slot": "head",
+   "rarity": "common",
+   "stats": {
+    "defense": 5
+   },
+   "look": "cyan",
+   "description": "Guild-issue helmet with a cyan HUD visor."
+  },
+  "stalker_visor": {
+   "id": "stalker_visor",
+   "name": "Stalker Visor",
+   "kind": "gear",
+   "slot": "head",
+   "rarity": "rare",
+   "stats": {
+    "defense": 15,
+    "revealCloak": true
+   },
+   "look": "stalker",
+   "description": "Membrane-lined visor. Reveals cloaked aliens as a magenta outline."
+  },
+  "prism_visor": {
+   "id": "prism_visor",
+   "name": "Prism Visor",
+   "kind": "gear",
+   "slot": "head",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 10,
+    "revealDecoys": true
+   },
+   "look": "prism",
+   "description": "Wraith-glass lenses. Mirror decoys show up cracked and grey."
+  },
+  "street_jacket": {
+   "id": "street_jacket",
+   "name": "Street Jacket",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "common",
+   "stats": {
+    "defense": 0
+   },
+   "look": "jacket",
+   "description": "Armored weave jacket. Better than nothing, barely."
+  },
+  "chitin_plate": {
+   "id": "chitin_plate",
+   "name": "Chitin Plate Rig",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 31,
+    "maxHp": 25
+   },
+   "look": "chitin",
+   "description": "Hex chitin plates riveted over a hunter rig. +25 max HP."
+  },
+  "riftfang_coat": {
+   "id": "riftfang_coat",
+   "name": "Riftfang Coat",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 26,
+    "maxHp": 15
+   },
+   "look": "riftfang",
+   "description": "Rift hide over sinew-laced padding, fangs riveted at the collar. +15 max HP."
+  },
+  "shrike_mantle": {
+   "id": "shrike_mantle",
+   "name": "Shrike Mantle",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 22,
+    "maxHp": 10
+   },
+   "look": "shrike",
+   "description": "Storm plumes over capacitor-cell plates. +10 max HP."
+  },
+  "sporeveil_hood": {
+   "id": "sporeveil_hood",
+   "name": "Sporeveil Hood",
+   "kind": "gear",
+   "slot": "head",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 14,
+    "statusGuard": true
+   },
+   "look": "spore",
+   "description": "A veil membrane hood with a spore-cap filter. Every status on you wears off twice as fast."
+  },
+  "mire_waders": {
+   "id": "mire_waders",
+   "name": "Mire Waders",
+   "kind": "gear",
+   "slot": "legs",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 12,
+    "corrosionResist": true
+   },
+   "look": "mire",
+   "description": "Rust-shell greaves over sealed hide. Acid cannot corrode you while you wear them."
+  },
+  "maw_hauberk": {
+   "id": "maw_hauberk",
+   "name": "Maw Hauberk",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "rare",
+   "stats": {
+    "defense": 30,
+    "maxHp": 20,
+    "stunResist": true
+   },
+   "look": "maw",
+   "description": "Sump plates over bellow-membrane padding that soaks up sound. A bellow cannot stagger you. +20 max HP."
+  },
+  "ashweave_gauntlets": {
+   "id": "ashweave_gauntlets",
+   "name": "Ashweave Coat",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 16,
+    "burnResist": true,
+    "maxHp": 10
+   },
+   "look": "ash",
+   "description": "A coat of woven ash scale and cinder-gland lining. Shrugs off Burning."
+  },
+  "ironclad_carapace": {
+   "id": "ironclad_carapace",
+   "name": "Ironclad Carapace",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "rare",
+   "stats": {
+    "defense": 42,
+    "maxHp": 25,
+    "steadfast": true
+   },
+   "look": "iron",
+   "description": "Siege shell segments bolted over a padded frame. Heavy armor: hits no longer knock you back or break your combo. +25 max HP."
+  },
+  "hex_plate_rig": {
+   "id": "hex_plate_rig",
+   "name": "Hexplate Rig",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "rare",
+   "stats": {
+    "defense": 40,
+    "maxHp": 35
+   },
+   "look": "chitin",
+   "description": "Reinforced rear plating layered over phase membrane. +35 max HP."
+  },
+  "guild_boots": {
+   "id": "guild_boots",
+   "name": "Guild Boots",
+   "kind": "gear",
+   "slot": "legs",
+   "rarity": "common",
+   "stats": {
+    "defense": 0
+   },
+   "look": "guild",
+   "description": "Street trousers and steel-capped boots."
+  },
+  "hex_greaves": {
+   "id": "hex_greaves",
+   "name": "Hex Greaves",
+   "kind": "gear",
+   "slot": "legs",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 13,
+    "maxHp": 10
+   },
+   "look": "hex",
+   "description": "Reinforced chitin over the shins and knees. +10 max HP."
+  },
+  "riftfang_mask": {
+   "id": "riftfang_mask",
+   "name": "Riftfang Mask",
+   "kind": "gear",
+   "slot": "head",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 10
+   },
+   "look": "rift",
+   "description": "Hide helm with fang ears and an amber visor."
+  },
+  "rift_boots": {
+   "id": "rift_boots",
+   "name": "Rift Runners",
+   "kind": "gear",
+   "slot": "legs",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 13,
+    "maxHp": 10
+   },
+   "look": "rift",
+   "description": "Hide leggings with bone knee caps."
+  },
+  "veil_mantle": {
+   "id": "veil_mantle",
+   "name": "Veil Mantle",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 26,
+    "maxHp": 10
+   },
+   "look": "glass",
+   "description": "Veil silk over wraith-glass scales. +10 max HP."
+  },
+  "glass_greaves": {
+   "id": "glass_greaves",
+   "name": "Glass Greaves",
+   "kind": "gear",
+   "slot": "legs",
+   "rarity": "uncommon",
+   "stats": {
+    "defense": 13
+   },
+   "look": "glass",
+   "description": "Wraith-glass shin plates over dark leggings."
+  },
+  "phase_optic": {
+   "id": "phase_optic",
+   "name": "Phase Optic",
+   "kind": "augment",
+   "category": "optic",
+   "rarity": "rare",
+   "stats": {
+    "revealCloak": true
+   },
+   "description": "A crest lens grafted behind the eye. See cloaked aliens without the Stalker Visor."
+  },
+  "prism_optic": {
+   "id": "prism_optic",
+   "name": "Prism Optic",
+   "kind": "augment",
+   "category": "optic",
+   "rarity": "uncommon",
+   "stats": {
+    "revealDecoys": true
+   },
+   "description": "Wraith-glass filter. Mirror decoys look cracked, whatever helmet you wear."
+  },
+  "sinew_servos": {
+   "id": "sinew_servos",
+   "name": "Sinew Servos",
+   "kind": "augment",
+   "category": "motor",
+   "rarity": "uncommon",
+   "stats": {
+    "moveSpeedMult": 1.08
+   },
+   "description": "Rifthound sinew wound into the leg servos. Move 8% faster."
+  },
+  "talon_tendons": {
+   "id": "talon_tendons",
+   "name": "Talon Tendons",
+   "kind": "augment",
+   "category": "motor",
+   "rarity": "uncommon",
+   "stats": {
+    "dodgeCostMult": 0.8
+   },
+   "description": "Spring-loaded tendons. Dodges cost 20% less stamina."
+  },
+  "reflex_link": {
+   "id": "reflex_link",
+   "name": "Reflex Link",
+   "kind": "augment",
+   "category": "neural",
+   "rarity": "uncommon",
+   "stats": {
+    "dodgeIframeMs": 60
+   },
+   "description": "Mirror-fin relay on the spine. Dodges stay untouchable 0.06 s longer."
+  },
+  "focus_core": {
+   "id": "focus_core",
+   "name": "Focus Core",
+   "kind": "augment",
+   "category": "neural",
+   "rarity": "rare",
+   "stats": {
+    "skillCostMult": 0.8
+   },
+   "description": "Phase membrane over the motor cortex. Weapon skills cost 20% less stamina."
+  },
+  "pack_gland": {
+   "id": "pack_gland",
+   "name": "Pack Gland Graft",
+   "kind": "augment",
+   "category": "bio",
+   "rarity": "rare",
+   "stats": {
+    "healMult": 1.3
+   },
+   "description": "A Rifthound pack gland boosts healing. Medgels heal 30% more."
+  },
+  "adrenal_culture": {
+   "id": "adrenal_culture",
+   "name": "Adrenal Culture",
+   "kind": "augment",
+   "category": "bio",
+   "rarity": "uncommon",
+   "stats": {
+    "staminaRegenMult": 1.2
+   },
+   "description": "Veil silk culture in the bloodstream. Stamina refills 20% faster."
+  }
+ },
+ "RARITY_COLORS": {
+  "common": "#c9d1e8",
+  "uncommon": "#5cff9d",
+  "rare": "#3ff0ff",
+  "very_rare": "#ff4fd8"
+ },
+ "REMOVED_ARMOR_REFUNDS": {
+  "hex_gauntlets": {
+   "materials": {
+    "hex_chitin": 4,
+    "razor_talon": 1
+   },
+   "credits": 400
+  },
+  "hex_belt": {
+   "materials": {
+    "hex_chitin": 3,
+    "scythe_shard": 1
+   },
+   "credits": 350
+  },
+  "rift_bracers": {
+   "materials": {
+    "rift_hide": 3,
+    "rift_sinew": 1
+   },
+   "credits": 450
+  },
+  "rift_belt": {
+   "materials": {
+    "rift_hide": 2,
+    "rift_quill": 3
+   },
+   "credits": 400
+  },
+  "glass_gauntlets": {
+   "materials": {
+    "glass_shard": 4,
+    "mirror_fin": 1
+   },
+   "credits": 450
+  },
+  "veil_sash": {
+   "materials": {
+    "veil_silk": 2,
+    "glass_shard": 2
+   },
+   "credits": 400
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "MODIFIERS": {
+  "storm": {
+   "id": "storm",
+   "name": "Storm Grid",
+   "bonus": 0.2,
+   "text": "Hazards cycle 40% faster and hit 50% harder, you and the target alike."
+  },
+  "frenzy": {
+   "id": "frenzy",
+   "name": "Frenzied Target",
+   "bonus": 0.25,
+   "text": "The target moves 15% faster and hits 15% harder."
+  },
+  "lean": {
+   "id": "lean",
+   "name": "Lean Supplies",
+   "bonus": 0.15,
+   "text": "No medgels on this hunt. Traps still allowed."
+  },
+  "rush": {
+   "id": "rush",
+   "name": "Rush Order",
+   "bonus": 0.2,
+   "text": "The client wants it done in 8 minutes. Run out of time and the contract fails."
+  }
+ },
+ "MODIFIER_IDS": [
+  "storm",
+  "frenzy",
+  "lean",
+  "rush"
+ ],
+ "STORM_SPEED": 1.4,
+ "STORM_DAMAGE": 1.5,
+ "FRENZY_SPEED": 1.15,
+ "FRENZY_DAMAGE": 1.15,
+ "RUSH_LIMIT_MS": 480000
+}

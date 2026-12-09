@@ -1,0 +1,34 @@
+{
+ "TRAPS": {
+  "shock_trap": {
+   "id": "shock_trap",
+   "name": "Shock Trap",
+   "holdMs": 6000,
+   "color": "#3ff0ff"
+  },
+  "gravity_snare": {
+   "id": "gravity_snare",
+   "name": "Gravity Snare",
+   "holdMs": 7000,
+   "color": "#b06aff"
+  }
+ },
+ "TRAP_KINDS": [
+  "shock_trap",
+  "gravity_snare"
+ ],
+ "CAPTURE_HP_FRAC": 0.25,
+ "TRAP_DIMINISH": [
+  1,
+  0.6,
+  0.35
+ ],
+ "CONTAIN_MS": 1500,
+ "CONTAIN_RANGE": 56,
+ "TRAP_ARM_MS": 600,
+ "TRAP_RADIUS": 24,
+ "MAX_TRAPS_PER_KIND": 2,
+ "CAPTURE_LICENSE_FLAG": "license.capture",
+ "CAPTURE_LICENSE_HR": 3,
+ "CAPTURE_LOCKED_TEXT": "Guild certification comes in Chapter 2, through Dr Kade."
+}

@@ -1,0 +1,188 @@
+class_name Hunt
+## Hunt lifecycle (port of systems/hunt.ts): start, part breaks, downs, completion, and a
+## settlement that rolls rewards exactly once per hunt id.
+
+static func storymission_done(save: Dictionary, c: Dictionary) -> bool:
+	return c.get("story", false) and (int(save["clears"].get(c["id"], 0)) > 0 or save["flags"].has("cleared:%s" % c["id"]))
+
+static func gate_met(save: Dictionary, c: Dictionary) -> bool:
+	if not c.has("gate"):
+		return true
+	var alien: Dictionary = Content.aliens[c["targetAlienId"]]
+	return int(save["progression"]["hunterRank"]) >= int(c["gate"]["hr"]) and Research.research_of(save, Content.species_key(alien))["rl"] >= int(c["gate"]["rl"])
+
+static func is_contract_unlocked(save: Dictionary, c: Dictionary) -> bool:
+	if storymission_done(save, c):
+		return false
+	if save["unlockedContractIds"].has(c["id"]):
+		return true
+	var conds: Array = c.get("unlockConditions", [])
+	if conds.is_empty():
+		return false
+	for f in conds:
+		if not save["flags"].has(f):
+			return false
+	return gate_met(save, c)
+
+## Returns {save, hunt}. The save's hunt counter goes up by one.
+static func start(save: Dictionary, contract_id: String, nonce: String, mods: Array = []) -> Dictionary:
+	var c: Dictionary = Content.contracts_by_id[contract_id]
+	assert(is_contract_unlocked(save, c), "Contract %s is locked" % contract_id)
+	var counter := int(save["huntCounter"]) + 1
+	var hunt_id := "%s#%d-%s" % [contract_id, counter, nonce]
+	var s := save.duplicate(true)
+	s["huntCounter"] = counter
+	s["expeditions"] = int(s.get("expeditions", 0)) + 1
+	var h := {
+		"huntId": hunt_id, "contractId": contract_id, "seed": Rng.hash_string(hunt_id), "state": "active",
+		"brokenParts": [], "opportunities": [], "downs": 0, "elapsedMs": 0,
+		"research": {"clues": [], "sighted": false},
+	}
+	if not mods.is_empty():
+		h["modifiers"] = mods.duplicate()
+	return {"save": s, "hunt": h}
+
+## True only the first time a part breaks in this hunt.
+static func register_part_break(hunt: Dictionary, part_id: String) -> bool:
+	if hunt["state"] != "active" or hunt["brokenParts"].has(part_id):
+		return false
+	var c: Dictionary = Content.contracts_by_id[hunt["contractId"]]
+	var defs: Array = [Content.aliens[c["targetAlienId"]]]
+	if c.has("second"):
+		defs.append(Content.aliens[c["second"]["alienId"]])
+	for a in defs:
+		for p in a["parts"]:
+			if p["id"] == part_id:
+				hunt["brokenParts"].append(part_id)
+				hunt["opportunities"].append("%s:%s" % [p["breakKind"], part_id])
+				return true
+	return false
+
+static func register_down(hunt: Dictionary) -> void:
+	if hunt["state"] == "active":
+		hunt["downs"] += 1
+
+static func register_clue(hunt: Dictionary, index: int) -> void:
+	if hunt["state"] == "active" and not hunt["research"]["clues"].has(index):
+		hunt["research"]["clues"].append(index)
+
+static func register_sighting(hunt: Dictionary) -> void:
+	if hunt["state"] == "active":
+		hunt["research"]["sighted"] = true
+
+static func complete(hunt: Dictionary, elapsed_ms: int, outcome := "elimination") -> void:
+	if hunt["state"] != "active":
+		return
+	var c: Dictionary = Content.contracts_by_id[hunt["contractId"]]
+	if outcome == "capture" and c.get("allowCapture", true) == false:
+		outcome = "elimination"
+	hunt["state"] = "success"
+	hunt["elapsedMs"] = elapsed_ms
+	hunt["outcome"] = outcome
+	hunt["opportunities"].append("completion")
+	hunt["opportunities"].append(outcome)
+	if hunt["downs"] == 0:
+		hunt["opportunities"].append("optional:noDowns")
+
+static func fail(hunt: Dictionary, elapsed_ms: int) -> void:
+	if hunt["state"] != "active":
+		return
+	hunt["state"] = "failed"
+	hunt["elapsedMs"] = elapsed_ms
+
+static func resolve_rewards(hunt: Dictionary) -> Dictionary:
+	if hunt["state"] != "success":
+		return {"items": {}, "credits": 0, "opportunities": []}
+	var c: Dictionary = Content.contracts_by_id[hunt["contractId"]]
+	var tables := []
+	for t in Content.reward_tables:
+		if c["rewardTableIds"].has(t["id"]):
+			tables.append(t)
+	return Loot.roll_opportunities(int(hunt["seed"]), hunt["opportunities"], tables)
+
+static func modifier_bonus(mods) -> float:
+	var b := 0.0
+	for m in (mods if mods != null else []):
+		b += float(Content.modifiers["MODIFIERS"][m]["bonus"])
+	return Rng.jsround(b * 100.0) / 100.0
+
+static func is_settled(save: Dictionary, hunt_id: String) -> bool:
+	for e in save["ledger"]:
+		if e["huntId"] == hunt_id:
+			return true
+	var pr = save.get("pendingRewards")
+	return save["completedHuntIds"].has(hunt_id) or (pr != null and pr.get("huntId") == hunt_id)
+
+## Rolls rewards once and stores them unclaimed, with records, rank, research and flags.
+## Settling the same hunt again changes nothing.
+static func finalize(save: Dictionary, hunt: Dictionary) -> Dictionary:
+	assert(hunt["state"] != "active", "Hunt still active")
+	if is_settled(save, hunt["huntId"]):
+		return save
+	var success: bool = hunt["state"] == "success"
+	var result := resolve_rewards(hunt)
+	var bonus := modifier_bonus(hunt.get("modifiers")) if success else 0.0
+	var rank := Rank.apply_hunt_xp(save, hunt["contractId"], success, hunt["brokenParts"].size(), hunt["downs"], bonus)
+	var outcome: String = hunt.get("outcome", "elimination") if success else ""
+	var study := Research.apply_hunt_research(rank["save"], hunt["contractId"], hunt["research"], hunt["brokenParts"], success, outcome)
+	var studied: Dictionary = study["save"]
+	var s := save.duplicate(true)
+	var done: Array = s["completedHuntIds"]
+	done.append(hunt["huntId"])
+	s["completedHuntIds"] = done.slice(maxi(0, done.size() - 200))
+	var entry := {"huntId": hunt["huntId"], "contractId": hunt["contractId"], "outcome": "success" if success else "failed",
+		"settledAt": Time.get_unix_time_from_system() * 1000, "credits": result["credits"], "items": result["items"].duplicate(),
+		"hrXp": rank["xp"]["total"], "rlXp": study["research"]["total"]}
+	if outcome != "":
+		entry["ended"] = outcome
+	s["ledger"].append(entry)
+	var pending := {
+		"huntId": hunt["huntId"], "contractId": hunt["contractId"], "success": success, "elapsedMs": hunt["elapsedMs"],
+		"brokenParts": hunt["brokenParts"].duplicate(), "downs": hunt["downs"], "result": result, "claimed": false,
+		"rank": {"xp": rank["xp"]["total"], "lines": rank["xp"]["lines"], "before": rank["rankBefore"], "after": rank["rankAfter"],
+			"promotion": rank["promotion"].get("title", "")},
+		"research": study["research"],
+	}
+	if outcome != "":
+		pending["outcome"] = outcome
+	if hunt.has("partOutcomes"):
+		pending["partOutcomes"] = hunt["partOutcomes"].duplicate()
+	if hunt.has("modifiers"):
+		pending["modifiers"] = hunt["modifiers"].duplicate()
+	s["pendingRewards"] = pending
+	s["flags"] = studied["flags"]
+	s["progression"] = rank["save"]["progression"]
+	s["research"] = studied["research"]
+	if success:
+		var c: Dictionary = Content.contracts_by_id[hunt["contractId"]]
+		var add := ["cleared:%s" % hunt["contractId"]]
+		if outcome == "capture":
+			add.append("captured:%s" % hunt["contractId"])
+		add.append_array(c.get("onClearFlags", []))
+		for f in add:
+			if not s["flags"].has(f):
+				s["flags"].append(f)
+		s["clears"][hunt["contractId"]] = int(save["clears"].get(hunt["contractId"], 0)) + 1
+		var best = save["bestHunts"].get(hunt["contractId"])
+		if best == null or hunt["elapsedMs"] < int(best):
+			s["bestHunts"][hunt["contractId"]] = hunt["elapsedMs"]
+	return s
+
+## Moves pending rewards into the inventory. Claiming twice adds nothing.
+static func claim_pending(save: Dictionary) -> Dictionary:
+	var p = save.get("pendingRewards")
+	if p == null or p["claimed"]:
+		return save
+	var s := save.duplicate(true)
+	for id in p["result"]["items"]:
+		s["inventory"][id] = int(s["inventory"].get(id, 0)) + int(p["result"]["items"][id])
+	s["credits"] = int(s["credits"]) + int(p["result"]["credits"])
+	s["pendingRewards"]["claimed"] = true
+	return s
+
+## Consumables used during a hunt are spent on success or failure.
+static func spend_supplies(save: Dictionary, used: Dictionary) -> Dictionary:
+	var s := save.duplicate(true)
+	for id in used:
+		s["inventory"][id] = maxi(0, int(s["inventory"].get(id, 0)) - int(used[id]))
+	return s

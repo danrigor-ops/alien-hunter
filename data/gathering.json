@@ -1,0 +1,37 @@
+{
+ "GATHER_KINDS": {
+  "scrap": {
+   "id": "scrap",
+   "itemId": "scrap_alloy",
+   "label": "SCRAP",
+   "color": "#c8ccd8",
+   "min": 2,
+   "max": 3
+  },
+  "copper": {
+   "id": "copper",
+   "itemId": "copper_coil",
+   "label": "COPPER",
+   "color": "#f0a060",
+   "min": 1,
+   "max": 2
+  },
+  "moss": {
+   "id": "moss",
+   "itemId": "glowmoss",
+   "label": "GLOWMOSS",
+   "color": "#9dff5c",
+   "min": 1,
+   "max": 3
+  },
+  "coolant": {
+   "id": "coolant",
+   "itemId": "coolant_gel",
+   "label": "COOLANT",
+   "color": "#3ff0ff",
+   "min": 1,
+   "max": 1
+  }
+ },
+ "RESPAWN_EXPEDITIONS": 2
+}

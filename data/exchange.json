@@ -1,0 +1,275 @@
+{
+ "SRC": {
+  "perHunt": 1,
+  "perVariantHunt": 2,
+  "allParts": 1
+ },
+ "EXCHANGE": [
+  {
+   "species": "hexstalker",
+   "itemId": "razor_talon",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "hexstalker",
+   "itemId": "reinforced_chitin",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "hexstalker",
+   "itemId": "optical_membrane",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "hexstalker",
+   "itemId": "pristine_scythe",
+   "src": 8,
+   "rl": 4
+  },
+  {
+   "species": "hexstalker",
+   "itemId": "phase_membrane",
+   "src": 8,
+   "rl": 4
+  },
+  {
+   "species": "hexstalker",
+   "itemId": "phase_lens",
+   "src": 8,
+   "rl": 5,
+   "organ": true
+  },
+  {
+   "species": "hexstalker",
+   "itemId": "neural_core",
+   "src": 20,
+   "rl": 5,
+   "organ": true
+  },
+  {
+   "species": "hexstalker",
+   "itemId": "mutated_neural_core",
+   "src": 16,
+   "rl": 5,
+   "organ": true,
+   "variant": "hexstalker_mutated"
+  },
+  {
+   "species": "rifthound",
+   "itemId": "rift_fang",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "rifthound",
+   "itemId": "rift_sinew",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "rifthound",
+   "itemId": "rift_gland",
+   "src": 8,
+   "rl": 5,
+   "organ": true
+  },
+  {
+   "species": "glasswraith",
+   "itemId": "prism_fragment",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "glasswraith",
+   "itemId": "mirror_fin",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "glasswraith",
+   "itemId": "veil_silk",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "glasswraith",
+   "itemId": "wraith_prism",
+   "src": 8,
+   "rl": 5,
+   "organ": true
+  },
+  {
+   "species": "mirebelcher",
+   "itemId": "acid_sac",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "mirebelcher",
+   "itemId": "bile_gland",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "mirebelcher",
+   "itemId": "rust_shell",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "mirebelcher",
+   "itemId": "mire_pearl",
+   "src": 8,
+   "rl": 5,
+   "organ": true
+  },
+  {
+   "species": "sporemother",
+   "itemId": "veil_spore",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "sporemother",
+   "itemId": "brood_pod",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "sporemother",
+   "itemId": "tendril_fiber",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "sporemother",
+   "itemId": "mycelial_heart",
+   "src": 8,
+   "rl": 5,
+   "organ": true
+  },
+  {
+   "species": "guttermaw",
+   "itemId": "grinder_tooth",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "guttermaw",
+   "itemId": "bellow_membrane",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "guttermaw",
+   "itemId": "digging_claw",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "guttermaw",
+   "itemId": "sump_plate",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "guttermaw",
+   "itemId": "maw_heart",
+   "src": 8,
+   "rl": 5,
+   "organ": true
+  },
+  {
+   "species": "ashcrawler",
+   "itemId": "cinder_gland",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "ashcrawler",
+   "itemId": "vent_chimney",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "ashcrawler",
+   "itemId": "slag_club",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "ashcrawler",
+   "itemId": "ember_heart",
+   "src": 8,
+   "rl": 5,
+   "organ": true
+  },
+  {
+   "species": "ironmaw",
+   "itemId": "mandible_shard",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "ironmaw",
+   "itemId": "ram_plate",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "ironmaw",
+   "itemId": "greave_bolt",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "ironmaw",
+   "itemId": "siege_shell",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "ironmaw",
+   "itemId": "furnace_core",
+   "src": 8,
+   "rl": 5,
+   "organ": true
+  },
+  {
+   "species": "voltshrike",
+   "itemId": "coil_filament",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "voltshrike",
+   "itemId": "arc_talon",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "voltshrike",
+   "itemId": "capacitor_cell",
+   "src": 3,
+   "rl": 3
+  },
+  {
+   "species": "voltshrike",
+   "itemId": "storm_heart",
+   "src": 8,
+   "rl": 5,
+   "organ": true
+  },
+  {
+   "species": "glasswraith",
+   "itemId": "mutated_heart_prism",
+   "src": 16,
+   "rl": 5,
+   "organ": true,
+   "variant": "glasswraith_mutated"
+  }
+ ]
+}

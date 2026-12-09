@@ -1,0 +1,69 @@
+{
+ "MAX_HR": 30,
+ "PROMOTION_RANKS": [
+  4,
+  7,
+  11,
+  16,
+  21,
+  26,
+  30
+ ],
+ "HRXP": {
+  "perPart": 15,
+  "noDowns": 20
+ },
+ "PROMOTIONS": [
+  {
+   "rank": 4,
+   "flag": "promotion.hr4",
+   "title": "Glass Ceiling",
+   "contractId": "GW-004",
+   "minParts": 2,
+   "noDowns": false,
+   "text": "Clear GW-004 and break at least two of the Glasswraith's parts."
+  },
+  {
+   "rank": 7,
+   "flag": "promotion.hr7",
+   "title": "Ghost Protocol",
+   "contractId": "HX-017",
+   "minParts": 4,
+   "noDowns": true,
+   "text": "Clear HX-017 with every Hexstalker part broken and no incapacitations."
+  }
+ ],
+ "HR_THRESHOLDS": [
+  0,
+  0,
+  100,
+  400,
+  900,
+  1600,
+  2500,
+  3600,
+  4900,
+  6400,
+  8100,
+  10000,
+  12100,
+  14400,
+  16900,
+  19600,
+  22500,
+  25600,
+  28900,
+  32400,
+  36100,
+  40000,
+  44100,
+  48400,
+  52900,
+  57600,
+  62500,
+  67600,
+  72900,
+  78400,
+  84100
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "ELEMENT_NAMES": {
+  "arc": "Arc",
+  "thermal": "Thermal"
+ },
+ "HAZARD_ELEMENT": {
+  "arc": "arc",
+  "steam": "thermal"
+ },
+ "ENV_TARGET_DAMAGE_MULT": 4,
+ "ARC_STUN_MS": 1500,
+ "STUN_DIMINISH": [
+  1,
+  0.5,
+  0.25
+ ],
+ "SCALD_MS": 3000,
+ "SCALD_SPEED": 0.6,
+ "CORRODE_MULT": 1.33,
+ "CORRODE_MS": 6000,
+ "SPORED_REGEN": 0.35,
+ "SPORED_MS": 5000,
+ "STATUS_GUARD_MULT": 0.5,
+ "STUN_MS": 1200,
+ "BURN_MS": 4000,
+ "BURN_TICK_MS": 800,
+ "BURN_DAMAGE": 3
+}

@@ -1,0 +1,289 @@
+extends Node
+## Developer hooks driven by command-line user args (after `--`). Idle in normal play.
+##   --tour=<dir>   play title > hub > board > a bot hunt > results > forge, saving screenshots
+##   --bot-test     headless: a bot plays HX-017 to the end; exit code 0 if the hunt settled
+##   --seconds=<n>  give up after n seconds of real time (default 600)
+
+var tour_dir := ""
+var bot_test := false
+var active := false
+var shots := {}
+var hunt_scene: HuntScene
+var t0 := 0
+var limit := 600.0
+var hunts_done := 0
+
+func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--tour="):
+			tour_dir = a.substr(7)
+		elif a == "--bot-test":
+			bot_test = true
+		elif a.begins_with("--seconds="):
+			limit = float(a.substr(10))
+	active = tour_dir != "" or bot_test
+	if active:
+		t0 = Time.get_ticks_msec()
+		if tour_dir != "":
+			DirAccess.make_dir_recursive_absolute(tour_dir)
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		Game.options["tips"] = true
+
+func _process(_dt: float) -> void:
+	if not active:
+		return
+	if (Time.get_ticks_msec() - t0) / 1000.0 > limit:
+		printerr("DEV: time limit reached")
+		get_tree().quit(2)
+	if hunt_scene and is_instance_valid(hunt_scene):
+		_watch_hunt(hunt_scene)
+
+func shot(name: String) -> void:
+	if tour_dir == "" or shots.has(name):
+		return
+	shots[name] = true
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	img.save_png("%s/%s.png" % [tour_dir, name])
+	print("DEV: shot ", name)
+
+func wait(s: float) -> void:
+	await get_tree().create_timer(s, true, false, true).timeout
+
+func on_title_ready(t: TitleScene) -> void:
+	if not active:
+		return
+	await wait(1.0)
+	await shot("01-title")
+	t.show_menu()
+	await wait(0.6)
+	await shot("02-title-menu")
+	Game.new_game()
+	_kit_out()
+	Game.goto("res://scenes/hub.tscn")
+
+## Bot test only: craft and wear the Hexstalker set so the autopilot survives reliably.
+func _kit_out() -> void:
+	var hex_mats := ["hex_chitin", "razor_talon", "optical_fragment", "scythe_shard", "reinforced_chitin"]
+	Game.grant_test_materials()
+	var s: Dictionary = Game.save
+	for r in Content.recipes:
+		var ok := true
+		for m in r["materials"]:
+			if not m in hex_mats:
+				ok = false
+		var item: Dictionary = Content.items.get(r["outputItemId"], {})
+		if not ok or item.get("kind", "") != "gear":
+			continue
+		if item["slot"] == "weapon" and r["outputItemId"] != "talon_edge":
+			continue
+		s = Crafting.craft(s, r)["save"]
+		s = Crafting.equip(s, r["outputItemId"])
+	Game.save = s
+	Game.write_save()
+	print("DEV: bot kit ", Game.save["equipped"])
+
+func on_hub_ready(h: HubScene) -> void:
+	if not active:
+		return
+	if hunts_done > 0:
+		await wait(0.8)
+		await shot("12-hub-after")
+		h.open("forge")
+		await wait(0.6)
+		var fp: ForgePanel = h.panel
+		for i in fp.rows.size():
+			if fp.rows[i]["id"] == "talon_edge":
+				fp._select(i)
+		await wait(0.4)
+		await shot("13-forge")
+		fp._set_tab("equip")
+		await wait(0.4)
+		await shot("14-locker")
+		print("DEV: tour complete")
+		get_tree().quit(0)
+		return
+	await wait(1.2)
+	await shot("03-hub")
+	h.open("board")
+	await wait(0.6)
+	await shot("04-board")
+	var bp: BoardPanel = h.panel
+	bp._deploy(Content.contracts_by_id["HX-017"])
+
+func on_hunt_ready(s: HuntScene) -> void:
+	if not active:
+		return
+	hunt_scene = s
+	s.bot = HuntBot.new()
+	Engine.time_scale = 6.0 if bot_test else 2.0
+	await wait(2.5)
+	await shot("05-hunt-start")
+
+func _watch_hunt(s: HuntScene) -> void:
+	var a := s.alien
+	if a == null:
+		return
+	if s.tracks.size() > 0 and s.tracks[0]["done"] and not a.revealed:
+		_once("06-tracks", 0.4)
+	if a.revealed and a.ai == "telegraph" and a.ai_ms > 300:
+		_once("07-telegraph", 0.0)
+	if s.hunt["brokenParts"].size() >= 1:
+		_once("08-part-broken", 0.25)
+	if s.hunt["brokenParts"].size() >= 3 or (a.enraged and s.hunt["brokenParts"].size() >= 2):
+		_once("09-parts-broken", 0.3)
+	if s.ended:
+		_once("10-victory", 0.4)
+
+var _pending := {}
+func _once(name: String, delay: float) -> void:
+	if _pending.has(name):
+		return
+	_pending[name] = true
+	if delay > 0:
+		await wait(delay)
+	shot(name)
+
+func on_results_ready(r: ResultsScene) -> void:
+	if not active:
+		return
+	Engine.time_scale = 1.0
+	hunt_scene = null
+	hunts_done += 1
+	var pr: Dictionary = Game.save["pendingRewards"]
+	print("DEV: hunt settled success=%s time=%s parts=%s downs=%d credits=%d items=%s" % [pr["success"], UI.fmt_time(int(pr["elapsedMs"])), str(pr["brokenParts"]), int(pr["downs"]), int(pr["result"]["credits"]), str(pr["result"]["items"])])
+	await wait(1.0)
+	await shot("11-results")
+	if bot_test:
+		r._back()
+		await wait(0.5)
+		var inv: Dictionary = Game.save["inventory"]
+		var ok: bool = pr["success"] and Game.save["pendingRewards"]["claimed"] and int(inv.get("hex_chitin", 0)) > 0
+		print("DEV: BOT TEST ", "PASSED" if ok else "FAILED (hunt did not succeed)")
+		get_tree().quit(0 if ok else 1)
+		return
+	r._back()
+
+## Autopilot for the hunt: reads tracks, then fights, dodging telegraphs and going for parts.
+class HuntBot extends RefCounted:
+	var dodged := false
+	var heal_cd := 0.0
+	var attack_cd := 0
+	var last_hp := 0
+	var n := 0
+	var stuck_ms := 0
+	var no_progress := 0
+	var last_d := INF
+	func frame(s: HuntScene, f: Dictionary) -> Dictionary:
+		var h := s.hunter
+		var a := s.alien
+		var out := {"moveX": 0.0, "moveY": 0.0}
+		if h.hp < last_hp and OS.get_cmdline_user_args().has("--bot-log"):
+			print("BOT hit -%d hp=%d by %s ai=%s ai_ms=%d dist=%d hstate=%s" % [last_hp - h.hp, h.hp, a.move.get("id", "?"), a.ai, a.ai_ms, (a.position - h.position).length(), h.state])
+		last_hp = h.hp
+		n += 1
+		if n % 900 == 0 and OS.get_cmdline_user_args().has("--bot-log"):
+			print("BOT t=%ds hs=%s st=%d regs=%s hp=%d ai=%s revealed=%s alienhp=%d dist=%d hpos=%s apos=%s" % [n / 60, h.state, int(h.stamina), str(a.regions().map(func(r): return [r["id"], int(r["x"]), int(r["y"])])), h.hp, a.ai, a.revealed, int(a.state["hp"]), (a.position - h.position).length(), h.position, a.position])
+		if s.ended or h.state == "down":
+			return out
+		if not a.revealed:
+			for t in s.tracks:
+				if not t["done"]:
+					var d: Vector2 = t["pos"] - h.position
+					if d.length() < 18:
+						out["interact"] = true
+					else:
+						var v := _toward(s, h.position, t["pos"])
+						out["moveX"] = v.x
+						out["moveY"] = v.y
+					return out
+		if not a.alive:
+			return out
+		# Heal when low
+		heal_cd -= 1
+		if h.hp < int(s.stats["maxHp"]) * 0.4 and s.medgels_left() > 0 and h.state == "normal" and heal_cd <= 0 and a.ai != "telegraph":
+			heal_cd = 90
+			out["item"] = true
+			return out
+		var to_a := a.position - h.position
+		# Dodge a telegraphed attack late in its wind-up, away from the alien.
+		if a.ai != "telegraph":
+			dodged = false
+		if a.ai == "telegraph" and not a.move.is_empty() and not dodged:
+			var T := float(a.move["telegraphMs"]) * (a.enraged_tele_mul if a.enraged else 1.0)
+			var reach := 130.0 if a.move["id"] == "crestPulse" else (200.0 if a.move["id"] == "lunge" else 110.0)
+			if to_a.length() < reach and a.ai_ms > T - 200:
+				dodged = true
+				var away := -to_a.normalized()
+				if a.move["id"] == "lunge":
+					away = Vector2(-to_a.normalized().y, to_a.normalized().x)
+				out["dodge"] = true
+				out["moveX"] = away.x
+				out["moveY"] = away.y
+				return out
+		var winding := false
+		if a.ai == "telegraph" and not dodged and not a.move.is_empty():
+			var T2 := float(a.move["telegraphMs"]) * (a.enraged_tele_mul if a.enraged else 1.0)
+			winding = a.ai_ms > T2 - 480
+		if not a.revealed:
+			var v0 := _toward(s, h.position, a.position)
+			out["moveX"] = v0.x
+			out["moveY"] = v0.y
+			return out
+		# Choose a target point: an intact part, else the body.
+		var target_region := {}
+		var best := INF
+		for r in a.regions():
+			var dd := Vector2(r["x"], r["y"]).distance_to(h.position)
+			if r["id"] == "body" or (stuck_ms > 0):
+				dd += 120.0
+			if dd < best:
+				best = dd
+				target_region = r
+		if stuck_ms > 0:
+			stuck_ms -= 1
+			for r in a.regions():
+				if r["id"] == "body":
+					target_region = r
+		var rp := Vector2(target_region["x"], target_region["y"])
+		var outward := rp - a.position
+		var sx := signf(outward.x) if absf(outward.x) > 4 else (-1.0 if h.position.x < a.position.x else 1.0)
+		var goal := Vector2(rp.x + sx * 18, a.position.y + 4)
+		var d := goal - h.position
+		if d.length() > 6:
+			if d.length() < last_d - 0.3:
+				no_progress = 0
+			else:
+				no_progress += 1
+			last_d = d.length()
+			if no_progress > 150:
+				no_progress = 0
+				stuck_ms = 300
+			var v := _toward(s, h.position, goal)
+			out["moveX"] = v.x
+			out["moveY"] = v.y
+			attack_cd -= 1
+			if to_a.length() < 44 and not winding and attack_cd <= 0:
+				attack_cd = 6
+				var f2 := (rp - (h.position + Vector2(0, -16))).normalized()
+				out["moveX"] = f2.x * 0.5
+				out["moveY"] = f2.y * 0.5
+				out["attack"] = true
+			return out
+		# In place: face the region and swing.
+		var face := (rp - (h.position + Vector2(0, -16))).normalized()
+		out["moveX"] = face.x * 0.5
+		out["moveY"] = face.y * 0.5
+		attack_cd -= 1
+		if attack_cd <= 0 and not winding:
+			attack_cd = 6
+			out["attack"] = true
+		return out
+
+	func _toward(s: HuntScene, from: Vector2, to: Vector2) -> Vector2:
+		if s.world.line_clear(from, to):
+			return (to - from).normalized()
+		var p := s.world.path(from, to)
+		if p.size() > 1:
+			return (p[1] - from).normalized()
+		return (to - from).normalized()
