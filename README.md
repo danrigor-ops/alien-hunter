@@ -11,6 +11,10 @@ quests, the Augment Clinic and the SRC exchange. Armor is 3 slots (helmet, upper
 All in-game art is code-drawn placeholder art, ready to be swapped for SpriteCook exports. The title key
 art and logo are final.
 
+## Play in the browser
+https://danrigor-ops.github.io/alien-hunter/ (phone or PC; on a phone, Add to Home Screen installs it). Updated with
+`tools/publish_web.sh`, which pushes the Web export to the `gh-pages` branch.
+
 ## Run it
 1. Install Godot 4.5 (standard build, not .NET).
 2. Open Godot, choose Import, pick `project.godot` in this folder, then press F5.
