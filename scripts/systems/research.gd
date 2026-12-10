@@ -73,3 +73,24 @@ static func apply_hunt_research(save: Dictionary, contract_id: String, events: D
 	s["flags"] = flags
 	s["research"][species] = nxt
 	return {"save": s, "research": {"species": species, "total": total, "lines": lines, "before": before, "after": rl_for(nxt["rlXp"]), "src": src}}
+
+## Whether the hunter can trade for an exchange entry: {ok, reason} with reason variant, rl or src.
+static func check_exchange(save: Dictionary, e: Dictionary) -> Dictionary:
+	var r := research_of(save, e["species"])
+	if e.has("variant") and not save["flags"].has("variant.discovered.%s" % e["variant"]):
+		return {"ok": false, "reason": "variant"}
+	if int(r["rl"]) < int(e["rl"]):
+		return {"ok": false, "reason": "rl"}
+	if int(r["src"]) < int(e["src"]):
+		return {"ok": false, "reason": "src"}
+	return {"ok": true, "reason": ""}
+
+## Spends that species' SRC on one item. Unchanged when the hunter does not qualify.
+static func exchange(save: Dictionary, e: Dictionary) -> Dictionary:
+	if not check_exchange(save, e)["ok"]:
+		return save
+	var s := save.duplicate(true)
+	var cur: Dictionary = s["research"][e["species"]]
+	cur["src"] = int(cur["src"]) - int(e["src"])
+	s["inventory"][e["itemId"]] = int(s["inventory"].get(e["itemId"], 0)) + 1
+	return s

@@ -3,18 +3,23 @@ extends Node
 ## Saves are JSON in user://, written to a temp file and renamed so a crash never leaves half a save.
 
 const SAVE_VERSION := 17
-const CONTENT_VERSION := "0.49.0-godot"
+const CONTENT_VERSION := "0.50.0-godot"
 const SAVE_PATH := "user://alien_hunter_save.json"
 const OPTIONS_PATH := "user://alien_hunter_options.json"
 const MAX_MEDGELS := 3
-const VERSION_LABEL := "v0.49.0 Godot port"
+const VERSION_LABEL := "v0.50.0 Godot port"
 
 var save: Dictionary = {}
 var options := {"screenShake": true, "showHitboxes": false, "tips": true, "reduceFlash": false}
 ## The hunt in progress, if any.
 var hunt: Dictionary = {}
 ## Medgels brought into the current hunt, and how many were used.
-var supplies := {"carried": 0, "used": 0}
+var supplies := {"carried": 0, "used": 0, "traps": {}, "trapsUsed": {}}
+## The field pack: gathered this trip, not yet banked. And what the last trip banked or lost.
+var field: Dictionary = {}
+var field_result := {"banked": {}, "lost": {}}
+## Free roam in progress: {regionId}.
+var explore: Dictionary = {}
 
 func _ready() -> void:
 	save = load_save()
@@ -123,7 +128,7 @@ func save_options() -> void:
 		f.store_string(JSON.stringify(options))
 
 func load_supplies() -> void:
-	supplies = {"carried": mini(MAX_MEDGELS, int(save["inventory"].get("medgel", 0))), "used": 0}
+	supplies = {"carried": mini(MAX_MEDGELS, int(save["inventory"].get("medgel", 0))), "used": 0, "traps": Capture.traps_to_carry(save), "trapsUsed": {}}
 
 func stats() -> Dictionary:
 	return Stats.hunter_stats(save)

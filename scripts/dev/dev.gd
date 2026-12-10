@@ -14,6 +14,7 @@ var t0 := 0
 var limit := 600.0
 var hunts_done := 0
 var contract_id := "HX-017"
+var capture_test := false
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
@@ -23,6 +24,10 @@ func _ready() -> void:
 			bot_test = true
 		elif a.begins_with("--contract="):
 			contract_id = a.substr(11)
+		elif a.begins_with("--mods="):
+			BoardPanel.chosen_mods[""] = a.substr(7).split(",")
+		elif a == "--capture":
+			capture_test = true
 		elif a.begins_with("--seconds="):
 			limit = float(a.substr(10))
 	active = tour_dir != "" or bot_test
@@ -88,6 +93,10 @@ func _kit_out() -> void:
 		s["clears"]["HX-017"] = 1
 		if not s["unlockedContractIds"].has(contract_id):
 			s["unlockedContractIds"].append(contract_id)
+	if capture_test:
+		s["flags"].append("license.capture")
+		for k in Content.capture["TRAP_KINDS"]:
+			s["inventory"][k] = 2
 	Game.save = s
 	Game.write_save()
 	print("DEV: bot kit ", Game.save["equipped"])
@@ -109,8 +118,38 @@ func on_hub_ready(h: HubScene) -> void:
 		fp._set_tab("equip")
 		await wait(0.4)
 		await shot("14-locker")
-		print("DEV: tour complete")
-		get_tree().quit(0)
+		fp._set_tab("augment")
+		await wait(0.4)
+		await shot("15-clinic")
+		fp.close()
+		await wait(0.3)
+		h.open("institute")
+		await wait(0.5)
+		await shot("16-exchange")
+		h.panel.close()
+		await wait(0.3)
+		h._show(JournalPanel.new())
+		await wait(0.5)
+		await shot("17-journal")
+		h.panel.close()
+		await wait(0.3)
+		var sc: Dictionary = Content.story["CUTSCENES"]
+		if sc.has("ch1_briefing"):
+			active = false  # let the dialogue sit still for the shot
+			h.play_story(["ch1_briefing"])
+			await wait(1.6)
+			await shot("18-dialogue")
+			h.panel.queue_free()
+			h.panel = null
+			active = true
+		var rid := "neon_core"
+		Game.update(func(sv):
+			if not sv["flags"].has("tutorial.hexstalker.completed"):
+				sv["flags"].append("tutorial.hexstalker.completed")
+			return sv)
+		Game.explore = {"regionId": rid}
+		explore_shots = true
+		Game.goto("res://scenes/explore.tscn")
 		return
 	await wait(1.2)
 	await shot("03-hub")
@@ -118,7 +157,18 @@ func on_hub_ready(h: HubScene) -> void:
 	await wait(0.6)
 	await shot("04-board")
 	var bp: BoardPanel = h.panel
+	if BoardPanel.chosen_mods.has(""):
+		BoardPanel.chosen_mods[contract_id] = Array(BoardPanel.chosen_mods[""])
 	bp._deploy(Content.contracts_by_id[contract_id])
+
+var explore_shots := false
+func on_explore_ready(e: ExploreScene) -> void:
+	if not explore_shots:
+		return
+	await wait(1.5)
+	await shot("19-free-roam")
+	print("DEV: tour complete")
+	get_tree().quit(0)
 
 func on_hunt_ready(s: HuntScene) -> void:
 	if not active:
@@ -172,6 +222,9 @@ func on_results_ready(r: ResultsScene) -> void:
 		await wait(0.5)
 		var inv: Dictionary = Game.save["inventory"]
 		var ok: bool = pr["success"] and Game.save["pendingRewards"]["claimed"] and not pr["result"]["items"].is_empty()
+		if capture_test:
+			ok = ok and pr.get("outcome", "") == "capture"
+		print("DEV: outcome=%s second=%s mods=%s env=%s" % [pr.get("outcome", ""), pr.get("secondOutcome", ""), str(pr.get("modifiers", [])), str(pr.get("env", {}))])
 		print("DEV: BOT TEST ", "PASSED" if ok else "FAILED (hunt did not succeed)")
 		get_tree().quit(0 if ok else 1)
 		return
@@ -232,6 +285,31 @@ class HuntBot extends RefCounted:
 					return out
 		if not a.alive:
 			return out
+		# Capture test: once it is weak, stop hitting it, lay a trap at your feet and contain it.
+		if Dev.capture_test and a.revealed and Capture.threshold_met(a.hp_frac) and a.ai != "captured":
+			if a.trapped:
+				if s.contain_ms < 0:
+					var gd := a.position + Vector2(0, 10)
+					if gd.distance_to(h.position) > 30:
+						var vv := _toward(s, h.position, gd)
+						out["moveX"] = vv.x
+						out["moveY"] = vv.y
+					out["interact"] = true
+				return out
+			if s.laid.is_empty() and s.traps_left() > 0 and to_a_len(a, h) < 140.0 * a.S and a.ai != "telegraph" and a.ai != "active":
+				out["trap"] = true
+				return out
+			if not s.laid.is_empty():
+				# Wait on the trap for it to come; dodge if it winds up.
+				if a.ai == "telegraph" and a.ai_ms > float(a.move.get("telegraphMs", 600)) - 200 and _threat(a, h)["in"] and not dodged:
+					dodged = true
+					out["dodge"] = true
+					var aw: Vector2 = _threat(a, h)["away"]
+					out["moveX"] = aw.x
+					out["moveY"] = aw.y
+				if a.ai != "telegraph":
+					dodged = false
+				return out
 		# Heal when low
 		heal_cd -= 1
 		if h.hp < int(s.stats["maxHp"]) * 0.4 and s.medgels_left() > 0 and h.state == "normal" and heal_cd <= 0 and a.ai != "telegraph":
@@ -334,6 +412,9 @@ class HuntBot extends RefCounted:
 			out["attack"] = true
 		return out
 
+	func to_a_len(a: AlienBase, h: Hunter) -> float:
+		return (a.position - h.position).length()
+
 	## Whether the telegraphed move will reach the hunter, and which way to roll.
 	func _threat(a: AlienBase, h: Hunter) -> Dictionary:
 		var to_a := a.position - h.position
@@ -345,6 +426,8 @@ class HuntBot extends RefCounted:
 				var off := h.position - lt
 				return {"in": off.length() < 44.0 * a.S, "away": off.normalized() if off.length() > 1 else side}
 			"shardRain", "stormCall", "mortar", "spit":
+				if id == "spit" and a.get("marks") == null:
+					return {"in": to_a.length() < 230.0 * a.S, "away": side}
 				var near := Vector2.INF
 				for m in (a.get("rain_marks") if id == "shardRain" else (a.get("marks") if id == "mortar" or id == "spit" else a.get("strikes"))):
 					if (m as Vector2).distance_to(h.position) < near.distance_to(h.position):

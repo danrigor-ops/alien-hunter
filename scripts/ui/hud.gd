@@ -28,6 +28,7 @@ var minimap: ImageTexture
 var _banner_tween: Tween
 var _tip_ms := 0.0
 var _portrait: AtlasTexture
+var _map_area := ""
 
 func _init(s) -> void:
 	scene = s
@@ -122,7 +123,11 @@ func _process(delta: float) -> void:
 	var h: Hunter = scene.hunter
 	var st: Dictionary = scene.stats
 	hp_label.text = "HP %d/%d" % [h.hp, int(st["maxHp"])]
-	med_label.text = "MEDGEL x%d" % scene.medgels_left()
+	med_label.text = "MEDGEL x%d" % scene.medgels_left() + (("   TRAP x%d" % scene.traps_left()) if scene.licensed else "")
+	var pack := Gathering.pack_count(Game.field)
+	if _map_area != scene.area_id:
+		_map_area = scene.area_id
+		_build_minimap()
 	var c: Dictionary = scene.contract
 	var left := int(c["maxDowns"]) - int(scene.hunt["downs"])
 	revive_label.text = "REVIVES %s" % "*".repeat(maxi(0, left)) if left > 0 else "REVIVES -"
@@ -132,6 +137,8 @@ func _process(delta: float) -> void:
 	if h.spored_ms > 0: sts.append("SPORED")
 	if h.stunned_ms > 0: sts.append("STUNNED")
 	if h.burning_ms > 0: sts.append("BURNING")
+	if pack > 0:
+		sts.append("PACK %d" % pack)
 	status_label.text = "  ".join(sts)
 	var a: AlienBase = scene.alien
 	if a and a.revealed:
@@ -152,7 +159,9 @@ func _process(delta: float) -> void:
 	objective_label.text = scene.objective
 	var wld: TileWorld = scene.world
 	objective_label.position.y = 24 + 200.0 * wld.h / wld.w
-	timer_label.text = "%s  //  %s" % [scene.area_name.to_upper(), UI.fmt_time(int(scene.elapsed_ms))]
+	var lim: float = scene.time_limit_ms
+	timer_label.text = "%s  //  %s" % [scene.area_name.to_upper(), UI.fmt_time(int(scene.elapsed_ms)) if lim <= 0 else ("LEFT " + UI.fmt_time(int(maxf(0, lim - scene.elapsed_ms))))]
+	timer_label.add_theme_color_override(&"font_color", Pal.RED if lim > 0 and lim - scene.elapsed_ms < 60000 else Pal.MUTED)
 	timer_label.position.y = objective_label.position.y + 6 + objective_label.get_line_count() * 20
 	var sk: Dictionary = h.cls["skill"]
 	var ammo := h.ammo_label()
@@ -184,6 +193,9 @@ func _draw_hud() -> void:
 	var a: AlienBase = scene.alien
 	if a and a.revealed:
 		Bars.draw_bar(ci, UI.W / 2.0 - 160, 34, 320, 10, a.hp_frac, Pal.MAGENTA if a.enraged else Pal.RED, Color("#1a1830"), ghost_target)
+		if scene.capture_open and not a.def.get("captureTraps", []).is_empty():
+			var tx := UI.W / 2.0 - 160 + 320 * float(Content.capture["CAPTURE_HP_FRAC"])
+			ci.draw_rect(Rect2(tx - 1, 31, 2, 16), Pal.CYAN)
 		var i := 0
 		for p in a.def["parts"]:
 			var ps: Dictionary = a.state["parts"][p["id"]]
@@ -203,6 +215,14 @@ func _draw_hud() -> void:
 	for t in scene.tracks:
 		if not t["done"]:
 			ci.draw_rect(Rect2(mx + t["pos"].x * sc - 2, my + t["pos"].y * sc - 2, 4, 4), Pal.LIME)
-	if a and (a.revealed or scene.signature_locked) and a.alive:
-		ci.draw_rect(Rect2(mx + a.position.x * sc - 3, my + a.position.y * sc - 3, 6, 6), Pal.MAGENTA)
+	for n in scene.stage.nodes:
+		if n["ready"]:
+			ci.draw_rect(Rect2(mx + n["pos"].x * sc - 1.5, my + n["pos"].y * sc - 1.5, 3, 3), Color(Content.gathering["GATHER_KINDS"][n["kind"]]["color"]))
+	if scene.stage.beacon != Vector2.INF:
+		var b: Vector2 = scene.stage.beacon
+		ci.draw_rect(Rect2(mx + b.x * sc - 2, my + b.y * sc - 3, 4, 6), Pal.CYAN)
+	for q in scene.quarries:
+		var qa: AlienBase = q["a"]
+		if q["ended"] == "" and not qa.parked and (qa.revealed or scene.signature_locked) and qa.alive:
+			ci.draw_rect(Rect2(mx + qa.position.x * sc - 3, my + qa.position.y * sc - 3, 6, 6), Pal.MAGENTA)
 	ci.draw_rect(Rect2(mx + h.position.x * sc - 2, my + h.position.y * sc - 2, 4, 4), Pal.CYAN)

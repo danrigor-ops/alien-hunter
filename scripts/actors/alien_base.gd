@@ -403,6 +403,53 @@ func trap(ms: float) -> bool:
 	Sfx.play("break")
 	return true
 
+## A hazard pulse: body damage rounded once, no part damage, plus its status. A stun interrupts
+## what it was doing unless it is fleeing, held or down. Returns {dealt, killed, stunned}.
+func env_hit(damage: int, stun_ms: int, scald_ms: int) -> Dictionary:
+	if not alive or parked or ai == "hidden" or ai == "reveal":
+		return {"dealt": 0, "killed": false, "stunned": false}
+	var dealt := mini(int(state["hp"]), damage)
+	state["hp"] = int(state["hp"]) - dealt
+	flash_ms = 60
+	if scald_ms > 0:
+		slow_ms = maxf(slow_ms, scald_ms)
+	var stunned := false
+	if stun_ms > 0 and ["pursue", "telegraph", "active", "recover", "stagger", "cloak"].has(ai) and int(state["hp"]) > 0:
+		if ai == "active" and not move.is_empty():
+			on_active_end(move)
+		move = {}
+		tele.clear()
+		warn.visible = false
+		if cloaked:
+			decloak()
+		_set_ai("stagger")
+		stagger_for = stun_ms
+		stunned = true
+	_after_damage(int(state["hp"]) <= 0)
+	return {"dealt": dealt, "killed": int(state["hp"]) <= 0, "stunned": stunned}
+
+var scalded: bool:
+	get: return slow_ms > 0
+
+## Contained alive: it slumps, frozen in a cyan field, and stays where it is.
+func capture() -> void:
+	if not alive or ai == "captured":
+		return
+	_set_ai("captured")
+	move = {}
+	tele.clear()
+	warn.visible = false
+	velocity = Vector2.ZERO
+	collision_layer = 0
+	on_park()
+	Sfx.play("break")
+	Shake.add(3.0, 0.3)
+	rig.modulate = Color("#8fd3e8")
+	create_tween().tween_property(rig, "scale:y", 0.85, 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	for i in 7:
+		get_tree().create_timer(0.14 * i).timeout.connect(func():
+			FX.burst(fx_layer, position + Vector2(randf_range(-18, 18), -randf_range(4, 28)) * S, Pal.CYAN, 5, 60))
+
 func _pick_move(dist: float) -> Dictionary:
 	var opts := []
 	for o in move_options(dist):
@@ -575,7 +622,7 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 	_apply_flash()
 
 func _apply_flash() -> void:
-	if ai == "dead":
+	if ai == "dead" or ai == "captured":
 		return
 	var a := rig.modulate.a
 	if flash_ms > 0:

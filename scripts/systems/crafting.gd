@@ -67,3 +67,29 @@ static func sell(save: Dictionary, item_id: String, qty: int) -> Dictionary:
 	s["inventory"][item_id] = have - qty
 	s["credits"] = int(s["credits"]) + int(def.get("value", 0)) * qty
 	return s
+
+## Puts an owned augment in the first free slot. Unchanged when slots are full or it is in already.
+static func install_augment(save: Dictionary, item_id: String) -> Dictionary:
+	var def: Dictionary = Content.items.get(item_id, {})
+	if def.get("kind") != "augment" or int(save["inventory"].get(item_id, 0)) < 1:
+		return save
+	var augs: Array = []
+	for i in Content.augment_slots:
+		augs.append(save.get("augments", [])[i] if i < save.get("augments", []).size() else null)
+	if augs.has(item_id):
+		return save
+	var free := augs.find(null)
+	if free < 0:
+		return save
+	augs[free] = item_id
+	var s := save.duplicate(true)
+	s["augments"] = augs
+	return s
+
+## Takes an augment out; it stays in the inventory.
+static func remove_augment(save: Dictionary, item_id: String) -> Dictionary:
+	if not save.get("augments", []).has(item_id):
+		return save
+	var s := save.duplicate(true)
+	s["augments"] = s["augments"].map(func(id): return null if id == item_id else id)
+	return s

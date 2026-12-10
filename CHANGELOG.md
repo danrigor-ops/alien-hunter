@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.50.0 (2026-12-10) - Every system ported
+- Hunts rebuilt around a list of targets, so the double threat DT-501 (Rifthound + Glasswraith) is playable, with each target's own outcome, loot pool and research.
+- Arc and steam hazards cycle idle, warn and live, and hit both the hunter and the target (arc stuns it with diminishing returns, steam scalds it slow; damage x4 x the species' reaction).
+- Gathering nodes in every region area, a field pack, and the Guild beacon to bank it. A successful hunt banks the pack; a failed one loses what is unbanked. Nodes refill after two expeditions.
+- Free roam from the board or gate: explore an unlocked region with no target, gather, extract at the beacon. Hazards cannot down you there.
+- Capture: Shock Traps and Gravity Snares (T), holds that shrink with each trap, the 25% health threshold, and containment (E). Traps are sold at the Supply Market and need the Chapter 2 licence.
+- Mission modifiers on the board: Storm Grid, Frenzied Target, Lean Supplies, Rush Order, with their credit line on the results.
+- Story: Chapters 0 to 2 with cutscenes (typed lines, code-drawn portraits, SKIP), one-time choices and faction standing. The story cast stands in the hub with markers; story missions ST-101 (Voltshrike) and ST-201 (Guttermaw) play their boss scene once.
+- Six side quests from Jax, Sera and Nyx, counted by settled hunts, and a Journal (Esc in the hub).
+- Augment Clinic (AUGMENT tab: install and remove, crafted augments go straight in) and the Xenobiology Institute SRC exchange.
+- 29 new rule checks (213 in all). The autopilot cleared SM-013 by capture, DT-501, ST-101 and IM-015 with three modifiers on.
+
 ## 0.49.0 (2026-12-10) - Ironmaw and Ashcrawler
 - Ironmaw is now huge (sizeScale 2.1). The Siege Shell halves body hits until broken, a charge into a wall dazes it for 1.8 s, and Shell Roll homes in. IM-015 is playable.
 - Ashcrawler is now huge (sizeScale 3.2). Ember Claw and Cinder Spit set the hunter Burning, Ember Dash leaves a burning trail, Ash Veil teleports it to the hunter's flank and Slag Lash spins the tail. New part: Ember Claws (breaking them ends the claw swipe, reward table ac_claws_break). AC-016 is playable.

@@ -67,11 +67,11 @@ static func register_clue(hunt: Dictionary, index: int) -> void:
 	if hunt["state"] == "active" and not hunt["research"]["clues"].has(index):
 		hunt["research"]["clues"].append(index)
 
-static func register_sighting(hunt: Dictionary) -> void:
+static func register_sighting(hunt: Dictionary, slot := "primary") -> void:
 	if hunt["state"] == "active":
-		hunt["research"]["sighted"] = true
+		hunt["research"]["sightedSecond" if slot == "second" else "sighted"] = true
 
-static func complete(hunt: Dictionary, elapsed_ms: int, outcome := "elimination") -> void:
+static func complete(hunt: Dictionary, elapsed_ms: int, outcome := "elimination", second_outcome := "") -> void:
 	if hunt["state"] != "active":
 		return
 	var c: Dictionary = Content.contracts_by_id[hunt["contractId"]]
@@ -82,6 +82,13 @@ static func complete(hunt: Dictionary, elapsed_ms: int, outcome := "elimination"
 	hunt["outcome"] = outcome
 	hunt["opportunities"].append("completion")
 	hunt["opportunities"].append(outcome)
+	# Double threat: the second target pays from its own exclusive pool.
+	if c.has("second"):
+		var o2 := second_outcome if second_outcome != "" else "elimination"
+		if o2 == "capture" and c.get("allowCapture", true) == false:
+			o2 = "elimination"
+		hunt["secondOutcome"] = o2
+		hunt["opportunities"].append("%s:second" % o2)
 	if hunt["downs"] == 0:
 		hunt["opportunities"].append("optional:noDowns")
 
@@ -107,6 +114,17 @@ static func modifier_bonus(mods) -> float:
 		b += float(Content.modifiers["MODIFIERS"][m]["bonus"])
 	return Rng.jsround(b * 100.0) / 100.0
 
+## Credits the modifiers add to a successful hunt's rewards, as their own line. Items never change.
+static func apply_modifier_credits(result: Dictionary, mods) -> Dictionary:
+	var bonus := modifier_bonus(mods)
+	if bonus <= 0 or result["opportunities"].is_empty():
+		return result
+	var credits := int(Rng.jsround(float(result["credits"]) * bonus))
+	var r := result.duplicate(true)
+	r["credits"] = int(result["credits"]) + credits
+	r["opportunities"].append({"opportunity": "optional:modifiers", "tableId": "modifiers", "label": "Modifiers +%d%%" % int(Rng.jsround(bonus * 100)), "items": {}, "credits": credits})
+	return r
+
 static func is_settled(save: Dictionary, hunt_id: String) -> bool:
 	for e in save["ledger"]:
 		if e["huntId"] == hunt_id:
@@ -121,12 +139,16 @@ static func finalize(save: Dictionary, hunt: Dictionary) -> Dictionary:
 	if is_settled(save, hunt["huntId"]):
 		return save
 	var success: bool = hunt["state"] == "success"
-	var result := resolve_rewards(hunt)
+	var result := apply_modifier_credits(resolve_rewards(hunt), hunt.get("modifiers"))
 	var bonus := modifier_bonus(hunt.get("modifiers")) if success else 0.0
 	var rank := Rank.apply_hunt_xp(save, hunt["contractId"], success, hunt["brokenParts"].size(), hunt["downs"], bonus)
 	var outcome: String = hunt.get("outcome", "elimination") if success else ""
 	var study := Research.apply_hunt_research(rank["save"], hunt["contractId"], hunt["research"], hunt["brokenParts"], success, outcome)
 	var studied: Dictionary = study["save"]
+	var study2 := {}
+	if Content.contracts_by_id[hunt["contractId"]].has("second"):
+		study2 = Research.apply_hunt_research(studied, hunt["contractId"], hunt["research"], hunt["brokenParts"], success, hunt.get("secondOutcome", "elimination") if success else "", "second")
+		studied = study2["save"]
 	var s := save.duplicate(true)
 	var done: Array = s["completedHuntIds"]
 	done.append(hunt["huntId"])
@@ -146,6 +168,12 @@ static func finalize(save: Dictionary, hunt: Dictionary) -> Dictionary:
 	}
 	if outcome != "":
 		pending["outcome"] = outcome
+		if hunt.has("secondOutcome"):
+			pending["secondOutcome"] = hunt["secondOutcome"]
+	if not study2.is_empty():
+		pending["research2"] = study2["research"]
+	if hunt.has("env"):
+		pending["env"] = hunt["env"].duplicate()
 	if hunt.has("partOutcomes"):
 		pending["partOutcomes"] = hunt["partOutcomes"].duplicate()
 	if hunt.has("modifiers"):
@@ -178,7 +206,9 @@ static func finalize(save: Dictionary, hunt: Dictionary) -> Dictionary:
 		var best = save["bestHunts"].get(hunt["contractId"])
 		if best == null or hunt["elapsedMs"] < int(best):
 			s["bestHunts"][hunt["contractId"]] = hunt["elapsedMs"]
-	return s
+	# Side quests count the settled hunt.
+	return SideQuests.apply_hunt(s, {"contractId": hunt["contractId"], "success": success, "outcome": outcome,
+		"secondOutcome": hunt.get("secondOutcome", ""), "brokenParts": hunt["brokenParts"], "downs": hunt["downs"]})
 
 ## Moves pending rewards into the inventory. Claiming twice adds nothing.
 static func claim_pending(save: Dictionary) -> Dictionary:

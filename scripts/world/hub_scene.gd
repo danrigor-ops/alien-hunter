@@ -1,13 +1,18 @@
 class_name HubScene
 extends Node2D
-## Nexus District hub (port of scenes/HubScene.ts, slice 1): walk the plaza, use the contract
-## board, the Bioforge, the supply market and your quarters' locker. Story cast arrives in slice 3.
+## Nexus District hub (port of scenes/HubScene.ts): walk the plaza and use the six facilities, the
+## gate out, and the story cast. Amber markers point at the next story step, cyan ones at side quests.
 
 const ZOOM := 2.0
+## Which panel, and which tab of it, each station opens.
+const FACILITIES := {"board": ["board", ""], "gate": ["board", ""], "forge": ["forge", "craft"], "clinic": ["forge", "augment"],
+	"quarters": ["forge", "equip"], "kiosk": ["kiosk", "supplies"], "institute": ["kiosk", "exchange"]}
+## Story cast looks reuse hunter pieces until real sprites arrive.
+const CAST_LOOKS := {"mara": "npcB-npcA", "jax": "chitin-npcA", "sera": "glass-npcB", "nyx": "riftfang-npcB"}
 const STATIONS := {
-	"board": ["CONTRACT BOARD", Pal.AMBER], "gate": ["GHOST RAIL GATE", Pal.CYAN], "forge": ["BIOFORGE", Color("#ff6a2a")],
+	"board": ["CONTRACT BOARD", Pal.AMBER], "gate": ["DEPLOY (CONTRACTS, FREE ROAM)", Pal.CYAN], "forge": ["BIOFORGE", Color("#ff6a2a")],
 	"kiosk": ["SUPPLY MARKET", Pal.MAGENTA], "quarters": ["LOCKER", Pal.AMBER], "clinic": ["AUGMENT CLINIC", Pal.LIME],
-	"institute": ["XENOBIOLOGY INSTITUTE", Pal.CYAN],
+	"institute": ["XENOBIOLOGY INSTITUTE: SRC EXCHANGE", Pal.CYAN],
 }
 
 var world: TileWorld
@@ -21,6 +26,10 @@ var prompt_label: Label
 var near := ""
 var panel: Overlay
 var npcs: Array = []
+## Story cast: {npc, pos, marker}.
+var cast: Array = []
+var line_idx := {}
+var talk_name := ""
 var bot: RefCounted  # optional autopilot (Dev)
 
 func _ready() -> void:
@@ -39,7 +48,17 @@ func _ready() -> void:
 	var pts: Dictionary = map["points"]
 	_npc("npcA", pts["npcA"], "Dex: Ghost Rail eats rookies. Read the tracks before you swing.")
 	_npc("npcB", pts["npcB"], "Ivo: Break the crest and it can't vanish on you. Trust me.")
-	_npc("npcB", pts["clerk"], "Clerk: The board's on your left. Contracts pay on completion.")
+	for c in Content.story["HUB_CAST"]:
+		var at: Dictionary = pts[c["point"]]
+		var look: String = CAST_LOOKS.get(c["npc"], "npcB-npcA")
+		var parts := look.split("-")
+		var n := _npc_body(parts[0], parts[1], at)
+		var m := Polygon2D.new()
+		m.polygon = PackedVector2Array([Vector2(-4, 0), Vector2(4, 0), Vector2(0, 6)])
+		m.position = Vector2(0, -56)
+		m.visible = false
+		n.add_child(m)
+		cast.append({"npc": c["npc"], "pos": n.position + Vector2(0, 22 if c["point"] == "clerk" else 0), "marker": m})
 	camera = Camera2D.new()
 	camera.zoom = Vector2(ZOOM, ZOOM)
 	camera.limit_right = int(world.pixel_size().x)
@@ -61,7 +80,7 @@ func _ready() -> void:
 	p.add_child(UI.place(UI.label("NEXUS DISTRICT // HUNTER GUILD", 9, Pal.AMBER, true), 14, 12))
 	info = UI.label("", 22)
 	p.add_child(UI.place(info, 14, 30))
-	var hint := UI.label("Move: WASD / Arrows   Interact: E   Title: Esc", 18, Pal.MUTED, false, 4)
+	var hint := UI.label("Move: WASD / Arrows   Interact: E   Menu: Esc", 18, Pal.MUTED, false, 4)
 	ui_root.add_child(UI.place(hint, UI.W - 380, 10))
 	prompt_label = UI.label("", 12, Color.WHITE, true, 4)
 	prompt_label.size = Vector2(UI.W, 20)
@@ -69,11 +88,34 @@ func _ready() -> void:
 	ui_root.add_child(UI.place(prompt_label, 0, UI.H - 50))
 	if Game.save.get("pendingRewards") != null and not Game.save["pendingRewards"]["claimed"]:
 		Game.update(Hunt.claim_pending)
+	# Story steps finished elsewhere (a contract cleared) play their scenes on arrival.
+	var story := Story.advance(Game.save)
+	if not story["scenes"].is_empty():
+		Game.update(func(_s): return story["save"])
+		get_tree().create_timer(0.7).timeout.connect(func(): play_story(story["scenes"]))
+	# A free-roam trip's result.
+	var fr: Dictionary = Game.field_result
+	if not fr["banked"].is_empty() or not fr["lost"].is_empty():
+		Game.field_result = {"banked": {}, "lost": {}}
+		get_tree().create_timer(0.4).timeout.connect(func():
+			prompt_label.text = ("BANKED: " + Gathering.pack_line(fr["banked"])) if not fr["banked"].is_empty() else ("UNBANKED PACK LOST: " + Gathering.pack_line(fr["lost"])))
 	Dev.on_hub_ready(self)
 
+## Plays story cutscenes over the hub.
+func play_story(scenes: Array) -> void:
+	if scenes.is_empty() or panel != null:
+		return
+	panel = DialoguePanel.new(scenes)
+	panel.closed.connect(func(): panel = null)
+	ui_root.add_child(panel)
+
 func _npc(look: String, at: Dictionary, line: String) -> void:
+	var n := _npc_body(look, look, at)
+	npcs.append({"pos": n.position, "line": line})
+
+func _npc_body(body: String, head: String, at: Dictionary) -> Node2D:
 	var s := AnimatedSprite2D.new()
-	s.sprite_frames = HunterVisual.placeholder_frames("hunter-%s-%s-guild-guild-guild" % [look, look])
+	s.sprite_frames = HunterVisual.placeholder_frames("hunter-%s-%s-guild-guild-guild" % [body, head])
 	s.centered = false
 	s.offset = Vector2(-16, -46)
 	s.play("idle_down")
@@ -82,7 +124,7 @@ func _npc(look: String, at: Dictionary, line: String) -> void:
 	n.position = Vector2(float(at["x"]), float(at["y"]))
 	n.add_child(s)
 	world.entities.add_child(n)
-	npcs.append({"pos": n.position, "line": line})
+	return n
 
 func _physics_process(dt: float) -> void:
 	if panel != null:
@@ -107,35 +149,106 @@ func _physics_process(dt: float) -> void:
 	for n in npcs:
 		if hunter.position.distance_to(n["pos"]) < 26:
 			talk = n["line"]
-	prompt_label.text = ("E: %s" % STATIONS[near][0]) if near != "" else talk
+	for c in cast:
+		var d: float = hunter.position.distance_to(c["pos"])
+		if d < 24 and d < best:
+			best = d
+			near = c["npc"]
+	if near != "" and STATIONS.has(near):
+		prompt_label.text = "E: %s" % STATIONS[near][0]
+	elif near != "":
+		prompt_label.text = "E: TALK: %s" % Content.story["NPCS"][near]["name"]
+	elif talk != "" or prompt_label.text.begins_with("E:"):
+		prompt_label.text = talk
 	if f.get("interact", false) and near != "":
 		open(near)
 
 func _process(_dt: float) -> void:
+	var bob := roundf(sin(Time.get_ticks_msec() / 220.0) * 2)
+	for c in cast:
+		var story := Story.has_story_for(Game.save, c["npc"])
+		var quest := not story and not SideQuests.quest_for(Game.save, c["npc"]).is_empty()
+		c["marker"].visible = (story or quest) and panel == null
+		c["marker"].color = Pal.AMBER if story else Pal.CYAN
+		c["marker"].position.y = -56 + bob
 	camera.position = camera.position.lerp(hunter.position + Vector2(0, -12), 0.12)
 	var st: Dictionary = Game.save
 	info.text = "CREDITS %d   MEDGELS %d\nHR %d   %d HRXP" % [int(st["credits"]), int(st["inventory"].get("medgel", 0)), int(st["progression"]["hunterRank"]), int(st["progression"]["hrXp"])]
 
 func _unhandled_input(e: InputEvent) -> void:
 	if panel == null and e.is_action_pressed("pause"):
-		Game.goto("res://scenes/title.tscn")
+		get_viewport().set_input_as_handled()
+		_menu()
+
+## Esc in the hub: journal, research notes, or back to the title.
+func _menu() -> void:
+	var m := Overlay.new()
+	var p := UI.panel(UI.W / 2.0 - 170, 130, 340, 270, Pal.AMBER)
+	m.add_child(p)
+	p.add_child(UI.place(UI.label("NEXUS DISTRICT", 14, Pal.AMBER, true), 24, 18))
+	var box := VBoxContainer.new()
+	box.position = Vector2(40, 60)
+	box.add_theme_constant_override(&"separation", 10)
+	p.add_child(box)
+	var res := UI.button("RESUME", func(): m.close(), 260, 34)
+	box.add_child(res)
+	box.add_child(UI.button("JOURNAL", func():
+		m.queue_free()
+		_show(JournalPanel.new()), 260, 34, 12, Pal.MAGENTA))
+	box.add_child(UI.button("FIELD RESEARCH", func():
+		m.queue_free()
+		_show(NoticePanel.new("XENOBIOLOGY // FIELD RESEARCH", _notice("institute"))), 260, 34, 12, Pal.CYAN))
+	box.add_child(UI.button("TITLE SCREEN", func(): Game.goto("res://scenes/title.tscn"), 260, 34, 12, Pal.RED))
+	res.call_deferred("grab_focus")
+	_show(m)
+
+func _show(o: Overlay) -> void:
+	panel = o
+	panel.closed.connect(func():
+		panel = null
+		hunter.set_stats(Game.stats()))
+	ui_root.add_child(panel)
 
 func open(id: String) -> void:
 	Sfx.play("ui")
-	match id:
-		"board", "gate": panel = BoardPanel.new()
-		"forge": panel = ForgePanel.new("craft")
-		"quarters": panel = ForgePanel.new("equip")
-		"kiosk": panel = KioskPanel.new()
+	if Content.story["NPCS"].has(id):
+		_talk(id)
+		return
+	var fac: Array = FACILITIES.get(id, ["", ""])
+	match fac[0]:
+		"board": panel = BoardPanel.new()
+		"forge": panel = ForgePanel.new(fac[1])
+		"kiosk": panel = KioskPanel.new(fac[1])
 		_: panel = NoticePanel.new(STATIONS[id][0], _notice(id))
 	panel.closed.connect(func():
 		panel = null
 		hunter.set_stats(Game.stats()))
 	ui_root.add_child(panel)
 
+## A cast member: the story step if it is theirs, then a quest to hand in or offer, then small talk.
+func _talk(npc: String) -> void:
+	var r := Story.talk_to(Game.save, npc)
+	if not r.is_empty():
+		Game.update(func(_s): return r["save"])
+		play_story(r["scenes"])
+		return
+	var q := SideQuests.quest_for(Game.save, npc)
+	if not q.is_empty():
+		var cid := "sq:%s" % q["quest"]["id"]
+		if q["action"] == "turnIn":
+			Game.update(func(s): return SideQuests.turn_in(s, q["quest"]["id"]))
+			play_story([cid + ":done"])
+		else:
+			play_story([cid + ":offer"])
+		return
+	var lines: Array = Content.story["IDLE_LINES"].get(npc, [])
+	if lines.is_empty():
+		return
+	var i: int = line_idx.get(npc, 0)
+	line_idx[npc] = (i + 1) % lines.size()
+	prompt_label.text = "%s: %s" % [Content.story["NPCS"][npc]["name"], lines[i]]
+
 func _notice(id: String) -> String:
-	if id == "clinic":
-		return "Augments install here. The Augment Clinic arrives in port slice 2 with the rest of the gear systems."
 	var lines := []
 	for sp in Game.save["research"]:
 		var r := Research.research_of(Game.save, sp)

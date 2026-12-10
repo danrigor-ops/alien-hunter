@@ -3,8 +3,8 @@ extends Overlay
 ## The Guild contract board (port of scenes/BoardScene.ts): pick a contract, read the briefing,
 ## record and drop odds, check the loadout, deploy.
 
-## Species whose hunts run in this build. Later slices add the rest.
-const PORTED := ["hexstalker", "rifthound", "glasswraith", "voltshrike", "mirebelcher", "sporemother", "guttermaw", "ironmaw", "ashcrawler"]
+## Mission modifiers picked per contract. Kept while the game runs so a retry keeps the same setup.
+static var chosen_mods := {}
 
 var detail: Control
 var contracts: Array = []
@@ -20,9 +20,13 @@ func _ready() -> void:
 	var rows := []
 	for c in contracts:
 		rows.append({"text": "%s  %s" % [c["id"], _status(c)], "color": _status_color(c)})
-	list_sc = Overlay.list(rows, _select, 276, 300, 30)
+	list_sc = Overlay.list(rows, _select, 276, 262, 30)
 	list_sc.position = Vector2(12, 44)
 	left.add_child(list_sc)
+	var roam := UI.button("FREE ROAM", _show_roam, 130, 30, 9, Pal.LIME)
+	left.add_child(UI.place(roam, 16, 314))
+	var modb := UI.button("MODIFIERS", func(): _show_mods(contracts[maxi(0, selected)]), 130, 30, 9, Pal.MAGENTA)
+	left.add_child(UI.place(modb, 154, 314))
 	var rank: Dictionary = Game.save["progression"]
 	left.add_child(UI.place(UI.label("HUNTER RANK %d" % int(rank["hunterRank"]), 12, Pal.CYAN, true), 16, 360))
 	var next := Rank.threshold(int(rank["hunterRank"]) + 1)
@@ -40,8 +44,11 @@ func _ready() -> void:
 	_select(0)
 
 func _ported(c: Dictionary) -> bool:
-	var def: Dictionary = Content.aliens.get(c["targetAlienId"], {})
-	return PORTED.has(Content.species_key(def)) and not c.has("second") and not c.get("story", false)
+	return not c.get("comingSoon", false)
+
+func mods_for(c: Dictionary) -> Array:
+	var allowed: Array = c.get("modifiers", [])
+	return Content.modifiers["MODIFIER_IDS"].filter(func(m): return chosen_mods.get(c["id"], []).has(m) and allowed.has(m))
 
 func _status(c: Dictionary) -> String:
 	if Hunt.storymission_done(Game.save, c):
@@ -69,10 +76,13 @@ func _select(i: int) -> void:
 		ch.queue_free()
 	var c: Dictionary = contracts[i]
 	var alien: Dictionary = Content.aliens[c["targetAlienId"]]
+	var foe: String = alien["species"].to_upper()
+	if c.has("second"):
+		foe += " + " + Content.aliens[c["second"]["alienId"]]["species"].to_upper()
 	var y := 14.0
 	detail.add_child(UI.place(UI.label("%s: %s" % [c["id"], c["title"].to_upper()], 14, Pal.CYAN, true), 18, y))
 	y += 26
-	detail.add_child(UI.place(UI.label("%s // Threat %s // HR %d+ // %s" % [c["zoneName"], "*".repeat(int(c["threatTier"])), int(c["recommendedHr"]), alien["species"].to_upper()], 20, Pal.AMBER), 18, y))
+	detail.add_child(UI.place(UI.label("%s // Threat %s // HR %d+ // %s" % [c["zoneName"], "*".repeat(int(c["threatTier"])), int(c["recommendedHr"]), foe], 20, Pal.AMBER), 18, y))
 	y += 26
 	var brief := UI.para(c["briefing"], 570, 20)
 	detail.add_child(UI.place(brief, 18, y))
@@ -108,6 +118,9 @@ func _select(i: int) -> void:
 	detail.add_child(UI.place(UI.label("LOADOUT  %s" % Content.weapon_class(st["weaponClass"])["name"].to_upper(), 10, Pal.LIME, true), 18, 418))
 	detail.add_child(UI.place(UI.label(" / ".join(names), 20), 18, 434))
 	detail.add_child(UI.place(UI.label("ATK %d  DEF %d  HP %d  Medgels %d/%d" % [int(st["attack"]), int(st["defense"]), int(st["maxHp"]), mini(Game.MAX_MEDGELS, int(Game.save["inventory"].get("medgel", 0))), Game.MAX_MEDGELS], 20), 18, 456))
+	var mods := mods_for(c)
+	if not mods.is_empty():
+		detail.add_child(UI.place(UI.label("MODIFIERS: %s  (+%d%% credits and HRXP)" % [", ".join(mods.map(func(m): return Content.modifiers["MODIFIERS"][m]["name"])), Rng.jsround(Hunt.modifier_bonus(mods) * 100)], 18, Pal.MAGENTA), 18, 396))
 	var ok := _playable(c)
 	var label := "DEPLOY" if ok else ("NOT PORTED YET" if not _ported(c) else "LOCKED")
 	deploy_btn = UI.button(label, func(): _deploy(c), 190, 36, 12, Pal.CYAN if ok else Pal.STEEL)
@@ -130,9 +143,109 @@ func _odds(c: Dictionary) -> String:
 
 func _deploy(c: Dictionary) -> void:
 	Sfx.play("ui")
-	var r := Hunt.start(Game.save, c["id"], "%x" % (randi() & 0xffffff))
+	var r := Hunt.start(Game.save, c["id"], "%x" % (randi() & 0xffffff), mods_for(c))
 	Game.save = r["save"]
 	Game.write_save()
 	Game.hunt = r["hunt"]
 	Game.load_supplies()
 	Game.goto("res://scenes/hunt.tscn")
+
+
+func _clear_detail() -> void:
+	for ch in detail.get_children():
+		ch.queue_free()
+
+## Mission modifiers: opt-in toggles for the selected contract.
+func _show_mods(c: Dictionary) -> void:
+	_clear_detail()
+	selected = -1
+	detail.add_child(UI.place(UI.label("MISSION MODIFIERS: %s" % c["id"], 14, Color.WHITE, true), 18, 14))
+	var allowed: Array = c.get("modifiers", [])
+	if allowed.is_empty() or not _playable(c):
+		detail.add_child(UI.place(UI.para("This contract takes no modifiers." if allowed.is_empty() else "Unlock this contract first.", 570, 22, Pal.MUTED), 18, 48))
+		return
+	detail.add_child(UI.place(UI.para("Optional rules that make the hunt harder for more credits and HRXP. Drops do not change.", 570, 20, Pal.MUTED), 18, 44))
+	var y := 96.0
+	var first: Button = null
+	for m in Content.modifiers["MODIFIER_IDS"]:
+		if not allowed.has(m):
+			continue
+		var md: Dictionary = Content.modifiers["MODIFIERS"][m]
+		var on: bool = mods_for(c).has(m)
+		var mid: String = m
+		var b := UI.button("[%s] %s  +%d%%" % ["x" if on else " ", md["name"].to_upper(), Rng.jsround(float(md["bonus"]) * 100)], func():
+			var cur: Array = chosen_mods.get(c["id"], []).duplicate()
+			if cur.has(mid):
+				cur.erase(mid)
+			else:
+				cur.append(mid)
+			chosen_mods[c["id"]] = cur
+			Sfx.play("ui")
+			_show_mods(c), 300, 30, 10, Pal.MAGENTA if on else Pal.STEEL_LIGHT)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		detail.add_child(UI.place(b, 18, y))
+		detail.add_child(UI.place(UI.para(md["text"], 250, 18, Pal.PAPER), 330, y - 2))
+		if first == null:
+			first = b
+		y += 58
+	var total := Hunt.modifier_bonus(mods_for(c))
+	detail.add_child(UI.place(UI.label(("TOTAL BONUS +%d%% credits and HRXP" % Rng.jsround(total * 100)) if total > 0 else "No modifiers: a standard hunt.", 20, Pal.LIME if total > 0 else Pal.MUTED), 18, y + 6))
+	deploy_btn = UI.button("DEPLOY", func(): _deploy(c), 190, 36, 12, Pal.CYAN)
+	detail.add_child(UI.place(deploy_btn, 400, 452))
+	if first:
+		first.call_deferred("grab_focus")
+
+static func region_explorable(r: Dictionary) -> bool:
+	var ex = r.get("explore")
+	if ex == null:
+		return false
+	for f in ex["unlockFlags"]:
+		if not Game.save["flags"].has(f):
+			return false
+	return true
+
+## Free roam: each region, whether it is open, and what is gathered there.
+func _show_roam() -> void:
+	_clear_detail()
+	selected = -1
+	detail.add_child(UI.place(UI.label("FREE ROAM", 14, Color.WHITE, true), 18, 14))
+	detail.add_child(UI.place(UI.para("No contract, no target. Explore, gather, and bank at the Guild beacon.", 570, 22, Pal.AMBER), 18, 38))
+	var y := 72.0
+	var first: Button = null
+	for rid in Content.regions:
+		var r: Dictionary = Content.regions[rid]
+		if r.get("explore") == null:
+			continue
+		var open := region_explorable(r)
+		detail.add_child(UI.place(UI.label(r["name"].to_upper(), 11, Pal.CYAN if open else Pal.STEEL_LIGHT, true), 18, y))
+		if open:
+			var id: String = rid
+			var b := UI.button("EXPLORE", func(): _explore(id), 110, 24, 9, Pal.LIME)
+			detail.add_child(UI.place(b, 470, y - 4))
+			if first == null:
+				first = b
+		var bl := UI.para(r["explore"]["blurb"] if open else r["explore"]["locked"], 440, 18, Pal.PAPER if open else Pal.RED)
+		detail.add_child(UI.place(bl, 18, y + 16))
+		y += 64
+		if open:
+			var ready := 0
+			var total := 0
+			for aid in r["areas"]:
+				for n in Content.area_map(rid, aid).get("nodes", []):
+					total += 1
+					if Gathering.node_ready(Game.save, Gathering.node_key(rid, aid, n["id"])):
+						ready += 1
+			detail.add_child(UI.place(UI.label("Gathering nodes ready: %d / %d." % [ready, total], 18, Pal.MUTED), 18, y - 8))
+			y += 16
+	detail.add_child(UI.place(UI.para("A gathered node refills after two more hunts or trips. The Ghost Rail training sector (HX-017) stays contract-only.", 570, 17, Pal.MUTED), 18, y))
+	if first:
+		first.call_deferred("grab_focus")
+
+func _explore(region_id: String) -> void:
+	if not region_explorable(Content.regions[region_id]):
+		Sfx.play("denied")
+		return
+	Game.explore = {"regionId": region_id}
+	Game.hunt = {}
+	Sfx.play("craft")
+	Game.goto("res://scenes/explore.tscn")

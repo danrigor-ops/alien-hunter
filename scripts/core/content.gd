@@ -21,10 +21,14 @@ var ranks: Dictionary = {}
 var research: Dictionary = {}
 var maps: Dictionary = {}
 var regions: Dictionary = {}
+var hazard_warn_ms := 700.0
 var modifiers: Dictionary = {}
 var capture: Dictionary = {}
 var environment: Dictionary = {}
 var story: Dictionary = {}
+var side_quests: Array = []
+var gathering: Dictionary = {}
+var exchange: Dictionary = {}
 var art_manifest: Dictionary = {}
 
 func _ready() -> void:
@@ -59,11 +63,16 @@ func load_all() -> void:
 	ranks = _json("ranks")
 	research = _json("research")
 	maps = _json("maps")
-	regions = _json("regions").get("REGIONS", {})
+	var rg := _json("regions")
+	regions = rg.get("REGIONS", {})
+	hazard_warn_ms = float(rg.get("HAZARD_WARN_MS", 700))
 	modifiers = _json("modifiers")
 	capture = _json("capture")
 	environment = _json("environment")
 	story = _json("story")
+	side_quests = _json("sidequests").get("SIDE_QUESTS", [])
+	gathering = _json("gathering")
+	exchange = _json("exchange")
 	var f := FileAccess.open("res://art/placeholder/manifest.json", FileAccess.READ)
 	if f:
 		art_manifest = JSON.parse_string(f.get_as_text())

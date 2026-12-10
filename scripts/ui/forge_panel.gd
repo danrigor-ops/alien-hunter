@@ -12,6 +12,8 @@ var rows: Array = []
 var selected := -1
 var message := ""
 
+const AUG_COLORS := {"optic": "#3ff0ff", "motor": "#ffb03b", "neural": "#ff4fd8", "bio": "#5cff9d"}
+
 func _init(start_tab := "craft") -> void:
 	super._init()
 	tab = start_tab
@@ -23,7 +25,8 @@ func _ready() -> void:
 	credits_label = UI.label("", 22)
 	frame.add_child(UI.place(credits_label, 18, 40))
 	var x := 520.0
-	for t in ["craft", "equip"]:
+	x = 388.0
+	for t in ["craft", "equip", "augment"]:
 		var b := UI.button(t.to_upper(), func(): _set_tab(t), 120, 30, 11, Pal.AMBER)
 		frame.add_child(UI.place(b, x, 14))
 		x += 132
@@ -51,6 +54,16 @@ func _rebuild(keep: int) -> void:
 			var tag := "OWNED" if chk["reason"] == "owned" else ("READY" if chk["ok"] else "")
 			rows.append(r)
 			list.append({"text": "%s  %s" % [r.get("label", Content.item_name(r["outputItemId"])), tag], "color": Pal.LIME if tag == "READY" else (Pal.STEEL_LIGHT if tag == "OWNED" else Pal.PAPER)})
+	elif tab == "augment":
+		for id in Content.items:
+			var d: Dictionary = Content.items[id]
+			if d["kind"] == "augment" and int(Game.save["inventory"].get(id, 0)) > 0:
+				rows.append(d)
+				var inst: bool = Game.save.get("augments", []).has(id)
+				list.append({"text": "%s%s" % [d["name"], "  [IN]" if inst else ""], "color": Color(AUG_COLORS.get(d.get("category", ""), "#c9d1e8")) if inst else Pal.PAPER})
+		if rows.is_empty():
+			body.add_child(UI.place(UI.para("No augments yet. Craft them in the CRAFT tab from hunted parts.", 300, 22, Pal.MUTED), 20, 80))
+		_aug_slots()
 	else:
 		for slot in Content.gear_slots:
 			for id in Content.items:
@@ -81,6 +94,8 @@ func _select(i: int) -> void:
 		c.queue_free()
 	if tab == "craft":
 		_craft_detail(rows[i])
+	elif tab == "augment":
+		_aug_detail(rows[i])
 	else:
 		_equip_detail(rows[i])
 
@@ -145,9 +160,14 @@ func _craft(r: Dictionary) -> void:
 		Sfx.play("denied")
 		return
 	Game.save = res["save"]
+	var od: Dictionary = Content.items.get(r["outputItemId"], {})
+	if od.get("kind") == "augment":
+		Game.save = Crafting.install_augment(Game.save, od["id"])
 	Game.write_save()
 	Sfx.play("craft")
 	message = "Crafted %s." % Content.item_name(r["outputItemId"])
+	if od.get("kind") == "augment":
+		message += " Installed." if Game.save["augments"].has(od["id"]) else " Slots full: swap it in at AUGMENT."
 	var keep := selected
 	_rebuild(keep)
 
@@ -176,3 +196,41 @@ func _link(b: Button) -> void:
 	var row: Button = list_sc.get_child(0).get_child(selected)
 	row.focus_neighbor_right = b.get_path()
 	b.focus_neighbor_left = row.get_path()
+
+
+# --- Augment Clinic ---
+
+func _aug_slots() -> void:
+	var box := Control.new()
+	box.position = Vector2(360, 330)
+	body.add_child(box)
+	box.add_child(UI.place(UI.label("AUGMENT SLOTS  (any augment fits any slot)", 10, Pal.CYAN, true), 0, 0))
+	for i in Content.augment_slots:
+		var id = Game.save.get("augments", [])[i] if i < Game.save.get("augments", []).size() else null
+		var col := Color(AUG_COLORS.get(Content.items[id].get("category", ""), "#c9d1e8")) if id != null else Pal.STEEL_LIGHT
+		box.add_child(UI.place(UI.label("%d: %s" % [i + 1, Content.item_name(id) if id != null else "empty"], 20, col), 0, 22 + i * 24))
+
+func _aug_detail(d: Dictionary) -> void:
+	_item_header(d["id"], 0)
+	var cat: String = d.get("category", "")
+	detail.add_child(UI.place(UI.label(cat.to_upper(), 9, Color(AUG_COLORS.get(cat, "#c9d1e8")), true), 112, 126))
+	var inst: bool = Game.save.get("augments", []).has(d["id"])
+	var full: bool = not Game.save.get("augments", []).has(null)
+	var label := "REMOVE" if inst else ("SLOTS FULL" if full else "INSTALL")
+	var b := UI.button(label, func(): _toggle_aug(d["id"]), 220, 36, 12, Pal.LIME if not full or inst else Pal.STEEL)
+	b.disabled = not inst and full
+	detail.add_child(UI.place(b, 330, 396))
+	if message != "":
+		detail.add_child(UI.place(UI.label(message, 20, Pal.LIME), 0, 404))
+	_link(b)
+
+func _toggle_aug(id: String) -> void:
+	if Game.save["augments"].has(id):
+		Game.save = Crafting.remove_augment(Game.save, id)
+		message = "Removed %s. It stays in your stash." % Content.item_name(id)
+	else:
+		Game.save = Crafting.install_augment(Game.save, id)
+		message = "Installed %s." % Content.item_name(id)
+	Game.write_save()
+	Sfx.play("ui")
+	_rebuild(selected)

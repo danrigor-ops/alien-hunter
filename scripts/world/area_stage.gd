@@ -13,6 +13,11 @@ var map: Dictionary
 ## Sealed doors in this area: exit id -> {body, rect, gfx, label}.
 var seals := {}
 var _fx: Array[Node] = []
+## Gathering nodes here: {key, kind, pos, gfx, glow, ready}; the beacon point if this area has it.
+var nodes: Array = []
+var beacon := Vector2.INF
+var _hz_draw: Node2D
+var _hz_time := 0.0
 
 func setup(region_def: Dictionary, scale_k: int, w: TileWorld, ov: Node2D) -> void:
 	region = region_def
@@ -74,6 +79,31 @@ func load_area(id: String, via_exit := "") -> Vector2:
 		var ly: float = c.y + 26 if e["side"] == "n" else (c.y - 26 if e["side"] == "s" else c.y - 22)
 		var lx := clampf(c.x, arrow.length() * 2.0 * k + 8, world.w * TileWorld.TILE - arrow.length() * 2.0 * k - 8)
 		_fx.append_array([g, _label(arrow, Vector2(lx, ly), Pal.CYAN)])
+	_build_nodes(id)
+	var b = region.get("beacon")
+	beacon = Vector2.INF
+	if b != null and b["area"] == id:
+		var bp: Dictionary = map["points"][b["point"]]
+		beacon = Vector2(float(bp["x"]), float(bp["y"]))
+		var bg := Node2D.new()
+		bg.position = beacon
+		bg.draw.connect(func():
+			bg.draw_rect(Rect2(-6, -30, 12, 38), Color("#1a1830"))
+			bg.draw_rect(Rect2(-4, -28, 8, 4), Pal.CYAN)
+			bg.draw_rect(Rect2(-2, -24, 4, 30), Color("#3a3c58"))
+			bg.draw_rect(Rect2(-10, 4, 20, 4), Color("#2a2c44")))
+		world.entities.add_child(bg)
+		var glow := Art.glow_sprite(Pal.CYAN, 1.1, 0.35)
+		glow.position = beacon + Vector2(0, -22)
+		world.ground_fx.add_child(glow)
+		glow.create_tween().set_loops().tween_property(glow, "modulate:a", 0.15, 0.7).from(0.35)
+		_fx.append_array([bg, glow, _label("GUILD BEACON", beacon + Vector2(0, -40), Pal.CYAN)])
+	_hz_draw = null
+	if not map.get("hazards", []).is_empty():
+		_hz_draw = Node2D.new()
+		_hz_draw.draw.connect(_draw_hazards)
+		world.ground_fx.add_child(_hz_draw)
+		_fx.append(_hz_draw)
 	for e in map.get("exits", []):
 		if e["id"] == via_exit:
 			return entry_of(e)
@@ -158,3 +188,134 @@ func den_of(id: String) -> Vector2:
 	var m := area_map(id)
 	var p: Dictionary = m["points"].get("den", m["spawn"])
 	return Vector2(float(p["x"]), float(p["y"]))
+
+
+# --- Gathering (M10.2) ---
+
+func _build_nodes(id: String) -> void:
+	nodes = []
+	for n in map.get("nodes", []):
+		var key := Gathering.node_key(region["id"], id, n["id"])
+		var ready := Gathering.node_ready(Game.save, key)
+		var kind: Dictionary = Content.gathering["GATHER_KINDS"][n["kind"]]
+		var col := Color(kind["color"])
+		var g := Node2D.new()
+		g.position = Vector2(float(n["x"]), float(n["y"]))
+		var shape: String = n["kind"]
+		g.draw.connect(_draw_node.bind(g, shape, col))
+		g.modulate.a = 1.0 if ready else 0.35
+		world.entities.add_child(g)
+		_fx.append(g)
+		var glow: Sprite2D = null
+		if ready:
+			glow = Art.glow_sprite(col, 0.6, 0.3)
+			glow.position = g.position
+			world.ground_fx.add_child(glow)
+			glow.create_tween().set_loops().tween_property(glow, "modulate:a", 0.08, 0.8).from(0.3)
+			_fx.append(glow)
+		nodes.append({"key": key, "kind": n["kind"], "pos": g.position, "gfx": g, "glow": glow, "ready": ready})
+
+static func _draw_node(g: Node2D, shape: String, col: Color) -> void:
+	g.draw_rect(Rect2(-8, 2, 16, 4), Color("#14122a"))
+	if shape == "scrap":
+		g.draw_colored_polygon(PackedVector2Array([Vector2(-8, 4), Vector2(-4, -8), Vector2(3, -6), Vector2(8, 4)]), Color("#5a5e70"))
+		g.draw_line(Vector2(-4, -8), Vector2(3, -6), col, 1)
+	elif shape == "copper":
+		g.draw_circle(Vector2(0, -3), 6, Color("#6a3a20"))
+		g.draw_arc(Vector2(0, -3), 4, 0, TAU, 12, col, 1.5)
+	elif shape == "moss":
+		for i in 4:
+			g.draw_circle(Vector2(-6 + i * 4, -1 - (i % 2) * 3), 3, col.darkened(0.3 + 0.1 * i))
+	else:
+		g.draw_rect(Rect2(-4, -10, 8, 14), Color("#1e3a48"))
+		g.draw_rect(Rect2(-3, -6, 6, 8), col)
+
+func near_node(p: Vector2) -> Dictionary:
+	for n in nodes:
+		if n["ready"] and n["pos"].distance_to(p) < 24:
+			return n
+	return {}
+
+func near_beacon(p: Vector2) -> bool:
+	return beacon != Vector2.INF and beacon.distance_to(p) < 28
+
+## Gathers a node into the field pack. Spent nodes are saved at once.
+func gather(n: Dictionary) -> Dictionary:
+	var r := Gathering.gather(Game.save, n["key"], n["kind"])
+	if r.is_empty():
+		return {}
+	Game.update(func(_s): return r["save"])
+	Game.field = Gathering.add_to_pack(Game.field, r["itemId"], r["qty"])
+	n["ready"] = false
+	n["gfx"].modulate.a = 0.35
+	if is_instance_valid(n["glow"]):
+		n["glow"].queue_free()
+	var col := Color(Content.gathering["GATHER_KINDS"][n["kind"]]["color"])
+	Sfx.play("inspect")
+	FX.burst(overlay, n["pos"] + Vector2(0, -6), col, 10, 90)
+	FX.float_text(overlay, n["pos"] + Vector2(0, -24), "+%d %s" % [r["qty"], Content.item_name(r["itemId"]).to_upper()], col)
+	return r
+
+## Banks the field pack into the stash and returns what was banked.
+func bank() -> Dictionary:
+	var pack: Dictionary = Game.field
+	if not pack.is_empty():
+		Game.update(func(s): return Gathering.bank_pack(s, pack))
+		Sfx.play("craft")
+		if beacon != Vector2.INF:
+			FX.ring(overlay, beacon, Pal.CYAN, 30, 500)
+	Game.field = {}
+	return pack
+
+# --- Hazards (M10.3) ---
+
+static func hazard_phase(z: Dictionary, time_ms: float) -> String:
+	var period := float(z["periodMs"])
+	var active := float(z["activeMs"])
+	var t := fmod(time_ms + float(z["offsetMs"]), period)
+	if t >= period - active:
+		return "live"
+	if t >= period - active - Content.hazard_warn_ms:
+		return "warn"
+	return "idle"
+
+## Which live window of its cycle a hazard is in, so a pulse hits a target at most once.
+static func hazard_pulse(z: Dictionary, time_ms: float) -> int:
+	return int(floor((time_ms + float(z["offsetMs"])) / float(z["periodMs"])))
+
+static func _hz_rect(z: Dictionary) -> Rect2:
+	return Rect2(float(z["rect"]["x"]), float(z["rect"]["y"]), float(z["rect"]["w"]), float(z["rect"]["h"]))
+
+## The live hazard at a point, or {}.
+func live_hazard_at(time_ms: float, p: Vector2) -> Dictionary:
+	for z in map.get("hazards", []):
+		if hazard_phase(z, time_ms) == "live" and _hz_rect(z).has_point(p):
+			return z
+	return {}
+
+## Redraws the hazards for this moment and returns the one live under `p`, or {}.
+func update_hazards(time_ms: float, p: Vector2) -> Dictionary:
+	_hz_time = time_ms
+	if _hz_draw:
+		_hz_draw.queue_redraw()
+	return live_hazard_at(time_ms, p)
+
+func _draw_hazards() -> void:
+	var t := _hz_time
+	for z in map.get("hazards", []):
+		var ph := hazard_phase(z, t)
+		var r := _hz_rect(z)
+		var col := Pal.CYAN if z["kind"] == "arc" else Color("#e8f0ff")
+		_hz_draw.draw_rect(r.grow(-0.5), Color(Pal.AMBER, 0.25 if ph == "idle" else 0.9), false, 1)
+		if ph == "warn":
+			_hz_draw.draw_rect(r, Color(Pal.AMBER, 0.12 + 0.12 * sin(t / 40.0)))
+		elif ph == "live":
+			_hz_draw.draw_rect(r, Color(col, 0.28))
+			var n := maxi(2, int(r.size.x * r.size.y / (400.0 * k * k)))
+			for i in n:
+				var sx := r.position.x + fmod(t * 0.37 + i * 53, r.size.x)
+				var sy := r.position.y + fmod(t * 0.21 + i * 31, r.size.y)
+				if z["kind"] == "arc":
+					_hz_draw.draw_polyline(PackedVector2Array([Vector2(sx, sy), Vector2(sx + 6, sy - 4), Vector2(sx + 10, sy + 2)]), Color(1, 1, 1, 0.9), 1)
+				else:
+					_hz_draw.draw_circle(Vector2(sx, sy - fmod(t / 6.0 + i * 7, 12)), 3, Color(1, 1, 1, 0.45))

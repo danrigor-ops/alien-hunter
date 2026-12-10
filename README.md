@@ -1,9 +1,12 @@
 # Alien Hunter: Neon Nexus (Godot 4 port)
 
-Godot 4.5 port of the web build (Phaser v0.36.1) with the same game systems. Version 0.44.0 has
-slice 1, the 3-slot armor change (helmet, upper body, lower body, weapon), huge aliens, and slice 2 so far:
-multi-area hunts, the Rifthound and the Glasswraith. All in-game art is code-drawn placeholder art,
-ready to be swapped for SpriteCook exports. The title key art and logo are final.
+Godot 4.5 port of the web build (Phaser v0.36.1) with the same game systems. Version 0.50.0 has every
+system and every contract of the web build: all nine species at the new huge size (each hunt's target is about
+3x the hunter's height on average, sometimes bigger), multi-area hunts, hazards, gathering and free roam,
+capture and traps, mission modifiers, the double threat, Chapters 0 to 2 of the story with side quests,
+the Augment Clinic and the SRC exchange. Armor is 3 slots (helmet, upper body, lower body) plus the weapon.
+All in-game art is code-drawn placeholder art, ready to be swapped for SpriteCook exports. The title key
+art and logo are final.
 
 ## Run it
 1. Install Godot 4.5 (standard build, not .NET).
@@ -23,24 +26,24 @@ The first open imports about 700 placeholder images, which takes a minute.
 | Pause | Esc or P | Start |
 | Show hitboxes | F3 | |
 
-## What slice 1 includes
-- Title (NEW GAME / CONTINUE / OPTIONS), Hunter Guild hub in Nexus District with board, forge, kiosk,
-  quarters and institute stations.
-- Contract board with briefings, records and drop odds. HX-017 is playable; other contracts are listed as
-  "PORT SLICE 2+".
-- HX-017 hunt in the Ghost Rail Training Sector: tracking, sighting, all six Hexstalker moves with
-  telegraphs, enrage, cloak, retreat, 4 breakable parts (crest, both scythes, rear plating), downs and revives.
-- Results screen with seeded reward opportunities, Hunter Rank XP and research. Forge crafting, equipment,
-  kiosk buy and sell. Save format v17 (web v16 saves upgrade on load).
-- Fixes over the web build: shots stop at walls, and aliens path around walls (A* grid) when chasing or retreating.
-
-Slice 2 so far (v0.43.0): hunts across a region's areas (exits, sealed shortcuts, a target that follows
-you through doors or flees to the next area), the Rifthound and Alpha Rifthound (RF-002, RF-A11) with
-the Riftling pack and a new Barbed Tail part, and the multi-area Hexstalker variants (HX-A31, HX-M41).
-v0.44.0 adds the Glasswraith and Mutated Glasswraith (GW-004, GW-M21) with a new Shard Halo part.
-
-Not yet ported: the other 7 species, hazard zones, free roam and gathering, capture
-and traps, mission modifiers, double threat, story, side quests, augment clinic and SRC exchange.
+## What is in
+- Title (NEW GAME / CONTINUE / OPTIONS) and the Nexus District hub: contract board and gate (contracts,
+  modifiers, free roam), Bioforge (craft), Augment Clinic, Supply Market (medgels, traps, selling),
+  Xenobiology Institute (SRC exchange), Hunter Quarters (locker), and the story cast. Amber markers point
+  at the next story step, cyan ones at side quests. Esc in the hub opens the Journal and field research.
+- All 16 contracts: HX-017, RF-002, GW-004, VS-006, MB-011, SM-013, GM-014, IM-015, AC-016, the variants
+  RF-A11, GW-M21, HX-A31, HX-M41, the double threat DT-501, and the story missions ST-101 and ST-201.
+- Hunts across a region's areas: exits, sealed shortcuts, a target that follows you through doors or
+  flees to the next area. Arc and steam hazards hit you and the target (arc stuns it, steam slows it).
+  Gathering nodes fill a field pack you bank at the Guild beacon; a failed hunt loses what is unbanked.
+- Capture: Shock Traps and Gravity Snares (T to lay), 25% health threshold, contain with E.
+  Opens with Dr Kade's licence in Chapter 2.
+- Mission modifiers: Storm Grid, Frenzied Target, Lean Supplies, Rush Order (+credits and HRXP).
+- Story: prologue, Chapter 1 (Voltshrike) and Chapter 2 (Guttermaw) with cutscenes, one-time choices,
+  faction standing and 6 side quests. Later chapters wait on their regions and species, as in the web build.
+- Results with seeded reward opportunities, Hunter Rank, research for each target, hazards and gathering.
+  Save format v17 (web v16 saves upgrade on load).
+- Fixes over the web build: shots stop at walls, and aliens path around walls (A* grid).
 
 ## Dropping in SpriteCook art
 Nothing in the code changes; the game checks these paths at start-up.
