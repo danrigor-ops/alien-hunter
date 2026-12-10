@@ -1,5 +1,7 @@
 # Alien Hunter: Neon Nexus (Godot 4 port)
 
+*A Cybernetic Gorilla Game.* Studio: The Cybernetic Gorilla. Studio brand kit: TCG Brand Kit v1 (`branding/`).
+
 Godot 4.5 port of the web build (Phaser v0.36.1) with the same game systems, now past it. Version 0.51.0
 has the whole story, prologue to Chapter 6 with three endings, and all 18 species of the design roster at
 the huge size (each hunt's target is about 3x the hunter's height on average, sometimes bigger; the three
@@ -76,13 +78,37 @@ Nothing in the code changes; the game checks these paths at start-up.
 
 SpriteCook's Godot character export produces SpriteFrames; rename its animations to the names above.
 
+## Studio branding
+Alien Hunter follows The Cybernetic Gorilla brand kit v1. The kit and full-size artwork are kept in
+`branding/` (Godot ignores this folder). The game uses:
+- `scenes/studio_splash.tscn` (`scripts/brand/studio_splash.gd`): the approved startup animation
+  (`art/brand/splash/`, cut from `tcg_splash.gif` into 35 frames). It runs 2.9 s, any key, button, click or
+  touch skips it, the sting is synthesized and follows the game volume (0 mutes it), and Reduce Motion or
+  Fewer Flashes shows the finished logo as a still. It then opens the title. Reusable in other games: copy
+  `scripts/brand/` and `art/brand/`, then set `next_scene`.
+- "A Cybernetic Gorilla Game" with the emblem at the bottom right of the title screen.
+- A Credits screen on the title menu, plus `CREDITS.md` and `THIRD_PARTY_NOTICES.md`.
+- The game's own palette and key art stay as they are. The studio palette is not applied to game art.
+
+Brand release checklist (kit v1):
+- [x] Approved logo files included (Dennis's TCG artwork, 2026-12-10).
+- [x] Studio splash launches and skips (checked headless and in screenshots).
+- [x] Mute and reduced-motion options respected (volume is now saved; Reduce Motion is a new option).
+- [x] Title-screen attribution legible at 960x540.
+- [ ] Credits reflect actual contributors and assets: Dennis to confirm his roles and the copyright holder.
+- [x] Third-party licenses listed (Godot MIT, two OFL fonts). Font license texts to be added from the font sources.
+- [ ] Store copy and trailer: not made yet.
+- [x] README records studio and kit version.
+- [ ] Actual release build tested: no export presets yet.
+- [ ] Commercial name and rights clearance: not checked.
+
 ## Project layout
 - `web/` the original Phaser 3 + TypeScript web game (v0.36.1), kept as the reference for porting the rest.
   Run it with `cd web && npm install && npm run dev`.
 - `data/` game data as JSON. First generated from the web source by `tools/dump-data.ts`; since v0.41.0
   the JSON here is the source of truth (the web data still has 5 armor slots).
 - `art/placeholder/` code-drawn art baked from the web source by `tools/bake-art.ts`, plus the Chapter 3-6
-  species, icons and weapons drawn by `tools/kit_art.py`. `art/title/` final title art.
+  species, icons and weapons drawn by `tools/kit_art.py`. `art/title/` final title art. `art/brand/` studio splash frames and emblem.
 - `tools/ch3_6.py` writes the Chapter 3-6 content (species, items, loot, gear, contracts, story, variants)
   into `data/`; `tools/build_regions.py` builds Skygrave Port and The Cradle. The nine new species run on one
   data-driven script, `scripts/actors/kit_alien.gd`, whose moves are listed in each species' `kit`.
@@ -92,9 +118,9 @@ SpriteCook's Godot character export produces SpriteFrames; rename its animations
 
 ## Checks
 ```
-godot --headless res://tests/test_runner.tscn               # 470 rule checks
-godot --headless res://scenes/title.tscn -- --bot-test      # autopilot plays HX-017 to the end
-godot res://scenes/title.tscn -- --tour=/tmp/shots          # autopilot tour with screenshots
+godot --headless res://tests/test_runner.tscn               # 480 rule checks
+godot --headless -- --bot-test                                   # autopilot plays HX-017 to the end
+godot -- --tour=/tmp/shots                                   # autopilot tour with screenshots
 ```
 The autopilot crafts and wears the Hexstalker set first and starts a new save, so back up
 `user://alien_hunter_save.json` before running it.

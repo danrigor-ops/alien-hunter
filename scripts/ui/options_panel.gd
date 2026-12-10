@@ -1,11 +1,11 @@
 class_name OptionsPanel
 extends Overlay
-## Options: shake, flashes, tips, hitboxes, sound, and a dev materials grant.
+## Options: shake, flashes, motion, tips, hitboxes, sound, and a dev materials grant.
 
 var box: VBoxContainer
 
 func _ready() -> void:
-	var p := UI.panel(UI.W / 2.0 - 220, 70, 440, 400, Pal.CYAN)
+	var p := UI.panel(UI.W / 2.0 - 220, 56, 440, 428, Pal.CYAN)
 	add_child(p)
 	p.add_child(UI.place(UI.label("OPTIONS", 14, Pal.CYAN, true), 24, 18))
 	box = VBoxContainer.new()
@@ -14,6 +14,7 @@ func _ready() -> void:
 	p.add_child(box)
 	_toggle("SCREEN SHAKE", "screenShake")
 	_toggle("FEWER FLASHES", "reduceFlash")
+	_toggle("REDUCE MOTION", "reduceMotion")
 	_toggle("TIPS", "tips")
 	_toggle("SHOW HITBOXES (F3)", "showHitboxes")
 	var snd := UI.button("", func(): pass, 360, 32, 11)
@@ -23,6 +24,8 @@ func _ready() -> void:
 		Sfx.volume = fmod(Sfx.volume + 0.1, 1.05)
 		if Sfx.volume > 1.0:
 			Sfx.volume = 0.0
+		Game.options["volume"] = Sfx.volume
+		Game.save_options()
 		sync.call()
 		Sfx.play("ui"))
 	box.add_child(snd)

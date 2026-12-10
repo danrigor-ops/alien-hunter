@@ -1,0 +1,11 @@
+# Branding release checklist
+- [ ] Approved logo files included (or temporary fallback documented for development only).
+- [ ] Studio splash launches and skips correctly.
+- [ ] Mute and reduced-motion options respected.
+- [ ] Title-screen attribution legible at native resolution.
+- [ ] Credits reflect actual contributors and assets.
+- [ ] Third-party licenses verified and retained.
+- [ ] Store copy and trailer accurately represent gameplay.
+- [ ] README records studio and kit version.
+- [ ] Actual release build tested; exceptions recorded.
+- [ ] Commercial name and rights clearance completed where applicable.

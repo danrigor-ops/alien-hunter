@@ -7,10 +7,11 @@ config_version=5
 
 config/name="Alien Hunter: Neon Nexus"
 config/description="Pixel-art cyberpunk alien-hunting action RPG (Godot port)."
-config/version="0.51.0"
-run/main_scene="res://scenes/title.tscn"
+config/version="0.52.0"
+run/main_scene="res://scenes/studio_splash.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
-boot_splash/bg_color=Color(0.027, 0.024, 0.102, 1)
+boot_splash/bg_color=Color(0.0902, 0.1059, 0.1255, 1)
+boot_splash/show_image=false
 
 [autoload]
 

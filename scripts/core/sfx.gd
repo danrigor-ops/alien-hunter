@@ -15,6 +15,7 @@ func _ready() -> void:
 		p.bus = &"Master"
 		add_child(p)
 		_players.append(p)
+	volume = clampf(float(Game.options.get("volume", 0.7)), 0.0, 1.0)
 
 func play(name: String) -> void:
 	if volume <= 0:
@@ -74,6 +75,13 @@ func _load_or_render(name: String) -> AudioStream:
 			_tone(buf, "square", 440, 880, 0.12, 0.2)
 			_noise(buf, 0.2, 0.3, 4000, 3, 0.05)
 			_tone(buf, "square", 1320, 1320, 0.2, 0.15, 0.15)
+		"studio":
+			# Studio sting: two soft eye blips, a low power-up hum, then a quiet chord as the name resolves.
+			_tone(buf, "square", 1760, 1760, 0.03, 0.06, 0.08)
+			_tone(buf, "square", 1760, 1760, 0.03, 0.06, 0.2)
+			_tone(buf, "sine", 55, 82, 1.1, 0.3, 0.45)
+			for f in [392, 587, 784]:
+				_tone(buf, "triangle", f, f, 1.0, 0.12, 1.5)
 		"heal": _tone(buf, "sine", 440, 880, 0.3, 0.3)
 		"inspect":
 			_tone(buf, "triangle", 520, 1040, 0.18, 0.25)

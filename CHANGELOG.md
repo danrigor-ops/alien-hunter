@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.52.0 (2026-12-10) - Studio branding: The Cybernetic Gorilla
+Dennis's studio brand kit v1 is in. The game now opens on The Cybernetic Gorilla splash (the approved animation, 2.9 s, skippable with any input, synthesized sting that follows the game volume, a still frame under Reduce Motion or Fewer Flashes). The title shows "A Cybernetic Gorilla Game" with the emblem, and a new Credits screen lists the studio, contributors and license notices (Godot MIT text, OFL fonts). New option: Reduce Motion. The sound volume is now saved between sessions. The brand kit and full-size artwork are in branding/; CREDITS.md and THIRD_PARTY_NOTICES.md added. Credits roles and the copyright holder are placeholders for Dennis to confirm.
+
 ## 0.51.0 (2026-12-10) - Chapters 3 to 6, nine new species, twelve new variants
 - Chapters 3 to 6 of the story, so the game now runs from the prologue to an ending. Chapter 3 The Iron Hunger (Gravemolt, an Alpha investigation for Sera), Chapter 4 Ghosts in the Machine (opens the full Ghost Rail line, the Chorus speaks, Railreaper), Chapter 5 Cargo of the Dead (Skygrave Port, Freighter Nine, Crown Wyrm-9), Chapter 6 The Cradle of Gods (Neurotyrant, Synapse Colossus, Broodmother). 47 new cutscenes, four new choices, story missions ST-301 to ST-601. All story text is a proposal for review.
 - Three endings chosen at the end of Chapter 6: Containment, Controlled Research or Liberation. Each grants its flag, shows in the Journal and on the objective line, and keeps the board open for postgame hunts.

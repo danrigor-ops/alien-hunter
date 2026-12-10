@@ -44,8 +44,9 @@ func _ready() -> void:
 	add_child(press)
 	press.create_tween().set_loops().tween_property(press, "modulate:a", 0.2, 0.6).from(1.0)
 	add_child(UI.place(UI.label("%s  //  in-game art is placeholder" % Game.VERSION_LABEL, 18, Pal.MUTED, false, 4), 12, UI.H - 30))
+	_attribution()
 	menu = VBoxContainer.new()
-	menu.position = Vector2(MENU_X - 130, 344)
+	menu.position = Vector2(MENU_X - 130, 318)
 	menu.add_theme_constant_override(&"separation", 8)
 	menu.visible = false
 	add_child(menu)
@@ -54,6 +55,7 @@ func _ready() -> void:
 	cont.disabled = not Game.has_save()
 	menu.add_child(cont)
 	menu.add_child(UI.button("OPTIONS", _options, 260, 34, 13))
+	menu.add_child(UI.button("CREDITS", _credits, 260, 34, 13))
 	Dev.on_title_ready(self)
 
 func _process(dt: float) -> void:
@@ -102,6 +104,22 @@ func _continue() -> void:
 		Game.goto("res://scenes/results.tscn")
 	else:
 		Game.goto("res://scenes/hub.tscn")
+
+## Studio attribution (brand kit v1): emblem + "A Cybernetic Gorilla Game", bottom right.
+func _attribution() -> void:
+	var icon := TextureRect.new()
+	icon.texture = load("res://art/brand/tcg_emblem_48.png")
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	icon.position = Vector2(UI.W - 12 - 48, UI.H - 10 - 48)
+	add_child(icon)
+	var l := UI.label("A CYBERNETIC GORILLA GAME", 9, Color("f2e8d5"), true, 4)
+	l.size = Vector2(300, 14)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.position = Vector2(UI.W - 12 - 48 - 8 - 300, UI.H - 10 - 24 - 7)
+	add_child(l)
+
+func _credits() -> void:
+	add_child(CreditsPanel.new())
 
 func _options() -> void:
 	add_child(OptionsPanel.new())

@@ -175,6 +175,7 @@ func _extra_checks() -> void:
 	check(fz["sizeRecords"].has("Hexstalker") and fz["pendingRewards"].has("size"), "size record kept on success")
 	_slice3_checks()
 	_ch3_6_checks()
+	_brand_checks()
 
 ## Port of the web rules for story, quests, capture, gathering, hazards, modifiers and double threat.
 func _slice3_checks() -> void:
@@ -379,3 +380,28 @@ func _ch3_6_checks() -> void:
 	g["inventory"]["lodestone_greaves"] = 1
 	g["equipped"]["legs"] = "lodestone_greaves"
 	check(Stats.hunter_stats(g)["pullResist"] == true, "Lodestone Greaves resist pulls")
+
+func _brand_checks() -> void:
+	check(ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/studio_splash.tscn", "brand: game starts on the studio splash")
+	var f := FileAccess.open("res://art/brand/splash/frames.json", FileAccess.READ)
+	check(f != null, "brand: splash frame list exists")
+	if f:
+		var list: Array = JSON.parse_string(f.get_as_text())
+		var all := true
+		var ms := 0
+		for e in list:
+			all = all and ResourceLoader.exists("res://art/brand/splash/" + str(e["file"]))
+			ms += int(e["ms"])
+		check(list.size() == 35 and all, "brand: all 35 splash frames import")
+		ms += StudioSplash.HOLD_MS - int(list[list.size() - 1]["ms"])
+		check(ms <= 3000, "brand: splash runs 3 s or less (%d ms)" % ms)
+	var sp: StudioSplash = load("res://scenes/studio_splash.tscn").instantiate()
+	check(sp.next_scene == "res://scenes/title.tscn", "brand: splash opens the title")
+	sp.free()
+	check(Game.options.has("reduceMotion") and Game.options.has("volume"), "brand: reduce motion and volume options exist")
+	check(Sfx._load_or_render("studio") != null, "brand: studio sting renders")
+	var cp := CreditsPanel.new()
+	check(cp.LINES.size() >= 10 and str(cp.LINES[1][1]) == "The Cybernetic Gorilla", "brand: credits name the studio")
+	cp.free()
+	for path in ["res://art/brand/tcg_emblem_48.png", "res://art/brand/tcg_logo_256.png"]:
+		check(ResourceLoader.exists(path), "brand: %s imports" % path)
