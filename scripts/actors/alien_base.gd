@@ -52,7 +52,7 @@ var retreat_points: Array = []
 var retreats_used := 0
 var retreat_target := Vector2.ZERO
 var last_hunter := Vector2.ZERO
-var lift := 0.0
+var lift := 0.0  # height off the ground, world pixels
 var flash_ms := 0.0
 var stagger_for := 0.0
 var slow_ms := 0.0
@@ -544,7 +544,7 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 		animate(m["walking"], ms)
 	if ai != "stagger" and ai != "trapped":
 		rig.position.x = 0
-	rig.position.y = -lift
+	rig.position.y = -lift / S  # lift is in world pixels; the rig sits under the size scale
 	if not cloaked and ai != "dead":
 		var target := 0.6 if hunter_behind(h) else 1.0
 		rig.modulate.a += (target - rig.modulate.a) * 0.2

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.44.0 (2026-12-10) - Glasswraith
+- Glasswraith ported at the huge size (2.2x base, about 2.9x the hunter's height with its hover): refraction
+  beam that tracks then locks, shard ring, shroud lash, glass blink, mirror decoys (no shadow; the Prism
+  Visor greys them out). Mutated keeps Crystal Bloom nodes that halve its damage taken until shattered.
+- New part on both Glasswraiths: Shard Halo, a ring of glass over its head. It rains shards on four marked
+  spots around you (one right on you); breaking it ends the rain and scatters the shards (own loot: Wraith
+  Glass x2, 10% Wraith Prism).
+- Fix: an alien's lift (leaps, hover) was multiplied by its size twice; the Rifthound's pounce arc is now the
+  intended height.
+- Board: GW-004 and GW-M21 are playable.
+
 ## 0.43.0 (2026-12-10) - Rifthound and multi-area hunts
 - Hunts now span the whole region: you start at the entrance and walk area to area through lit exits
   (each labelled with where it leads). Tracks sit in their own areas, the lair in another. Sealed

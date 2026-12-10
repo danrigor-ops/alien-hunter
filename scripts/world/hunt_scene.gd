@@ -134,6 +134,7 @@ func _make_alien(id: String) -> AlienBase:
 	match Content.species_key(def):
 		"hexstalker": return Hexstalker.new()
 		"rifthound": return Rifthound.new()
+		"glasswraith": return Glasswraith.new()
 	push_warning("No port yet for %s; using the Hexstalker body" % id)
 	return Hexstalker.new()
 

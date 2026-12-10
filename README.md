@@ -1,8 +1,8 @@
 # Alien Hunter: Neon Nexus (Godot 4 port)
 
-Godot 4.5 port of the web build (Phaser v0.36.1) with the same game systems. Version 0.43.0 has
+Godot 4.5 port of the web build (Phaser v0.36.1) with the same game systems. Version 0.44.0 has
 slice 1, the 3-slot armor change (helmet, upper body, lower body, weapon), huge aliens, and slice 2 so far:
-multi-area hunts and the Rifthound. All in-game art is code-drawn placeholder art,
+multi-area hunts, the Rifthound and the Glasswraith. All in-game art is code-drawn placeholder art,
 ready to be swapped for SpriteCook exports. The title key art and logo are final.
 
 ## Run it
@@ -37,8 +37,9 @@ The first open imports about 700 placeholder images, which takes a minute.
 Slice 2 so far (v0.43.0): hunts across a region's areas (exits, sealed shortcuts, a target that follows
 you through doors or flees to the next area), the Rifthound and Alpha Rifthound (RF-002, RF-A11) with
 the Riftling pack and a new Barbed Tail part, and the multi-area Hexstalker variants (HX-A31, HX-M41).
+v0.44.0 adds the Glasswraith and Mutated Glasswraith (GW-004, GW-M21) with a new Shard Halo part.
 
-Not yet ported: the other 8 species and the Glasswraith variant, hazard zones, free roam and gathering, capture
+Not yet ported: the other 7 species, hazard zones, free roam and gathering, capture
 and traps, mission modifiers, double threat, story, side quests, augment clinic and SRC exchange.
 
 ## Dropping in SpriteCook art

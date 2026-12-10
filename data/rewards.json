@@ -449,6 +449,27 @@
    ]
   },
   {
+   "id": "gw_halo_break",
+   "opportunity": "partBreak:halo",
+   "label": "Shard halo broken",
+   "credits": 90,
+   "rolls": [
+    {
+     "itemId": "glass_shard",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "wraith_prism",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
    "id": "gw_shroud_sever",
    "opportunity": "partSever:shroud",
    "label": "Veil shroud torn off",

@@ -4,7 +4,7 @@ extends Overlay
 ## record and drop odds, check the loadout, deploy.
 
 ## Species whose hunts run in this build. Later slices add the rest.
-const PORTED := ["hexstalker", "rifthound"]
+const PORTED := ["hexstalker", "rifthound", "glasswraith"]
 
 var detail: Control
 var contracts: Array = []

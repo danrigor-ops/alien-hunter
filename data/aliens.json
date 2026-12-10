@@ -409,6 +409,22 @@
       "y": -14,
       "r": 11
      }
+    },
+    {
+     "id": "halo",
+     "name": "Shard Halo",
+     "maxHp": 150,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "shardRain"
+     ],
+     "rewardTableId": "gw_halo_break",
+     "region": {
+      "x": 0,
+      "y": -68,
+      "r": 10
+     }
     }
    ],
    "weakZones": [],
@@ -422,7 +438,7 @@
     "h": 10
    },
    "keepDistance": 92,
-   "partsTip": "Prism in its chest, mirror fins behind its head, the veil shroud below. Decoys have no shadow.",
+   "partsTip": "Prism in its chest, mirror fins behind its head, the veil shroud below. Decoys have no shadow. The shard halo over its head rains glass on marked spots; break it to stop that.",
    "enrageText": "Its light sharpens. Decoys come faster.",
    "moves": {
     "beam": {
@@ -464,9 +480,17 @@
      "telegraphMs": 420,
      "activeMs": 140,
      "recoverMs": 450
+    },
+    "shardRain": {
+     "id": "shardRain",
+     "name": "Shard Rain",
+     "damage": 14,
+     "telegraphMs": 850,
+     "activeMs": 260,
+     "recoverMs": 600
     }
    },
-   "sizeScale": 1.0
+   "sizeScale": 2.2
   },
   "voltshrike": {
    "id": "voltshrike",
@@ -1821,6 +1845,22 @@
       "y": -14,
       "r": 11
      }
+    },
+    {
+     "id": "halo",
+     "name": "Shard Halo",
+     "maxHp": 188,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "shardRain"
+     ],
+     "rewardTableId": "gw_halo_break",
+     "region": {
+      "x": 0,
+      "y": -68,
+      "r": 10
+     }
     }
    ],
    "weakZones": [],
@@ -1834,7 +1874,7 @@
     "h": 10
    },
    "keepDistance": 92,
-   "partsTip": "Prism in its chest, fins behind its head, shroud below. Crystal nodes around you shield it: shatter them.",
+   "partsTip": "Prism in its chest, fins behind its head, shroud below. Crystal nodes around you shield it: shatter them. The shard halo over its head rains glass on marked spots; break it to stop that.",
    "enrageText": "Crystal grows faster. Break the nodes.",
    "moves": {
     "beam": {
@@ -1884,6 +1924,14 @@
      "telegraphMs": 600,
      "activeMs": 200,
      "recoverMs": 500
+    },
+    "shardRain": {
+     "id": "shardRain",
+     "name": "Shard Rain",
+     "damage": 16,
+     "telegraphMs": 850,
+     "activeMs": 260,
+     "recoverMs": 600
     }
    },
    "baseId": "glasswraith",
@@ -1896,7 +1944,7 @@
     "Each node bursts after a few seconds. One hit from most weapons shatters a node.",
     "Cracking the heart prism stops both the decoys and the bloom. Immune to thermal hazards."
    ],
-   "sizeScale": 1.0
+   "sizeScale": 2.2
   },
   "hexstalker_mutated": {
    "id": "hexstalker_mutated",

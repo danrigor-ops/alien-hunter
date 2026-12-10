@@ -179,6 +179,7 @@
     "gw_capture",
     "gw_prism_break",
     "gw_fins_break",
+    "gw_halo_break",
     "gw_shroud_sever",
     "gw_no_downs"
    ],
@@ -852,6 +853,7 @@
     "rf_tail_sever",
     "gw_prism_break",
     "gw_fins_break",
+    "gw_halo_break",
     "gw_shroud_sever",
     "dt_no_downs"
    ],
@@ -999,6 +1001,7 @@
     "gw_capture",
     "gw_prism_break",
     "gw_fins_break",
+    "gw_halo_break",
     "gw_shroud_sever",
     "gwm_no_downs"
    ],
