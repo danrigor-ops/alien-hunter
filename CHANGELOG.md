@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.45.0 (2026-12-10) - Voltshrike
+- Voltshrike ported at the huge size (1.9x base, about 3x the hunter's height): hook beak, talon rake,
+  arc bolt that tracks then locks, storm dive, lightning call circles, overcharge ring. Breaking the tail
+  capacitor exposes the Charge Core weak zone. VS-006 (Guild repeat) is playable; the story fight ST-101
+  comes with the story slice. Its four parts plus the core already cover every attack, so no new part.
+
 ## 0.44.0 (2026-12-10) - Glasswraith
 - Glasswraith ported at the huge size (2.2x base, about 2.9x the hunter's height with its hover): refraction
   beam that tracks then locks, shard ring, shroud lash, glass blink, mirror decoys (no shadow; the Prism

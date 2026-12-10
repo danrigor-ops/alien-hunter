@@ -135,6 +135,7 @@ func _make_alien(id: String) -> AlienBase:
 		"hexstalker": return Hexstalker.new()
 		"rifthound": return Rifthound.new()
 		"glasswraith": return Glasswraith.new()
+		"voltshrike": return Voltshrike.new()
 	push_warning("No port yet for %s; using the Hexstalker body" % id)
 	return Hexstalker.new()
 

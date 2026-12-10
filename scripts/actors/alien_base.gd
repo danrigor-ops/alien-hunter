@@ -162,6 +162,30 @@ func extra_regions() -> Array: return []
 ## Returns the damage dealt to the extra target, for the damage number.
 func on_extra_hit(_region: Dictionary, _base: float) -> int: return 0
 
+## A rig sprite centred at `at`, or with its texture pixel `origin` at `at` when given.
+func rig_img(key: String, at: Vector2, origin := Vector2.INF) -> Sprite2D:
+	var sp := Sprite2D.new()
+	sp.texture = Art.tex(key)
+	sp.position = at
+	if origin != Vector2.INF:
+		sp.centered = false
+		sp.offset = -origin
+	rig.add_child(sp)
+	return sp
+
+static func swap_tex(sp: Sprite2D, key: String) -> void:
+	var t := Art.tex(key)
+	if t != null and sp.texture != t:
+		sp.texture = t
+
+## Distance from p to the segment a-b.
+static func seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
+	return Geometry2D.get_closest_point_to_segment(p, a, b).distance_to(p)
+
+## Inside an ellipse of radius r on the ground (y squashed to 0.55).
+static func in_ground_circle(p: Vector2, c: Vector2, r: float) -> bool:
+	return Vector2(p.x - c.x, (p.y - c.y) / 0.55).length() < r
+
 static func still() -> Dictionary:
 	return {"v": Vector2.ZERO, "walking": false}
 
