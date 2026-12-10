@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Alien Hunter: Neon Nexus"
 config/description="Pixel-art cyberpunk alien-hunting action RPG (Godot port)."
-config/version="0.55.0"
+config/version="0.56.0"
 run/main_scene="res://scenes/studio_splash.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.png"
@@ -21,6 +21,7 @@ Game="*res://scripts/core/game.gd"
 Sfx="*res://scripts/core/sfx.gd"
 Music="*res://scripts/core/music.gd"
 Touch="*res://scripts/ui/touch_controls.gd"
+Toasts="*res://scripts/ui/toasts.gd"
 Dev="*res://scripts/dev/dev.gd"
 
 [display]

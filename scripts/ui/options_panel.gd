@@ -21,6 +21,16 @@ func _ready() -> void:
 	_toggle("TIPS", "tips")
 	_toggle("SHOW HITBOXES (F3)", "showHitboxes")
 	box = right
+	var dif := UI.button("", func(): pass, 300, 32, 11)
+	var dsync := func(): dif.text = "DIFFICULTY: %s" % Difficulty.level(Game.options.get("difficulty", "normal"))["name"]
+	dsync.call()
+	dif.pressed.connect(func():
+		var i := Difficulty.ORDER.find(str(Game.options.get("difficulty", "normal")))
+		Game.options["difficulty"] = Difficulty.ORDER[(i + 1) % Difficulty.ORDER.size()]
+		Game.save_options()
+		dsync.call()
+		Sfx.play("ui"))
+	right.add_child(dif)
 	var snd := UI.button("", func(): pass, 300, 32, 11)
 	var sync := func(): snd.text = "SOUND: %d" % Rng.jsround(Sfx.volume * 10)
 	sync.call()

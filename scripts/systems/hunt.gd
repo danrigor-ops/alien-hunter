@@ -139,7 +139,7 @@ static func finalize(save: Dictionary, hunt: Dictionary) -> Dictionary:
 	if is_settled(save, hunt["huntId"]):
 		return save
 	var success: bool = hunt["state"] == "success"
-	var result := apply_modifier_credits(resolve_rewards(hunt), hunt.get("modifiers"))
+	var result := Difficulty.apply_credits(apply_modifier_credits(resolve_rewards(hunt), hunt.get("modifiers")), hunt.get("difficulty", "normal"))
 	var bonus := modifier_bonus(hunt.get("modifiers")) if success else 0.0
 	var rank := Rank.apply_hunt_xp(save, hunt["contractId"], success, hunt["brokenParts"].size(), hunt["downs"], bonus)
 	var outcome: String = hunt.get("outcome", "elimination") if success else ""
@@ -203,6 +203,7 @@ static func finalize(save: Dictionary, hunt: Dictionary) -> Dictionary:
 			if not s["flags"].has(f):
 				s["flags"].append(f)
 		s["clears"][hunt["contractId"]] = int(save["clears"].get(hunt["contractId"], 0)) + 1
+		Achievements.record_hunt(s, hunt, outcome)
 		var best = save["bestHunts"].get(hunt["contractId"])
 		if best == null or hunt["elapsedMs"] < int(best):
 			s["bestHunts"][hunt["contractId"]] = hunt["elapsedMs"]

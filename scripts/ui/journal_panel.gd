@@ -82,5 +82,8 @@ func _ready() -> void:
 	if hidden > 0:
 		right.add_child(UI.place(UI.para("%d more side quest%s open up as the story goes on." % [hidden, "s" if hidden > 1 else ""], 430, 17, Pal.MUTED), 16, qy + 4))
 	var b := UI.button("BACK", close, 200, 30, 11)
-	add_child(UI.place(b, UI.W / 2.0 - 100, 486))
+	add_child(UI.place(b, UI.W / 2.0 - 210, 486))
+	var ach := UI.button("ACHIEVEMENTS %d/%d" % [Game.save.get("achievements", {}).size(), Achievements.all().size()],
+		func(): get_parent().add_child(AchievementsPanel.new()), 260, 30, 11, Pal.AMBER)
+	add_child(UI.place(ach, UI.W / 2.0 + 10, 486))
 	b.call_deferred("grab_focus")

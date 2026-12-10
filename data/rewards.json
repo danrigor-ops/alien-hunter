@@ -2540,7 +2540,7 @@
    "id": "md_completion",
    "opportunity": "completion",
    "label": "Contract completion",
-   "credits": 1600,
+   "credits": 2300,
    "rolls": [
     {
      "itemId": "drone_shell",
@@ -3058,7 +3058,7 @@
    "id": "nt_completion",
    "opportunity": "completion",
    "label": "Contract completion",
-   "credits": 2100,
+   "credits": 2800,
    "rolls": [
     {
      "itemId": "neural_tissue",

@@ -3,14 +3,14 @@ extends Node
 ## Saves are JSON in user://, written to a temp file and renamed so a crash never leaves half a save.
 
 const SAVE_VERSION := 17
-const CONTENT_VERSION := "0.55.0-godot"
+const CONTENT_VERSION := "0.56.0-godot"
 const SAVE_PATH := "user://alien_hunter_save.json"
 const OPTIONS_PATH := "user://alien_hunter_options.json"
 const MAX_MEDGELS := 3
-const VERSION_LABEL := "v0.55.0 Godot port"
+const VERSION_LABEL := "v0.56.0 Godot port"
 
 var save: Dictionary = {}
-var options := {"screenShake": true, "showHitboxes": false, "tips": true, "reduceFlash": false, "reduceMotion": false, "largeText": false, "vibration": true, "volume": 0.7, "music": 0.6}
+var options := {"screenShake": true, "showHitboxes": false, "tips": true, "reduceFlash": false, "reduceMotion": false, "largeText": false, "vibration": true, "difficulty": "normal", "volume": 0.7, "music": 0.6}
 ## The hunt in progress, if any.
 var hunt: Dictionary = {}
 ## Medgels brought into the current hunt, and how many were used.
@@ -42,7 +42,7 @@ static func default_save() -> Dictionary:
 		"augments": [null, null, null], "unlockedContractIds": ["HX-017"], "flags": ["region.ghost_rail.training_access"],
 		"bestHunts": {}, "clears": {}, "completedHuntIds": [], "huntCounter": 0,
 		"progression": {"hrXp": 0, "hunterRank": 1}, "research": {}, "ledger": [], "wishlist": [],
-		"expeditions": 0, "gathered": {}, "story": {"done": [], "seen": [], "choices": {}}, "sideQuests": {}, "standing": {}, "sizeRecords": {},
+		"expeditions": 0, "gathered": {}, "story": {"done": [], "seen": [], "choices": {}}, "sideQuests": {}, "standing": {}, "sizeRecords": {}, "feats": {}, "achievements": {},
 	}
 
 func has_save() -> bool:
@@ -103,6 +103,13 @@ func load_save() -> Dictionary:
 
 func write_save() -> void:
 	save["revision"] = int(save["revision"]) + 1
+	var fresh := Achievements.sync(save)
+	var toasts := get_node_or_null(^"/root/Toasts")
+	if toasts and fresh.size() > 3:
+		toasts.summary(fresh.size())
+	elif toasts:
+		for id in fresh:
+			toasts.achievement(id)
 	save["updatedAt"] = int(Time.get_unix_time_from_system() * 1000)
 	var tmp := SAVE_PATH + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)

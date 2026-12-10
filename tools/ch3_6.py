@@ -600,13 +600,13 @@ def main():
     contract("GV-017", "Magnetic North", S, "The Spill", "gravemolt", "gv", 4, 9, 320, ["story.chapter_3.completed"], "gravemolt_pit",
              ["Every bolt in the refinery has been pulled out of the wall in the same direction.", "A crane hook bent toward the pit, still swinging."],
              ["refinery_interior", "magnet_crane_field"],
-             "The Gravemolt in Pit 2 is back and hungry. It drags steel to it from fifty metres and crushes whatever comes with it. Its pull is a ring: when the ring appears, run straight out of it.",
+             "The Gravemolt in the Gravemolt Pit is back and hungry. It drags steel to it from fifty metres and crushes whatever comes with it. Its pull is a ring: when the ring appears, run straight out of it.",
              "Its pull is a ring. Run out of it, or roll.")
     contract("ST-301", "The Iron Hunger", S, "The Spill", "gravemolt", "gv", 4, 9, 420, ["story.ch3.finale_open"], "gravemolt_pit",
-             ["Smelter ledgers torn out and pinned to the wall with a magnet. Someone wanted them found.", "A trench ploughed through the crane field toward Pit 2."],
+             ["Smelter ledgers torn out and pinned to the wall with a magnet. Someone wanted them found.", "A trench ploughed through the crane field toward the Gravemolt Pit."],
              ["refinery_interior", "magnet_crane_field"],
              "Helix has been feeding scrap to something in Gravemolt Pit and shipping out what it grows. Voss wants it stopped, and Kade wants to know what it is. It pulls metal, and your weapon is metal. Story mission: plays once; the Guild posts a repeatable contract afterwards.",
-             "The pit is a magnet. So is the thing in it.", objective="Bring down the Gravemolt in Pit 2", story=True, cinematic="ch3_gravemolt_reveal",
+             "The pit is a magnet. So is the thing in it.", objective="Bring down the Gravemolt in the Gravemolt Pit", story=True, cinematic="ch3_gravemolt_reveal",
              comp="st3_completion")
     contract("NW-018", "Loose Threads", G, "Ghost Rail", "nullweaver", "nw", 4, 11, 400, ["region.ghost_rail.full_access"], "power_substation",
              ["Thread strung across the station turnstiles at neck height. It is not there when you look straight at it.", "Cable in the service tunnel cut clean, both ends cauterised."],
@@ -868,7 +868,7 @@ def build_story():
     scene("ch3_kade", [
         L("sera", "Synthera. That is the word Helix uses in their filings. Alien tissue grown through machine parts until you cannot tell which is which."),
         L("sera", "They are not finding these. They are making them. And they are making bigger ones, Alphas, to see how far it goes."),
-        L("sera", "I need an Alpha on my table. The Guild has posted a hunt for Helix's prize Ironmaw: IM-A81. Bring it down."),
+        L("sera", "I need an Alpha on my table. The Guild has posted Helix's prize Ironmaw, IM-A81. An Alpha Rifthound will do too."),
     ])
     scene("ch3_alpha_done", [
         L("sera", "Alpha tissue grows twice as fast as the standard line, and it carries the same graft marks. Same lab, newer recipe."),
@@ -983,6 +983,7 @@ def build_story():
         L("mara", "Freighter Nine's containment ring failed an hour ago. Crown Wyrm-9 is loose in the containment bay."),
         L("rhea", "Aegis has sealed Skygrave. I am letting you in. I am not promising to let you out.", ("ch5_manifest", "aegis")),
         L("nyx", "The manifest is everywhere. Helix's stock is falling off a cliff. So is Vale's temper.", ("ch5_manifest", "publish")),
+        L("mara", "The manifest is in my safe. Helix does not know what we hold yet. Keep it that way.", ("ch5_manifest", "guild")),
         L("jax", "It is an apex. It fights in phases: it gets new tricks at two-thirds and at one-third. Break the crown before the last one."),
         L("mara", "Story mission ST-501. Bring it down."),
     ])
@@ -1014,6 +1015,7 @@ def build_story():
     scene("ch6_vale", [
         L("lucien", "Hunter. You have broken two thirds of a god. The last third is the Broodmother. She is the oldest heart in the city."),
         L("lucien", "With her, the Chorus has a body. Hive, machine, Veil: one mind. No more hunts. No more aliens in the streets. Peace."),
+        L("nyx", "My jammer cannot hold them any more. The Chorus is on every channel now.", ("ch4_signal", "jam")),
         L("listener", "He is not wrong about the peace. He is wrong about who keeps it."),
         L("nyx", "That is enough. Go and see Voss."),
     ])
@@ -1069,7 +1071,7 @@ def build_story():
              {"kind": "clear_any", "contractIds": ["IM-A81", "RF-A11"]}, "ch3_alpha_done"),
         step("ch3_nyx", "Ask Nyx Calder where The Spill's product goes.", talk("nyx"), "ch3_nyx"),
         step("ch3_voss", "Report Gravemolt Pit to Commander Mara Voss.", talk("mara"), "ch3_finale_brief", ["story.ch3.finale_open"]),
-        step("ch3_finale", "Bring down the Gravemolt in Pit 2 (story mission ST-301).", clear("ST-301"), "ch3_finale_done"),
+        step("ch3_finale", "Bring down the Gravemolt in the Gravemolt Pit (story mission ST-301).", clear("ST-301"), "ch3_finale_done"),
     ]
     chs[4]["steps"] = [
         step("ch4_briefing", "Report to Commander Mara Voss about the Ghost Rail.", talk("mara"), "ch4_briefing", ["region.ghost_rail.full_access"]),
@@ -1108,3 +1110,7 @@ def build_story():
 
 
 main()
+
+# Keep the v0.56 balance numbers when regenerating.
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(ROOT, "tools", "balance_pass.py")], check=True)

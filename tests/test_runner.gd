@@ -179,6 +179,8 @@ func _extra_checks() -> void:
 	_music_checks()
 	_touch_checks()
 	_polish_checks()
+	_balance_checks()
+	_story_text_checks()
 
 ## Port of the web rules for story, quests, capture, gathering, hazards, modifiers and double threat.
 func _slice3_checks() -> void:
@@ -482,3 +484,72 @@ func _polish_checks() -> void:
 	check(narrowest >= 2, "nav: wide path keeps a tile of clearance (min %d)" % narrowest)
 	tw.free()
 	check(FileAccess.file_exists("res://fonts/OFL-VT323.txt") and FileAccess.file_exists("res://fonts/OFL-PressStart2P.txt"), "licenses: font OFL texts bundled")
+
+func _balance_checks() -> void:
+	# Difficulty
+	var hx: Dictionary = Content.aliens["hexstalker"]
+	check(Difficulty.apply(hx, "normal") == hx, "difficulty: normal leaves the alien as it is")
+	var easy := Difficulty.apply(hx, "easy")
+	var hard := Difficulty.apply(hx, "hard")
+	check(int(easy["maxHp"]) < int(hx["maxHp"]) and int(hard["maxHp"]) > int(hx["maxHp"]), "difficulty: easy has less HP, hard more")
+	check(float(easy["variantPower"]["damage"]) < 1.0 and float(hard["variantPower"]["damage"]) > 1.0, "difficulty: damage scales")
+	check(not hx.has("variantPower") or float(hx["variantPower"].get("damage", 1.0)) == 1.0, "difficulty: the shared definition is not changed")
+	var va := Difficulty.apply(Content.aliens["ironmaw_alpha"], "hard")
+	check(is_equal_approx(float(va["variantPower"]["damage"]), 1.03 * 1.35), "difficulty: multiplies into variant power")
+	var s0 := Game.default_save()
+	var r := Hunt.start(s0, "HX-017", "diff")
+	var h: Dictionary = r["hunt"]
+	h["difficulty"] = "hard"
+	Hunt.register_part_break(h, "crest")
+	Hunt.complete(h, 200000, "elimination")
+	var fin := Hunt.finalize(r["save"], h)
+	var lines: Array = fin["pendingRewards"]["result"]["opportunities"]
+	check(lines.any(func(o): return o["tableId"] == "difficulty"), "difficulty: hard adds a credits line")
+	var h2: Dictionary = Hunt.start(s0, "HX-017", "diff")["hunt"]
+	Hunt.register_part_break(h2, "crest")
+	Hunt.complete(h2, 200000, "elimination")
+	var fin2 := Hunt.finalize(r["save"], h2)
+	check(int(fin["pendingRewards"]["result"]["credits"]) > int(fin2["pendingRewards"]["result"]["credits"]), "difficulty: hard pays more than normal")
+	check(same(fin["pendingRewards"]["result"]["items"], fin2["pendingRewards"]["result"]["items"]), "difficulty: items do not change")
+	# Feats and achievements
+	check(int(fin["feats"].get("hard", 0)) == 1 and int(fin["feats"].get("noDowns", 0)) == 1 and int(fin["feats"].get("fast", 0)) == 1, "feats: hard, no downs and fast counted")
+	var fresh := Achievements.sync(fin)
+	check(fresh.has("first_hunt") and fresh.has("hard") and fresh.has("no_downs") and fresh.has("fast"), "achievements: first hunt unlocks %s" % str(fresh))
+	check(Achievements.sync(fin).is_empty(), "achievements: unlock once")
+	check(not fresh.has("hunts_25") and Achievements.progress(fin, Achievements.by_id("hunts_25")) == [1, 25], "achievements: progress 1/25")
+	var ids := {}
+	for a in Achievements.all():
+		ids[a["id"]] = true
+	check(ids.size() == Achievements.all().size() and ids.size() >= 30, "achievements: %d with unique ids" % ids.size())
+	check(Achievements.by_id("species_all")["goal"] == 18 and Achievements.by_id("chapter_6").size() > 0 and Achievements.by_id("ending_containment").get("hidden", false), "achievements: species, chapters, endings")
+	var old := Game.default_save()
+	old.erase("achievements")
+	old["clears"] = {"HX-017": 5}
+	check(Achievements.sync(old).has("hex_5"), "achievements: old saves earn past clears")
+	# Balance pass numbers
+	check(int(Content.aliens["ironmaw_alpha"]["maxHp"]) == 3150 and int(Content.aliens["railreaper_alpha"]["maxHp"]) == 4400, "balance: alpha HP retuned")
+	check(int(Content.recipes_by_id.values().filter(func(x): return x["outputItemId"] == "sovereign_wyrmblade")[0]["credits"]) == 12000, "balance: apex weapon price")
+
+## Every dialogue line fits the dialogue box (3 lines normally, 3 at Large Text), names match the cast.
+func _story_text_checks() -> void:
+	var f := UI.body_font()
+	var st: Dictionary = Content.story
+	var too_long := []
+	var bad_who := []
+	var dashes := []
+	for k in st["CUTSCENES"]:
+		var sc: Dictionary = st["CUTSCENES"][k]
+		for ln in sc.get("lines", []):
+			var t: String = ln["text"]
+			for sz in [25, 30]:
+				var hgt := f.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, UI.W - 240, sz).y
+				if hgt > 90.0:
+					too_long.append("%s@%d(%d): %s" % [k, sz, int(hgt), t.left(40)])
+					break
+			if ln.has("who") and not st["NPCS"].has(ln["who"]) and not ["player", "narrator", "hunter"].has(ln["who"]):
+				bad_who.append("%s:%s" % [k, ln["who"]])
+			if t.contains("\u2014") or t.contains("--"):
+				dashes.append(k)
+	check(too_long.is_empty(), "story text: every line fits the dialogue box %s" % str(too_long))
+	check(bad_who.is_empty(), "story text: every speaker is in the cast %s" % str(bad_who))
+	check(dashes.is_empty(), "story text: no dashes %s" % str(dashes))

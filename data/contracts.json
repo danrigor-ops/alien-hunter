@@ -1239,7 +1239,7 @@
     "gv_tail_sever",
     "gv_no_downs"
    ],
-   "briefing": "The Gravemolt in Pit 2 is back and hungry. It drags steel to it from fifty metres and crushes whatever comes with it. Its pull is a ring: when the ring appears, run straight out of it.",
+   "briefing": "The Gravemolt in the Gravemolt Pit is back and hungry. It drags steel to it from fifty metres and crushes whatever comes with it. Its pull is a ring: when the ring appears, run straight out of it.",
    "modifiers": [
     "storm",
     "frenzy",
@@ -1282,7 +1282,7 @@
    "unlockConditions": [
     "story.ch3.finale_open"
    ],
-   "objective": "Bring down the Gravemolt in Pit 2",
+   "objective": "Bring down the Gravemolt in the Gravemolt Pit",
    "bonuses": [
     {
      "id": "partBreak:crown",
@@ -1319,7 +1319,7 @@
    "maxDowns": 3,
    "tracks": [
     "Smelter ledgers torn out and pinned to the wall with a magnet. Someone wanted them found.",
-    "A trench ploughed through the crane field toward Pit 2."
+    "A trench ploughed through the crane field toward the Gravemolt Pit."
    ],
    "trackSites": [
     {

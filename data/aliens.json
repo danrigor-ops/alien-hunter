@@ -5186,7 +5186,7 @@
    "species": "Alpha Ironmaw",
    "faction": "Broodkin",
    "variant": "alpha",
-   "maxHp": 3510,
+   "maxHp": 3150,
    "speed": 48,
    "phaseTwoAt": 0.5,
    "bodyRegion": {
@@ -5340,8 +5340,8 @@
     "Every move hits harder and winds up faster. Its shell is thicker."
    ],
    "variantPower": {
-    "damage": 1.15,
-    "tele": 0.9
+    "damage": 1.03,
+    "tele": 0.92
    },
    "addedBy": "ch3_6"
   },
@@ -5635,7 +5635,7 @@
    "species": "Alpha Railreaper",
    "faction": "Synthera",
    "variant": "alpha",
-   "maxHp": 4860,
+   "maxHp": 4400,
    "speed": 54,
    "phaseTwoAt": 0.5,
    "bodyRegion": {
@@ -5887,8 +5887,8 @@
     "Every move hits harder and winds up faster."
    ],
    "variantPower": {
-    "damage": 1.15,
-    "tele": 0.9
+    "damage": 1.02,
+    "tele": 0.92
    },
    "addedBy": "ch3_6",
    "kitBoost": {

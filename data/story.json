@@ -834,7 +834,7 @@
     },
     {
      "who": "sera",
-     "text": "I need an Alpha on my table. The Guild has posted a hunt for Helix's prize Ironmaw: IM-A81. Bring it down."
+     "text": "I need an Alpha on my table. The Guild has posted Helix's prize Ironmaw, IM-A81. An Alpha Rifthound will do too."
     }
    ]
   },
@@ -1291,6 +1291,14 @@
      }
     },
     {
+     "who": "mara",
+     "text": "The manifest is in my safe. Helix does not know what we hold yet. Keep it that way.",
+     "if": {
+      "choice": "ch5_manifest",
+      "option": "guild"
+     }
+    },
+    {
      "who": "jax",
      "text": "It is an apex. It fights in phases: it gets new tricks at two-thirds and at one-third. Break the crown before the last one."
     },
@@ -1387,6 +1395,14 @@
     {
      "who": "lucien",
      "text": "With her, the Chorus has a body. Hive, machine, Veil: one mind. No more hunts. No more aliens in the streets. Peace."
+    },
+    {
+     "who": "nyx",
+     "text": "My jammer cannot hold them any more. The Chorus is on every channel now.",
+     "if": {
+      "choice": "ch4_signal",
+      "option": "jam"
+     }
     },
     {
      "who": "listener",
@@ -1789,7 +1805,7 @@
     },
     {
      "id": "ch3_finale",
-     "objective": "Bring down the Gravemolt in Pit 2 (story mission ST-301).",
+     "objective": "Bring down the Gravemolt in the Gravemolt Pit (story mission ST-301).",
      "trigger": {
       "kind": "clear",
       "contractId": "ST-301"

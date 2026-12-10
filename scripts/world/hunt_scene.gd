@@ -109,6 +109,8 @@ func _ready() -> void:
 		Game.goto("res://scenes/hub.tscn")
 		return
 	hunt = Game.hunt
+	if not hunt.has("difficulty"):
+		hunt["difficulty"] = "normal" if Dev.active else str(Game.options.get("difficulty", "normal"))
 	contract = Content.contracts_by_id[hunt["contractId"]]
 	Music.play("hunt")
 	stats = Game.stats()
@@ -170,7 +172,7 @@ func _ready() -> void:
 		a.position = spot
 		world.entities.add_child(a)
 		a.size_mult = float(hunt.get("size", {}).get("mult", 1.0))
-		a.setup(Content.aliens[st[0]], world, overlay, Rng.make(Rng.hash_string("%s|alien%s" % [hunt["huntId"], "2" if st[2] == "second" else ""])))
+		a.setup(Difficulty.apply(Content.aliens[st[0]], hunt["difficulty"]), world, overlay, Rng.make(Rng.hash_string("%s|alien%s" % [hunt["huntId"], "2" if st[2] == "second" else ""])))
 		a.set_sight({"revealCloak": stats["revealCloak"], "revealDecoys": stats["revealDecoys"]})
 		if mods.has("frenzy"):
 			a.power["speed"] = float(a.power["speed"]) * float(Content.modifiers["FRENZY_SPEED"])
