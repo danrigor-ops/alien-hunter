@@ -11,6 +11,7 @@ var canvas: Control
 var hp_label: Label
 var med_label: Label
 var revive_label: Label
+var status_label: Label
 var target_label: Label
 var part_labels: Array[Label] = []
 var objective_label: Label
@@ -46,6 +47,7 @@ func _ready() -> void:
 	hp_label = _l(UI.label("", 18), 72, 14)
 	med_label = _l(UI.label("", 20, Color("#5cff9d")), 72, 66)
 	revive_label = _l(UI.label("", 20), 196, 66)
+	status_label = _l(UI.label("", 10, Pal.AMBER, true, 4), 16, 100)
 	target_label = _l(UI.label("", 12, Pal.MAGENTA, true, 4), UI.W / 2.0 - 250, 12)
 	target_label.size.x = 500
 	target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -125,6 +127,12 @@ func _process(delta: float) -> void:
 	var left := int(c["maxDowns"]) - int(scene.hunt["downs"])
 	revive_label.text = "REVIVES %s" % "*".repeat(maxi(0, left)) if left > 0 else "REVIVES -"
 	revive_label.position.x = 196
+	var sts := []
+	if h.corroded_ms > 0: sts.append("CORRODED")
+	if h.spored_ms > 0: sts.append("SPORED")
+	if h.stunned_ms > 0: sts.append("STUNNED")
+	if h.burning_ms > 0: sts.append("BURNING")
+	status_label.text = "  ".join(sts)
 	var a: AlienBase = scene.alien
 	if a and a.revealed:
 		target_label.text = a.def["species"].to_upper() + ("  [ENRAGED]" if a.enraged and a.alive else "")

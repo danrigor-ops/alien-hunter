@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.46.0 (2026-12-10) - Mirebelcher
+- Mirebelcher ported at the huge size (3x base): tongue lash, belly flop, acid spray (corrodes), bile
+  mortar globs that leave acid puddles, shell roll. Breaking the shell exposes the soft gut. MB-011 playable.
+- New part: Barbed Tongue, severable, ends the tongue lash (own loot: Bile Gland, 10% Mire Pearl).
+- Hunter statuses wired for the new species: Corroded, Spored, Stunned and Burning, with resist gear and the
+  status guard halving durations. The HUD shows active statuses under the HP panel.
+
 ## 0.45.0 (2026-12-10) - Voltshrike
 - Voltshrike ported at the huge size (1.9x base, about 3x the hunter's height): hook beak, talon rake,
   arc bolt that tracks then locks, storm dive, lightning call circles, overcharge ring. Breaking the tail

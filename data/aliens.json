@@ -725,6 +725,22 @@
       "y": -18,
       "r": 11
      }
+    },
+    {
+     "id": "tongue",
+     "name": "Barbed Tongue",
+     "maxHp": 140,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "lash"
+     ],
+     "rewardTableId": "mb_tongue_sever",
+     "region": {
+      "x": 30,
+      "y": -12,
+      "r": 8
+     }
     }
    ],
    "weakZones": [
@@ -794,7 +810,7 @@
      "recoverMs": 800
     }
    },
-   "sizeScale": 1.0
+   "sizeScale": 3.0
   },
   "sporemother": {
    "id": "sporemother",
@@ -959,7 +975,7 @@
      "recoverMs": 300
     }
    },
-   "sizeScale": 1.0
+   "sizeScale": 1.9
   },
   "guttermaw": {
    "id": "guttermaw",

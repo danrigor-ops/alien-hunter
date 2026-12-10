@@ -393,6 +393,7 @@
     "mb_capture",
     "mb_sacs_break",
     "mb_throat_break",
+    "mb_tongue_sever",
     "mb_shell_break",
     "mb_no_downs"
    ],

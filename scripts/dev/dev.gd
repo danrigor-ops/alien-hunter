@@ -335,22 +335,22 @@ class HuntBot extends RefCounted:
 				var lt: Vector2 = a.get("leap_to")
 				var off := h.position - lt
 				return {"in": off.length() < 44.0 * a.S, "away": off.normalized() if off.length() > 1 else side}
-			"shardRain", "stormCall":
+			"shardRain", "stormCall", "mortar":
 				var near := Vector2.INF
-				for m in (a.get("rain_marks") if id == "shardRain" else a.get("strikes")):
+				for m in (a.get("rain_marks") if id == "shardRain" else (a.get("marks") if id == "mortar" else a.get("strikes"))):
 					if (m as Vector2).distance_to(h.position) < near.distance_to(h.position):
 						near = m
 				var off2 := h.position - near
 				return {"in": off2.length() < 40.0 * a.S, "away": off2.normalized() if off2.length() > 1 else side}
-			"beam", "arcBolt", "dive":
+			"beam", "arcBolt", "dive", "roll", "roots":
 				return {"in": to_a.length() < 230.0 * a.S, "away": side}
-			"blink", "decoys", "bloom":
+			"blink", "decoys", "bloom", "veilStep", "mines":
 				return {"in": false, "away": side}
 			"quillVolley", "lunge":
 				return {"in": to_a.length() < (250.0 if id == "quillVolley" else 200.0) * a.S, "away": side}
 			"ambush", "cloak":
 				return {"in": false, "away": side}
-		var reach := {"crestPulse": 130.0, "bite": 70.0, "claw": 62.0, "tailSweep": 90.0, "shardRing": 125.0, "lash": 66.0, "peck": 70.0, "rake": 80.0, "overcharge": 115.0}.get(id, 110.0) as float
+		var reach := {"crestPulse": 130.0, "bite": 70.0, "claw": 62.0, "tailSweep": 90.0, "shardRing": 125.0, "lash": 90.0, "peck": 70.0, "rake": 80.0, "overcharge": 115.0, "flop": 60.0, "spray": 115.0, "sweep": 90.0, "burst": 90.0}.get(id, 110.0) as float
 		return {"in": to_a.length() < reach * a.S, "away": -to_a.normalized()}
 
 	func _toward(s: HuntScene, from: Vector2, to: Vector2) -> Vector2:

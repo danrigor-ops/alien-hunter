@@ -785,6 +785,27 @@
    ]
   },
   {
+   "id": "mb_tongue_sever",
+   "opportunity": "partSever:tongue",
+   "label": "Barbed tongue severed",
+   "credits": 90,
+   "rolls": [
+    {
+     "itemId": "bile_gland",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "mire_pearl",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
    "id": "mb_shell_break",
    "opportunity": "partBreak:shell",
    "label": "Rust shell cracked",

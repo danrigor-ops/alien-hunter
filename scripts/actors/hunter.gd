@@ -590,6 +590,41 @@ func _burn_for(amount: int) -> void:
 		burning_ms = 0
 		_set_state("down")
 
+# ---------- statuses (Ch2-3 species) ----------
+## A status lasts half as long with a status guard (Sporeveil Hood).
+func _status_ms(ms: float) -> float:
+	return ms * (float(Content.environment.get("STATUS_GUARD_MULT", 0.5)) if stats["statusGuard"] else 1.0)
+
+## Corroded: takes more damage until it wears off. Mire Waders block it.
+func corrode(ms: float) -> bool:
+	if stats["corrosionResist"] or state == "down":
+		return false
+	corroded_ms = maxf(corroded_ms, _status_ms(ms))
+	return true
+
+## Spored: stamina recovers slowly until this runs out.
+func spore(ms: float) -> bool:
+	if state == "down":
+		return false
+	spored_ms = maxf(spored_ms, _status_ms(ms))
+	return true
+
+## Stunned by a bellow: no moving or acting. Sonic dampers (Maw Hauberk) ignore it.
+func stun(ms: float) -> bool:
+	if stats["stunResist"] or state == "down":
+		return false
+	stunned_ms = maxf(stunned_ms, _status_ms(ms))
+	return true
+
+## Burning: a few points every tick until it runs out or a roll puts it out.
+func ignite(ms: float) -> bool:
+	if stats["burnResist"] or state == "down":
+		return false
+	if burning_ms <= 0:
+		burn_tick_ms = 0
+	burning_ms = maxf(burning_ms, _status_ms(ms))
+	return true
+
 func revive(at: Vector2) -> void:
 	position = at
 	hp = int(stats["maxHp"])
