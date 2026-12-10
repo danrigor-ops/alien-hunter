@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.47.0 (2026-12-10) - Sporemother
+- Sporemother ported at the huge size (1.9x base, about 3x the hunter's height): cap bite, tendril sweep,
+  root spears that track then lock, spore burst, homing spore mines, veil step. Spore clouds keep you Spored
+  (slow stamina). Breaking the veil exposes the Mycelial Heart. SM-013 playable. Its four parts plus the heart
+  already cover every attack, so no new part.
+
 ## 0.46.0 (2026-12-10) - Mirebelcher
 - Mirebelcher ported at the huge size (3x base): tongue lash, belly flop, acid spray (corrodes), bile
   mortar globs that leave acid puddles, shell roll. Breaking the shell exposes the soft gut. MB-011 playable.
