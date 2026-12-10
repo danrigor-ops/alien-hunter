@@ -1246,13 +1246,888 @@
     "staminaRegenMult": 1.2
    },
    "description": "Veil silk culture in the bloodstream. Stamina refills 20% faster."
+  },
+  "apex_catalyst": {
+   "id": "apex_catalyst",
+   "name": "Apex Catalyst",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 900,
+   "description": "A crystallised enzyme found only in apex aliens. Every legendary craft needs one."
+  },
+  "gravemolt_hide": {
+   "id": "gravemolt_hide",
+   "name": "Slag Hide",
+   "kind": "material",
+   "rarity": "common",
+   "value": 32,
+   "description": "Hide crusted with fused slag and iron filings. A compass spins near it."
+  },
+  "lodestone": {
+   "id": "lodestone",
+   "name": "Lodestone",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "A magnetised horn from the Gravemolt's crown. Bolts jump to it across the bench."
+  },
+  "shovel_claw": {
+   "id": "shovel_claw",
+   "name": "Shovel Claw",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "A digging claw edged like a spade. It has dug through concrete."
+  },
+  "slag_plate": {
+   "id": "slag_plate",
+   "name": "Slag Plate",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "A dorsal plate of hardened slag over living tissue."
+  },
+  "slag_tail": {
+   "id": "slag_tail",
+   "name": "Slag Tail Club",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "The heavy end of the Gravemolt's tail, still warm."
+  },
+  "magnet_coil": {
+   "id": "magnet_coil",
+   "name": "Magnet Coil",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 460,
+   "description": "The coiled organ that drives the Gravemolt's pull. Keep it away from your rifle."
+  },
+  "living_lodestone": {
+   "id": "living_lodestone",
+   "name": "Living Lodestone",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 260,
+   "description": "Lodestone tissue from a contained Gravemolt. It still pulls. Capture only."
+  },
+  "lodestone_lance": {
+   "id": "lodestone_lance",
+   "name": "Lodestone Lance",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "rare",
+   "stats": {
+    "attack": 48
+   },
+   "look": "lodestone_lance",
+   "weaponClass": "mag_lance",
+   "description": "A lance with a lodestone head. Struck targets pull toward the point."
+  },
+  "lodestone_greaves": {
+   "id": "lodestone_greaves",
+   "name": "Lodestone Greaves",
+   "kind": "gear",
+   "slot": "legs",
+   "rarity": "rare",
+   "stats": {
+    "defense": 24,
+    "maxHp": 15,
+    "pullResist": true
+   },
+   "look": "mire",
+   "description": "Slag-plated greaves with an inverted lodestone at the heel. Magnetic and gravity pulls drag you half as far."
+  },
+  "null_silk": {
+   "id": "null_silk",
+   "name": "Null Silk",
+   "kind": "material",
+   "rarity": "common",
+   "value": 32,
+   "description": "Thread spun from somewhere else. It weighs nothing on one side."
+  },
+  "null_eye": {
+   "id": "null_eye",
+   "name": "Null Eye",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "One eye from the cluster. It sees a step to the left of here."
+  },
+  "scissor_blade": {
+   "id": "scissor_blade",
+   "name": "Scissor Blade",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "A foreleg edge as thin as paper and harder than steel."
+  },
+  "phase_thread": {
+   "id": "phase_thread",
+   "name": "Phase Thread",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "Thread from the loom halo. It passes through your glove if you let it."
+  },
+  "veil_spinneret": {
+   "id": "veil_spinneret",
+   "name": "Veil Spinneret",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "A spinneret gland. Webs from it hold for a few seconds, then fade."
+  },
+  "veil_sac": {
+   "id": "veil_sac",
+   "name": "Veil Sac",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 460,
+   "description": "The organ that folds the Nullweaver out of the world. Handle with clamps."
+  },
+  "woven_specimen": {
+   "id": "woven_specimen",
+   "name": "Woven Specimen",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 260,
+   "description": "Live veil tissue from a contained Nullweaver. Capture only."
+  },
+  "nullweave_caster": {
+   "id": "nullweave_caster",
+   "name": "Nullweave Caster",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "very_rare",
+   "stats": {
+    "attack": 50
+   },
+   "look": "nullweave_caster",
+   "weaponClass": "bio_caster",
+   "description": "A caster strung with phase thread. Its shots fold a little through the air."
+  },
+  "nullweave_hood": {
+   "id": "nullweave_hood",
+   "name": "Nullweave Hood",
+   "kind": "gear",
+   "slot": "head",
+   "rarity": "rare",
+   "stats": {
+    "defense": 22,
+    "statusGuard": true
+   },
+   "look": "spore",
+   "description": "A hood of null silk. Every status on you wears off twice as fast."
+  },
+  "rail_plating": {
+   "id": "rail_plating",
+   "name": "Rail Plating",
+   "kind": "material",
+   "rarity": "common",
+   "value": 34,
+   "description": "Carapace grown round a carriage plate. The rivets are part of it now."
+  },
+  "reaper_scythe": {
+   "id": "reaper_scythe",
+   "name": "Reaper Scythe",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "A blade arm with a rail-steel edge."
+  },
+  "rail_coil": {
+   "id": "rail_coil",
+   "name": "Rail Coil",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "A coil from the spine gun. It hums when you hold it."
+  },
+  "drive_gear": {
+   "id": "drive_gear",
+   "name": "Drive Gear",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "A wheel hub with tendons for spokes."
+  },
+  "headlamp_lens": {
+   "id": "headlamp_lens",
+   "name": "Headlamp Lens",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "The Railreaper's headlamp. It still blinks a signal nobody sends."
+  },
+  "rail_reactor": {
+   "id": "rail_reactor",
+   "name": "Rail Reactor",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 500,
+   "description": "The reactor that powers its spine. Rare and very warm."
+  },
+  "live_rail_nerve": {
+   "id": "live_rail_nerve",
+   "name": "Live Rail Nerve",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 280,
+   "description": "Nerve cable from a contained Railreaper. Capture only."
+  },
+  "railreaper_cannon": {
+   "id": "railreaper_cannon",
+   "name": "Railreaper Cannon",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "very_rare",
+   "stats": {
+    "attack": 54
+   },
+   "look": "railreaper_cannon",
+   "weaponClass": "rail_rifle",
+   "description": "A rail rifle built round a Railreaper coil. The recoil is a train going past."
+  },
+  "reaper_plate": {
+   "id": "reaper_plate",
+   "name": "Reaper Plate",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "very_rare",
+   "stats": {
+    "defense": 48,
+    "maxHp": 30
+   },
+   "look": "iron",
+   "description": "Rail plating over a sprung frame. +30 max HP."
+  },
+  "drone_shell": {
+   "id": "drone_shell",
+   "name": "Drone Shell",
+   "kind": "material",
+   "rarity": "common",
+   "value": 32,
+   "description": "Chitin plate with a Helix part number grown into it."
+  },
+  "grinder_fang": {
+   "id": "grinder_fang",
+   "name": "Grinder Fang",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "A tooth from the grinder maw, set in a steel socket."
+  },
+  "sensor_lens": {
+   "id": "sensor_lens",
+   "name": "Sensor Lens",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "A compound lens that still tracks movement."
+  },
+  "rotor_disc": {
+   "id": "rotor_disc",
+   "name": "Rotor Disc",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "A living rotor. The edge is sharp."
+  },
+  "drone_pod": {
+   "id": "drone_pod",
+   "name": "Drone Pod",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 92,
+   "description": "An empty drone pod. Something hatched here."
+  },
+  "hive_core": {
+   "id": "hive_core",
+   "name": "Hive Core",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 460,
+   "description": "The core that steers its drones. Rare."
+  },
+  "live_drone_larva": {
+   "id": "live_drone_larva",
+   "name": "Live Drone Larva",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 260,
+   "description": "A drone larva from a contained Mawdrone. Capture only."
+  },
+  "swarm_razors": {
+   "id": "swarm_razors",
+   "name": "Swarm Razors",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "very_rare",
+   "stats": {
+    "attack": 52
+   },
+   "look": "swarm_razors",
+   "weaponClass": "twin_razors",
+   "description": "Twin razors edged with grinder fangs. They whine like rotors."
+  },
+  "sensor_visor": {
+   "id": "sensor_visor",
+   "name": "Sensor Visor",
+   "kind": "gear",
+   "slot": "head",
+   "rarity": "rare",
+   "stats": {
+    "defense": 22,
+    "revealCloak": true
+   },
+   "look": "stalker",
+   "description": "A visor of sensor lenses. Cloaked aliens show up in it."
+  },
+  "void_membrane": {
+   "id": "void_membrane",
+   "name": "Void Membrane",
+   "kind": "material",
+   "rarity": "common",
+   "value": 34,
+   "description": "Wing membrane that drifts upward when you let go of it."
+  },
+  "gravity_wing": {
+   "id": "gravity_wing",
+   "name": "Gravity Wing",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "A wing spar that weighs more on one end than the other, and the end changes."
+  },
+  "void_stinger": {
+   "id": "void_stinger",
+   "name": "Void Stinger",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "The barb at the end of the Voidmanta's tail."
+  },
+  "gravity_gland": {
+   "id": "gravity_gland",
+   "name": "Gravity Gland",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "The gland that drives its well. It pulls dust into a ring."
+  },
+  "void_crest": {
+   "id": "void_crest",
+   "name": "Void Crest",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "A crest of violet horn. Rain falls toward it."
+  },
+  "null_heart": {
+   "id": "null_heart",
+   "name": "Null Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 500,
+   "description": "Its heart beats backwards. Rare."
+  },
+  "living_void_ink": {
+   "id": "living_void_ink",
+   "name": "Living Void Ink",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 280,
+   "description": "Ink from a contained Voidmanta. It writes in two places. Capture only."
+  },
+  "gravity_lance": {
+   "id": "gravity_lance",
+   "name": "Gravity Lance",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "very_rare",
+   "stats": {
+    "attack": 56
+   },
+   "look": "gravity_lance",
+   "weaponClass": "mag_lance",
+   "description": "A lance with a gravity gland in the haft. The point always feels downhill."
+  },
+  "voidwing_mantle": {
+   "id": "voidwing_mantle",
+   "name": "Voidwing Mantle",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "very_rare",
+   "stats": {
+    "defense": 44,
+    "maxHp": 25,
+    "pullResist": true
+   },
+   "look": "glass",
+   "description": "A mantle of wing membrane. Gravity pulls drag you half as far. +25 max HP."
+  },
+  "wyrm_scale": {
+   "id": "wyrm_scale",
+   "name": "Wyrm Scale",
+   "kind": "material",
+   "rarity": "common",
+   "value": 36,
+   "description": "A scale from the oldest Broodkin line on record."
+  },
+  "crown_horn": {
+   "id": "crown_horn",
+   "name": "Crown Horn",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "A horn from the Sovereign Crown. Other Broodkin will not touch it."
+  },
+  "plasma_jaw": {
+   "id": "plasma_jaw",
+   "name": "Plasma Jaw",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "A jaw plate scorched blue by its own breath."
+  },
+  "brood_fin": {
+   "id": "brood_fin",
+   "name": "Brood Fin",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "A dorsal fin threaded with brood veins."
+  },
+  "crown_tail": {
+   "id": "crown_tail",
+   "name": "Crown Tail Spike",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "The spike from the end of the wyrm's tail."
+  },
+  "sovereign_cortex": {
+   "id": "sovereign_cortex",
+   "name": "Sovereign Cortex",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 540,
+   "description": "The mind behind the crown. Apex organ."
+  },
+  "royal_brood_sample": {
+   "id": "royal_brood_sample",
+   "name": "Royal Brood Sample",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 300,
+   "description": "Living tissue from a contained Crown Wyrm-9. Capture only."
+  },
+  "sovereign_wyrmblade": {
+   "id": "sovereign_wyrmblade",
+   "name": "Sovereign Wyrmblade",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "legendary",
+   "stats": {
+    "attack": 64,
+    "partDamageMult": 1.2
+   },
+   "look": "sovereign_wyrmblade",
+   "weaponClass": "mono_blade",
+   "description": "A mono blade forged round a crown horn. Broodkin flinch from it."
+  },
+  "wyrmcrown_helm": {
+   "id": "wyrmcrown_helm",
+   "name": "Wyrmcrown Helm",
+   "kind": "gear",
+   "slot": "head",
+   "rarity": "legendary",
+   "stats": {
+    "defense": 32,
+    "maxHp": 20,
+    "burnResist": true
+   },
+   "look": "prism",
+   "description": "A helm cut from crown horn. Fire cannot catch on you. +20 max HP."
+  },
+  "neural_tissue": {
+   "id": "neural_tissue",
+   "name": "Neural Tissue",
+   "kind": "material",
+   "rarity": "common",
+   "value": 34,
+   "description": "Grey tissue that remembers being touched."
+  },
+  "psi_lobe": {
+   "id": "psi_lobe",
+   "name": "Psi Lobe",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "A lobe from its crown of brains. You hear it think."
+  },
+  "mind_eye": {
+   "id": "mind_eye",
+   "name": "Mind Eye",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "The eye it looks into you with. Keep it covered."
+  },
+  "neural_tendril": {
+   "id": "neural_tendril",
+   "name": "Neural Tendril",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "A tendril with nerve endings all the way down."
+  },
+  "neural_spine": {
+   "id": "neural_spine",
+   "name": "Neural Spine",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 100,
+   "description": "A vertebra wired with living cable."
+  },
+  "synapse_knot": {
+   "id": "synapse_knot",
+   "name": "Synapse Knot",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 500,
+   "description": "Where its thoughts cross. Rare."
+  },
+  "bottled_thought": {
+   "id": "bottled_thought",
+   "name": "Bottled Thought",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 280,
+   "description": "Neural fluid from a contained Neurotyrant. Capture only."
+  },
+  "mindlance_rifle": {
+   "id": "mindlance_rifle",
+   "name": "Mindlance Rifle",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "very_rare",
+   "stats": {
+    "attack": 58
+   },
+   "look": "mindlance_rifle",
+   "weaponClass": "rail_rifle",
+   "description": "A rail rifle with a mind eye in the scope. It leads the target for you."
+  },
+  "synapse_hood": {
+   "id": "synapse_hood",
+   "name": "Synapse Hood",
+   "kind": "gear",
+   "slot": "head",
+   "rarity": "very_rare",
+   "stats": {
+    "defense": 26,
+    "stunResist": true
+   },
+   "look": "stalker",
+   "description": "A hood lined with neural tissue that takes the hit for you. Stuns cannot hold you."
+  },
+  "reactor_plate": {
+   "id": "reactor_plate",
+   "name": "Reactor Plate",
+   "kind": "material",
+   "rarity": "common",
+   "value": 36,
+   "description": "Armor plate grown over shielding. It reads warm on a counter."
+  },
+  "piston_core": {
+   "id": "piston_core",
+   "name": "Piston Core",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "The piston from an arm. It still twitches."
+  },
+  "vent_grille": {
+   "id": "vent_grille",
+   "name": "Vent Grille",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "A vent grille that breathes."
+  },
+  "spine_coil": {
+   "id": "spine_coil",
+   "name": "Spine Coil",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "A coil from its spine. It arcs to your fingers."
+  },
+  "colossus_strut": {
+   "id": "colossus_strut",
+   "name": "Colossus Strut",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "A leg strut as thick as a lamppost."
+  },
+  "colossus_heart": {
+   "id": "colossus_heart",
+   "name": "Colossus Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 540,
+   "description": "The reactor heart of the Colossus. Apex organ."
+  },
+  "live_reactor_cell": {
+   "id": "live_reactor_cell",
+   "name": "Live Reactor Cell",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 300,
+   "description": "A reactor cell from a contained Colossus. Capture only."
+  },
+  "colossus_breaker": {
+   "id": "colossus_breaker",
+   "name": "Colossus Breaker",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "legendary",
+   "stats": {
+    "attack": 66
+   },
+   "look": "colossus_breaker",
+   "weaponClass": "impact_hammer",
+   "description": "A hammer with a reactor heart in the head. Every hit vents green fire."
+  },
+  "colossus_carapace": {
+   "id": "colossus_carapace",
+   "name": "Colossus Carapace",
+   "kind": "gear",
+   "slot": "body",
+   "rarity": "legendary",
+   "stats": {
+    "defense": 60,
+    "maxHp": 40,
+    "steadfast": true
+   },
+   "look": "iron",
+   "description": "Reactor plate on a strut frame. Heavy armor: hits no longer knock you back. +40 max HP."
+  },
+  "hive_membrane": {
+   "id": "hive_membrane",
+   "name": "Hive Membrane",
+   "kind": "material",
+   "rarity": "common",
+   "value": 36,
+   "description": "Membrane from the Broodmother's chambers. Warm and slow to tear."
+  },
+  "brood_egg": {
+   "id": "brood_egg",
+   "name": "Brood Egg",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "An unhatched egg. Sera wants it frozen yesterday."
+  },
+  "royal_mandible": {
+   "id": "royal_mandible",
+   "name": "Royal Mandible",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "A mandible longer than your arm."
+  },
+  "hive_crown_shard": {
+   "id": "hive_crown_shard",
+   "name": "Hive Crown Shard",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "A shard of the crown that calls the hive."
+  },
+  "royal_talon": {
+   "id": "royal_talon",
+   "name": "Royal Talon",
+   "kind": "material",
+   "rarity": "uncommon",
+   "value": 108,
+   "description": "A talon from her foreleg. It cuts glass by touching it."
+  },
+  "primordial_heart": {
+   "id": "primordial_heart",
+   "name": "Primordial Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 540,
+   "description": "The first heart. Every Broodkin heart is a copy of it. Apex organ."
+  },
+  "primordial_larva": {
+   "id": "primordial_larva",
+   "name": "Primordial Larva",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 300,
+   "description": "A larva from a contained Broodmother. Capture only."
+  },
+  "primordial_talons": {
+   "id": "primordial_talons",
+   "name": "Primordial Talons",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "legendary",
+   "stats": {
+    "attack": 66
+   },
+   "look": "primordial_talons",
+   "weaponClass": "twin_razors",
+   "description": "Twin razors made from her talons. They cut the way she did."
+  },
+  "broodqueen_greaves": {
+   "id": "broodqueen_greaves",
+   "name": "Broodqueen Greaves",
+   "kind": "gear",
+   "slot": "legs",
+   "rarity": "legendary",
+   "stats": {
+    "defense": 34,
+    "maxHp": 25,
+    "corrosionResist": true
+   },
+   "look": "mire",
+   "description": "Greaves sealed in hive membrane. Acid cannot corrode you. +25 max HP."
+  },
+  "alpha_voltshrike_heart": {
+   "id": "alpha_voltshrike_heart",
+   "name": "Alpha Voltshrike Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 540,
+   "description": "Taken from an Alpha Voltshrike. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "alpha_mirebelcher_heart": {
+   "id": "alpha_mirebelcher_heart",
+   "name": "Alpha Mirebelcher Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 500,
+   "description": "Taken from an Alpha Mirebelcher. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "alpha_guttermaw_heart": {
+   "id": "alpha_guttermaw_heart",
+   "name": "Alpha Guttermaw Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 540,
+   "description": "Taken from an Alpha Guttermaw. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "alpha_ironmaw_heart": {
+   "id": "alpha_ironmaw_heart",
+   "name": "Alpha Ironmaw Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 580,
+   "description": "Taken from an Alpha Ironmaw. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "alpha_gravemolt_heart": {
+   "id": "alpha_gravemolt_heart",
+   "name": "Alpha Gravemolt Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 580,
+   "description": "Taken from an Alpha Gravemolt. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "alpha_railreaper_heart": {
+   "id": "alpha_railreaper_heart",
+   "name": "Alpha Railreaper Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 620,
+   "description": "Taken from an Alpha Railreaper. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "alpha_mawdrone_heart": {
+   "id": "alpha_mawdrone_heart",
+   "name": "Alpha Mawdrone Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 580,
+   "description": "Taken from an Alpha Mawdrone. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "alpha_neurotyrant_heart": {
+   "id": "alpha_neurotyrant_heart",
+   "name": "Alpha Neurotyrant Heart",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 620,
+   "description": "Taken from an Alpha Neurotyrant. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "mutated_sporemother_gland": {
+   "id": "mutated_sporemother_gland",
+   "name": "Mutated Sporemother Gland",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 540,
+   "description": "Taken from a Mutated Sporemother. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "mutated_ashcrawler_gland": {
+   "id": "mutated_ashcrawler_gland",
+   "name": "Mutated Ashcrawler Gland",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 540,
+   "description": "Taken from a Mutated Ashcrawler. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "mutated_voidmanta_gland": {
+   "id": "mutated_voidmanta_gland",
+   "name": "Mutated Voidmanta Gland",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 620,
+   "description": "Taken from a Mutated Voidmanta. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "mutated_neurotyrant_gland": {
+   "id": "mutated_neurotyrant_gland",
+   "name": "Mutated Neurotyrant Gland",
+   "kind": "material",
+   "rarity": "rare",
+   "value": 620,
+   "description": "Taken from a Mutated Neurotyrant. Sera pays well for these, and the Forge uses them in upgrades."
+  },
+  "alpha_lodestar_lance": {
+   "id": "alpha_lodestar_lance",
+   "name": "Lodestar Lance",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "very_rare",
+   "stats": {
+    "attack": 54
+   },
+   "look": "alpha_lodestar_lance",
+   "weaponClass": "mag_lance",
+   "description": "The Lodestone Lance rebuilt round an Alpha heart. It pulls harder than it should."
+  },
+  "mutant_bloom_caster": {
+   "id": "mutant_bloom_caster",
+   "name": "Mutant Bloom Caster",
+   "kind": "gear",
+   "slot": "weapon",
+   "rarity": "very_rare",
+   "stats": {
+    "attack": 54
+   },
+   "look": "mutant_bloom_caster",
+   "weaponClass": "bio_caster",
+   "description": "The Nullweave Caster grafted with two mutated glands. Its shots bloom on impact."
   }
  },
  "RARITY_COLORS": {
   "common": "#c9d1e8",
   "uncommon": "#5cff9d",
   "rare": "#3ff0ff",
-  "very_rare": "#ff4fd8"
+  "very_rare": "#ff4fd8",
+  "legendary": "#ffb03b"
  },
  "REMOVED_ARMOR_REFUNDS": {
   "hex_gauntlets": {
@@ -1297,5 +2172,103 @@
    },
    "credits": 400
   }
- }
+ },
+ "CH3_6_ITEMS": [
+  "alpha_gravemolt_heart",
+  "alpha_guttermaw_heart",
+  "alpha_ironmaw_heart",
+  "alpha_lodestar_lance",
+  "alpha_mawdrone_heart",
+  "alpha_mirebelcher_heart",
+  "alpha_neurotyrant_heart",
+  "alpha_railreaper_heart",
+  "alpha_voltshrike_heart",
+  "apex_catalyst",
+  "bottled_thought",
+  "brood_egg",
+  "brood_fin",
+  "broodqueen_greaves",
+  "colossus_breaker",
+  "colossus_carapace",
+  "colossus_heart",
+  "colossus_strut",
+  "crown_horn",
+  "crown_tail",
+  "drive_gear",
+  "drone_pod",
+  "drone_shell",
+  "gravemolt_hide",
+  "gravity_gland",
+  "gravity_lance",
+  "gravity_wing",
+  "grinder_fang",
+  "headlamp_lens",
+  "hive_core",
+  "hive_crown_shard",
+  "hive_membrane",
+  "live_drone_larva",
+  "live_rail_nerve",
+  "live_reactor_cell",
+  "living_lodestone",
+  "living_void_ink",
+  "lodestone",
+  "lodestone_greaves",
+  "lodestone_lance",
+  "magnet_coil",
+  "mind_eye",
+  "mindlance_rifle",
+  "mutant_bloom_caster",
+  "mutated_ashcrawler_gland",
+  "mutated_neurotyrant_gland",
+  "mutated_sporemother_gland",
+  "mutated_voidmanta_gland",
+  "neural_spine",
+  "neural_tendril",
+  "neural_tissue",
+  "null_eye",
+  "null_heart",
+  "null_silk",
+  "nullweave_caster",
+  "nullweave_hood",
+  "phase_thread",
+  "piston_core",
+  "plasma_jaw",
+  "primordial_heart",
+  "primordial_larva",
+  "primordial_talons",
+  "psi_lobe",
+  "rail_coil",
+  "rail_plating",
+  "rail_reactor",
+  "railreaper_cannon",
+  "reactor_plate",
+  "reaper_plate",
+  "reaper_scythe",
+  "rotor_disc",
+  "royal_brood_sample",
+  "royal_mandible",
+  "royal_talon",
+  "scissor_blade",
+  "sensor_lens",
+  "sensor_visor",
+  "shovel_claw",
+  "slag_plate",
+  "slag_tail",
+  "sovereign_cortex",
+  "sovereign_wyrmblade",
+  "spine_coil",
+  "swarm_razors",
+  "synapse_hood",
+  "synapse_knot",
+  "veil_sac",
+  "veil_spinneret",
+  "vent_grille",
+  "void_crest",
+  "void_membrane",
+  "void_stinger",
+  "voidwing_mantle",
+  "woven_specimen",
+  "wyrm_scale",
+  "wyrmcrown_helm"
+ ]
 }

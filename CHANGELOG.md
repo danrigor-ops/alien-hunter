@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.51.0 (2026-12-10) - Chapters 3 to 6, nine new species, twelve new variants
+- Chapters 3 to 6 of the story, so the game now runs from the prologue to an ending. Chapter 3 The Iron Hunger (Gravemolt, an Alpha investigation for Sera), Chapter 4 Ghosts in the Machine (opens the full Ghost Rail line, the Chorus speaks, Railreaper), Chapter 5 Cargo of the Dead (Skygrave Port, Freighter Nine, Crown Wyrm-9), Chapter 6 The Cradle of Gods (Neurotyrant, Synapse Colossus, Broodmother). 47 new cutscenes, four new choices, story missions ST-301 to ST-601. All story text is a proposal for review.
+- Three endings chosen at the end of Chapter 6: Containment, Controlled Research or Liberation. Each grants its flag, shows in the Journal and on the objective line, and keeps the board open for postgame hunts.
+- Nine new species, huge like the rest: Gravemolt, Nullweaver, Railreaper, Mawdrone, Voidmanta, Crown Wyrm-9, Neurotyrant, Synapse Colossus and Broodmother, each with four breakable parts, a weak zone, five to eight moves and its own loot, research notes, exchange entries, a weapon and an armor piece. They run on one data-driven alien script (kit_alien.gd) with eleven move kinds: melee arcs, slams, charges that daze on walls, lobbed shots, tracking beams, magnet and gravity pulls, expanding rings, phase steps, bolt fans, homing drones and ground eruptions.
+- Apex bosses fight in phases: Crown Wyrm-9 and the Synapse Colossus in three, the Broodmother in four. Each phase adds attacks and is announced with a banner. Apex replays CW-022 and BM-025 open after their chapters.
+- Two new regions of six areas each: Skygrave Port (Cargo Customs, Docking Bays, Launch Control, Zero-G Freight Hall, Derelict Freighter, Wyrm Containment) and The Cradle (Security Checkpoint, Genetic Archive, Experiment Chambers, Neural Network, Containment Breach, Primordial Chamber), with hazards, gathering nodes, beacons and free roam.
+- Twelve new variants: Alpha Voltshrike, Mirebelcher, Guttermaw, Ironmaw, Gravemolt, Railreaper, Mawdrone and Neurotyrant; Mutated Sporemother, Ashcrawler, Voidmanta and Neurotyrant. Alphas are bigger, tougher, hit harder and wind up faster; Mutated ones change their weaknesses and their direct hits carry a status. Each has its own contract, loot table and organ, and two new weapons use the organs.
+- Hunter Rank promotions at HR 11, 16, 21 and 26. Legendary gear tier with the Apex Catalyst. New armor trait: pull resistance.
+- Placeholder art for the new species, icons and weapons is drawn by tools/kit_art.py; any key can be replaced by a SpriteCook PNG in art/final/.
+- 470 rule checks (new: every contract, table, recipe, rig and story step is checked, and a full story run reaches an ending). The autopilot cleared 24 of the 25 new contracts, the four story missions included; it gets stuck against a wall with the Alpha Mirebelcher (MB-A61), an autopilot limit rather than a game bug.
+
 ## 0.50.0 (2026-12-10) - Every system ported
 - Hunts rebuilt around a list of targets, so the double threat DT-501 (Rifthound + Glasswraith) is playable, with each target's own outcome, loot pool and research.
 - Arc and steam hazards cycle idle, warn and live, and hit both the hunter and the target (arc stuns it with diminishing returns, steam scalds it slow; damage x4 x the species' reaction).

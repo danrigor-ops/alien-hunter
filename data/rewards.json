@@ -2031,6 +2031,2522 @@
      "bonus": true
     }
    ]
+  },
+  {
+   "id": "gv_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 1600,
+   "rolls": [
+    {
+     "itemId": "gravemolt_hide",
+     "chance": 1,
+     "quantityMin": 4,
+     "quantityMax": 4
+    },
+    {
+     "itemId": "lodestone",
+     "chance": 0.4,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "magnet_coil",
+     "chance": 0.05,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gv_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "gravemolt_hide",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "shovel_claw",
+     "chance": 0.25,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gv_capture",
+   "opportunity": "capture",
+   "label": "Capture",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "living_lodestone",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "slag_plate",
+     "chance": 0.35,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gv_crown_break",
+   "opportunity": "partBreak:crown",
+   "label": "Lodestone Crown broken",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "lodestone",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "magnet_coil",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gv_claws_break",
+   "opportunity": "partBreak:claws",
+   "label": "Shovel Claws broken",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "shovel_claw",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "magnet_coil",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gv_plates_break",
+   "opportunity": "partBreak:plates",
+   "label": "Slag Plates broken",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "slag_plate",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "magnet_coil",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gv_tail_sever",
+   "opportunity": "partSever:tail",
+   "label": "Slag Tail severed",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "slag_tail",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "magnet_coil",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gv_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 320,
+   "rolls": [
+    {
+     "itemId": "gravemolt_hide",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    }
+   ]
+  },
+  {
+   "id": "nw_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 1600,
+   "rolls": [
+    {
+     "itemId": "null_silk",
+     "chance": 1,
+     "quantityMin": 4,
+     "quantityMax": 4
+    },
+    {
+     "itemId": "null_eye",
+     "chance": 0.4,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "veil_sac",
+     "chance": 0.05,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nw_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "null_silk",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "scissor_blade",
+     "chance": 0.25,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nw_capture",
+   "opportunity": "capture",
+   "label": "Capture",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "woven_specimen",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "phase_thread",
+     "chance": 0.35,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nw_eyes_break",
+   "opportunity": "partBreak:eyes",
+   "label": "Eye Cluster broken",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "null_eye",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "veil_sac",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nw_forelegs_sever",
+   "opportunity": "partSever:forelegs",
+   "label": "Scissor Forelegs severed",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "scissor_blade",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "veil_sac",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nw_loom_break",
+   "opportunity": "partBreak:loom",
+   "label": "Phase Loom broken",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "phase_thread",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "veil_sac",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nw_spinnerets_break",
+   "opportunity": "partBreak:spinnerets",
+   "label": "Spinnerets broken",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "veil_spinneret",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "veil_sac",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nw_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 320,
+   "rolls": [
+    {
+     "itemId": "null_silk",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    }
+   ]
+  },
+  {
+   "id": "rr_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2100,
+   "rolls": [
+    {
+     "itemId": "rail_plating",
+     "chance": 1,
+     "quantityMin": 4,
+     "quantityMax": 4
+    },
+    {
+     "itemId": "reaper_scythe",
+     "chance": 0.4,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "rail_reactor",
+     "chance": 0.05,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "rr_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "rail_plating",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "rail_coil",
+     "chance": 0.25,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "rr_capture",
+   "opportunity": "capture",
+   "label": "Capture",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "live_rail_nerve",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "drive_gear",
+     "chance": 0.35,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "rr_scythes_break",
+   "opportunity": "partBreak:scythes",
+   "label": "Reaper Scythes broken",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "reaper_scythe",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "rail_reactor",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "rr_railspine_break",
+   "opportunity": "partBreak:railspine",
+   "label": "Rail Spine broken",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "rail_coil",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "rail_reactor",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "rr_wheels_break",
+   "opportunity": "partBreak:wheels",
+   "label": "Drive Wheels broken",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "drive_gear",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "rail_reactor",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "rr_lamp_break",
+   "opportunity": "partBreak:lamp",
+   "label": "Headlamp broken",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "headlamp_lens",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "rail_reactor",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "rr_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 340,
+   "rolls": [
+    {
+     "itemId": "rail_plating",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    }
+   ]
+  },
+  {
+   "id": "md_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 1600,
+   "rolls": [
+    {
+     "itemId": "drone_shell",
+     "chance": 1,
+     "quantityMin": 4,
+     "quantityMax": 4
+    },
+    {
+     "itemId": "grinder_fang",
+     "chance": 0.4,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "hive_core",
+     "chance": 0.05,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "md_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "drone_shell",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "sensor_lens",
+     "chance": 0.25,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "md_capture",
+   "opportunity": "capture",
+   "label": "Capture",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "live_drone_larva",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "rotor_disc",
+     "chance": 0.35,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "md_maw_break",
+   "opportunity": "partBreak:maw",
+   "label": "Grinder Maw broken",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "grinder_fang",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "hive_core",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "md_eyes_break",
+   "opportunity": "partBreak:eyes",
+   "label": "Sensor Array broken",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "sensor_lens",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "hive_core",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "md_rotors_break",
+   "opportunity": "partBreak:rotors",
+   "label": "Rotor Discs broken",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "rotor_disc",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "hive_core",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "md_pods_break",
+   "opportunity": "partBreak:pods",
+   "label": "Drone Pods broken",
+   "credits": 260,
+   "rolls": [
+    {
+     "itemId": "drone_pod",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "hive_core",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "md_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 320,
+   "rolls": [
+    {
+     "itemId": "drone_shell",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    }
+   ]
+  },
+  {
+   "id": "vm_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2100,
+   "rolls": [
+    {
+     "itemId": "void_membrane",
+     "chance": 1,
+     "quantityMin": 4,
+     "quantityMax": 4
+    },
+    {
+     "itemId": "gravity_wing",
+     "chance": 0.4,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "null_heart",
+     "chance": 0.05,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vm_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "void_membrane",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "void_stinger",
+     "chance": 0.25,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vm_capture",
+   "opportunity": "capture",
+   "label": "Capture",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "living_void_ink",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "gravity_gland",
+     "chance": 0.35,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vm_wings_break",
+   "opportunity": "partBreak:wings",
+   "label": "Gravity Wings broken",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "gravity_wing",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "null_heart",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vm_tail_sever",
+   "opportunity": "partSever:tail",
+   "label": "Void Tail severed",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "void_stinger",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "null_heart",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vm_gland_break",
+   "opportunity": "partBreak:gland",
+   "label": "Gravity Gland broken",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "gravity_gland",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "null_heart",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vm_crest_break",
+   "opportunity": "partBreak:crest",
+   "label": "Void Crest broken",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "void_crest",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "null_heart",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vm_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 340,
+   "rolls": [
+    {
+     "itemId": "void_membrane",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    }
+   ]
+  },
+  {
+   "id": "cw_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 3200,
+   "rolls": [
+    {
+     "itemId": "wyrm_scale",
+     "chance": 1,
+     "quantityMin": 4,
+     "quantityMax": 4
+    },
+    {
+     "itemId": "crown_horn",
+     "chance": 0.4,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "sovereign_cortex",
+     "chance": 0.08,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "apex_catalyst",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "cw_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "wyrm_scale",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "plasma_jaw",
+     "chance": 0.25,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "cw_capture",
+   "opportunity": "capture",
+   "label": "Capture",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "royal_brood_sample",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "brood_fin",
+     "chance": 0.35,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "cw_crown_break",
+   "opportunity": "partBreak:crown",
+   "label": "Sovereign Crown broken",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "crown_horn",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "sovereign_cortex",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "cw_jaws_break",
+   "opportunity": "partBreak:jaws",
+   "label": "Plasma Jaws broken",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "plasma_jaw",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "sovereign_cortex",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "cw_fins_break",
+   "opportunity": "partBreak:fins",
+   "label": "Brood Fins broken",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "brood_fin",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "sovereign_cortex",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "cw_tail_sever",
+   "opportunity": "partSever:tail",
+   "label": "Crown Tail severed",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "crown_tail",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "sovereign_cortex",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "cw_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 360,
+   "rolls": [
+    {
+     "itemId": "wyrm_scale",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "apex_catalyst",
+     "chance": 0.3,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nt_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2100,
+   "rolls": [
+    {
+     "itemId": "neural_tissue",
+     "chance": 1,
+     "quantityMin": 4,
+     "quantityMax": 4
+    },
+    {
+     "itemId": "psi_lobe",
+     "chance": 0.4,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "synapse_knot",
+     "chance": 0.05,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nt_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "neural_tissue",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "mind_eye",
+     "chance": 0.25,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nt_capture",
+   "opportunity": "capture",
+   "label": "Capture",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "bottled_thought",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "neural_tendril",
+     "chance": 0.35,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nt_lobes_break",
+   "opportunity": "partBreak:lobes",
+   "label": "Psionic Lobes broken",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "psi_lobe",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "synapse_knot",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nt_eye_break",
+   "opportunity": "partBreak:eye",
+   "label": "Mind Eye broken",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "mind_eye",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "synapse_knot",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nt_tendrils_sever",
+   "opportunity": "partSever:tendrils",
+   "label": "Tendrils severed",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "neural_tendril",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "synapse_knot",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nt_spine_break",
+   "opportunity": "partBreak:spine",
+   "label": "Neural Spine broken",
+   "credits": 280,
+   "rolls": [
+    {
+     "itemId": "neural_spine",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "synapse_knot",
+     "chance": 0.09,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nt_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 340,
+   "rolls": [
+    {
+     "itemId": "neural_tissue",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    }
+   ]
+  },
+  {
+   "id": "sc_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 3200,
+   "rolls": [
+    {
+     "itemId": "reactor_plate",
+     "chance": 1,
+     "quantityMin": 4,
+     "quantityMax": 4
+    },
+    {
+     "itemId": "piston_core",
+     "chance": 0.4,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "colossus_heart",
+     "chance": 0.08,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "apex_catalyst",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "sc_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "reactor_plate",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "vent_grille",
+     "chance": 0.25,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "sc_capture",
+   "opportunity": "capture",
+   "label": "Capture",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "live_reactor_cell",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "spine_coil",
+     "chance": 0.35,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "sc_arms_break",
+   "opportunity": "partBreak:arms",
+   "label": "Piston Arms broken",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "piston_core",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "colossus_heart",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "sc_vents_break",
+   "opportunity": "partBreak:vents",
+   "label": "Reactor Vents broken",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "vent_grille",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "colossus_heart",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "sc_coils_break",
+   "opportunity": "partBreak:coils",
+   "label": "Spine Coils broken",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "spine_coil",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "colossus_heart",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "sc_legs_break",
+   "opportunity": "partBreak:legs",
+   "label": "Colossus Legs broken",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "colossus_strut",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "colossus_heart",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "sc_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 360,
+   "rolls": [
+    {
+     "itemId": "reactor_plate",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "apex_catalyst",
+     "chance": 0.3,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "bm_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 3200,
+   "rolls": [
+    {
+     "itemId": "hive_membrane",
+     "chance": 1,
+     "quantityMin": 4,
+     "quantityMax": 4
+    },
+    {
+     "itemId": "brood_egg",
+     "chance": 0.4,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "primordial_heart",
+     "chance": 0.08,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    },
+    {
+     "itemId": "apex_catalyst",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "bm_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "hive_membrane",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "royal_mandible",
+     "chance": 0.25,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "bm_capture",
+   "opportunity": "capture",
+   "label": "Capture",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "primordial_larva",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "hive_crown_shard",
+     "chance": 0.35,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "bm_eggsac_break",
+   "opportunity": "partBreak:eggsac",
+   "label": "Egg Chambers broken",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "brood_egg",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "primordial_heart",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "bm_mandibles_break",
+   "opportunity": "partBreak:mandibles",
+   "label": "Royal Mandibles broken",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "royal_mandible",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "primordial_heart",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "bm_crown_break",
+   "opportunity": "partBreak:crown",
+   "label": "Hive Crown broken",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "hive_crown_shard",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "primordial_heart",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "bm_talons_sever",
+   "opportunity": "partSever:talons",
+   "label": "Royal Talons severed",
+   "credits": 300,
+   "rolls": [
+    {
+     "itemId": "royal_talon",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "primordial_heart",
+     "chance": 0.12,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "bm_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 360,
+   "rolls": [
+    {
+     "itemId": "hive_membrane",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "apex_catalyst",
+     "chance": 0.3,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "st3_completion",
+   "opportunity": "completion",
+   "label": "Chapter 3 complete",
+   "credits": 2600,
+   "rolls": [
+    {
+     "itemId": "gravemolt_hide",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "lodestone",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "slag_plate",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    }
+   ]
+  },
+  {
+   "id": "st4_completion",
+   "opportunity": "completion",
+   "label": "Chapter 4 complete",
+   "credits": 3200,
+   "rolls": [
+    {
+     "itemId": "rail_plating",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "rail_coil",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "reaper_scythe",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    }
+   ]
+  },
+  {
+   "id": "st5_completion",
+   "opportunity": "completion",
+   "label": "Chapter 5 complete",
+   "credits": 4500,
+   "rolls": [
+    {
+     "itemId": "wyrm_scale",
+     "chance": 1,
+     "quantityMin": 6,
+     "quantityMax": 6
+    },
+    {
+     "itemId": "crown_horn",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "apex_catalyst",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "st6_completion",
+   "opportunity": "completion",
+   "label": "Chapter 6 complete",
+   "credits": 6000,
+   "rolls": [
+    {
+     "itemId": "hive_membrane",
+     "chance": 1,
+     "quantityMin": 6,
+     "quantityMax": 6
+    },
+    {
+     "itemId": "royal_talon",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "apex_catalyst",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "vsa_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2450,
+   "rolls": [
+    {
+     "itemId": "storm_plume",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "coil_filament",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "alpha_voltshrike_heart",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vsa_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "storm_plume",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "alpha_voltshrike_heart",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vsa_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 390,
+   "rolls": [
+    {
+     "itemId": "coil_filament",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "mba_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2100,
+   "rolls": [
+    {
+     "itemId": "mire_hide",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "acid_sac",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "alpha_mirebelcher_heart",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "mba_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "mire_hide",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "alpha_mirebelcher_heart",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "mba_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 360,
+   "rolls": [
+    {
+     "itemId": "acid_sac",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "gma_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2450,
+   "rolls": [
+    {
+     "itemId": "maw_hide",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "grinder_tooth",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "alpha_guttermaw_heart",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gma_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "maw_hide",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "alpha_guttermaw_heart",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gma_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 390,
+   "rolls": [
+    {
+     "itemId": "grinder_tooth",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "ima_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2800,
+   "rolls": [
+    {
+     "itemId": "iron_hide",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "mandible_shard",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "alpha_ironmaw_heart",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "ima_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "iron_hide",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "alpha_ironmaw_heart",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "ima_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 420,
+   "rolls": [
+    {
+     "itemId": "mandible_shard",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "gva_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2800,
+   "rolls": [
+    {
+     "itemId": "gravemolt_hide",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "lodestone",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "alpha_gravemolt_heart",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gva_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "gravemolt_hide",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "alpha_gravemolt_heart",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "gva_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 420,
+   "rolls": [
+    {
+     "itemId": "lodestone",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "rra_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 3150,
+   "rolls": [
+    {
+     "itemId": "rail_plating",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "reaper_scythe",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "alpha_railreaper_heart",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "rra_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "rail_plating",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "alpha_railreaper_heart",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "rra_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 450,
+   "rolls": [
+    {
+     "itemId": "reaper_scythe",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "mda_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2800,
+   "rolls": [
+    {
+     "itemId": "drone_shell",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "grinder_fang",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "alpha_mawdrone_heart",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "mda_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "drone_shell",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "alpha_mawdrone_heart",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "mda_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 420,
+   "rolls": [
+    {
+     "itemId": "grinder_fang",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "nta_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 3150,
+   "rolls": [
+    {
+     "itemId": "neural_tissue",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "psi_lobe",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "alpha_neurotyrant_heart",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nta_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "neural_tissue",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "alpha_neurotyrant_heart",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "nta_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 450,
+   "rolls": [
+    {
+     "itemId": "psi_lobe",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "smm_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2450,
+   "rolls": [
+    {
+     "itemId": "spore_cap",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "veil_spore",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "mutated_sporemother_gland",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "smm_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "spore_cap",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "mutated_sporemother_gland",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "smm_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 390,
+   "rolls": [
+    {
+     "itemId": "veil_spore",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "acm_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 2450,
+   "rolls": [
+    {
+     "itemId": "ash_scale",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "cinder_gland",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "mutated_ashcrawler_gland",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "acm_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "ash_scale",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "mutated_ashcrawler_gland",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "acm_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 390,
+   "rolls": [
+    {
+     "itemId": "cinder_gland",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "vmm_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 3150,
+   "rolls": [
+    {
+     "itemId": "void_membrane",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "gravity_wing",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "mutated_voidmanta_gland",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vmm_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "void_membrane",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "mutated_voidmanta_gland",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "vmm_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 450,
+   "rolls": [
+    {
+     "itemId": "gravity_wing",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
+  },
+  {
+   "id": "ntm_completion",
+   "opportunity": "completion",
+   "label": "Contract completion",
+   "credits": 3150,
+   "rolls": [
+    {
+     "itemId": "neural_tissue",
+     "chance": 1,
+     "quantityMin": 5,
+     "quantityMax": 5
+    },
+    {
+     "itemId": "psi_lobe",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "mutated_neurotyrant_gland",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "ntm_elimination",
+   "opportunity": "elimination",
+   "label": "Elimination carve",
+   "credits": 0,
+   "rolls": [
+    {
+     "itemId": "neural_tissue",
+     "chance": 1,
+     "quantityMin": 3,
+     "quantityMax": 3
+    },
+    {
+     "itemId": "mutated_neurotyrant_gland",
+     "chance": 0.04,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
+   "id": "ntm_no_downs",
+   "opportunity": "optional:noDowns",
+   "label": "No incapacitations",
+   "credits": 450,
+   "rolls": [
+    {
+     "itemId": "psi_lobe",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    }
+   ]
   }
+ ],
+ "CH3_6_TABLES": [
+  "acm_completion",
+  "acm_elimination",
+  "acm_no_downs",
+  "bm_capture",
+  "bm_completion",
+  "bm_crown_break",
+  "bm_eggsac_break",
+  "bm_elimination",
+  "bm_mandibles_break",
+  "bm_no_downs",
+  "bm_talons_sever",
+  "cw_capture",
+  "cw_completion",
+  "cw_crown_break",
+  "cw_elimination",
+  "cw_fins_break",
+  "cw_jaws_break",
+  "cw_no_downs",
+  "cw_tail_sever",
+  "gma_completion",
+  "gma_elimination",
+  "gma_no_downs",
+  "gv_capture",
+  "gv_claws_break",
+  "gv_completion",
+  "gv_crown_break",
+  "gv_elimination",
+  "gv_no_downs",
+  "gv_plates_break",
+  "gv_tail_sever",
+  "gva_completion",
+  "gva_elimination",
+  "gva_no_downs",
+  "ima_completion",
+  "ima_elimination",
+  "ima_no_downs",
+  "mba_completion",
+  "mba_elimination",
+  "mba_no_downs",
+  "md_capture",
+  "md_completion",
+  "md_elimination",
+  "md_eyes_break",
+  "md_maw_break",
+  "md_no_downs",
+  "md_pods_break",
+  "md_rotors_break",
+  "mda_completion",
+  "mda_elimination",
+  "mda_no_downs",
+  "nt_capture",
+  "nt_completion",
+  "nt_elimination",
+  "nt_eye_break",
+  "nt_lobes_break",
+  "nt_no_downs",
+  "nt_spine_break",
+  "nt_tendrils_sever",
+  "nta_completion",
+  "nta_elimination",
+  "nta_no_downs",
+  "ntm_completion",
+  "ntm_elimination",
+  "ntm_no_downs",
+  "nw_capture",
+  "nw_completion",
+  "nw_elimination",
+  "nw_eyes_break",
+  "nw_forelegs_sever",
+  "nw_loom_break",
+  "nw_no_downs",
+  "nw_spinnerets_break",
+  "rr_capture",
+  "rr_completion",
+  "rr_elimination",
+  "rr_lamp_break",
+  "rr_no_downs",
+  "rr_railspine_break",
+  "rr_scythes_break",
+  "rr_wheels_break",
+  "rra_completion",
+  "rra_elimination",
+  "rra_no_downs",
+  "sc_arms_break",
+  "sc_capture",
+  "sc_coils_break",
+  "sc_completion",
+  "sc_elimination",
+  "sc_legs_break",
+  "sc_no_downs",
+  "sc_vents_break",
+  "smm_completion",
+  "smm_elimination",
+  "smm_no_downs",
+  "st3_completion",
+  "st4_completion",
+  "st5_completion",
+  "st6_completion",
+  "vm_capture",
+  "vm_completion",
+  "vm_crest_break",
+  "vm_elimination",
+  "vm_gland_break",
+  "vm_no_downs",
+  "vm_tail_sever",
+  "vm_wings_break",
+  "vmm_completion",
+  "vmm_elimination",
+  "vmm_no_downs",
+  "vsa_completion",
+  "vsa_elimination",
+  "vsa_no_downs"
  ]
 }

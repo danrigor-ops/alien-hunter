@@ -2177,6 +2177,5180 @@
     "Resists arc hazards; thermal vents hurt it more."
    ],
    "sizeScale": 1.45
+  },
+  "gravemolt": {
+   "id": "gravemolt",
+   "elements": {
+    "arc": 1.5,
+    "thermal": 0.75
+   },
+   "captureTraps": [
+    "gravity_snare"
+   ],
+   "species": "Gravemolt",
+   "faction": "Synthera",
+   "variant": "normal",
+   "maxHp": 3000,
+   "speed": 42,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": 5,
+    "y": -32,
+    "r": 33
+   },
+   "defense": 18,
+   "parts": [
+    {
+     "id": "crown",
+     "name": "Lodestone Crown",
+     "maxHp": 320,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.1,
+     "onBreakDisableMoves": [
+      "haul"
+     ],
+     "rewardTableId": "gv_crown_break",
+     "region": {
+      "x": -1,
+      "y": -54,
+      "r": 23
+     }
+    },
+    {
+     "id": "claws",
+     "name": "Shovel Claws",
+     "maxHp": 300,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "burrow"
+     ],
+     "rewardTableId": "gv_claws_break",
+     "region": {
+      "x": 65,
+      "y": -5,
+      "r": 13
+     }
+    },
+    {
+     "id": "plates",
+     "name": "Slag Plates",
+     "maxHp": 360,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [
+      "scrapstorm"
+     ],
+     "rewardTableId": "gv_plates_break",
+     "region": {
+      "x": -5,
+      "y": -44,
+      "r": 24
+     }
+    },
+    {
+     "id": "tail",
+     "name": "Slag Tail",
+     "maxHp": 260,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "tailslam"
+     ],
+     "rewardTableId": "gv_tail_sever",
+     "region": {
+      "x": -60,
+      "y": -26,
+      "r": 20
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "coil",
+     "name": "Magnet Coil",
+     "exposedBy": "crown",
+     "zoneMult": 1.5,
+     "region": {
+      "x": 1,
+      "y": -45,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.6,
+    0.3
+   ],
+   "tier": 4,
+   "classification": "large",
+   "footprint": {
+    "w": 70,
+    "h": 22
+   },
+   "keepDistance": 50,
+   "partsTip": "Lodestone crown on its back, shovel claws in front, slag plates along its spine, a club tail behind. The plates turn half of every body hit; the crown hides its magnet coil.",
+   "enrageText": "Its lodestones glow white-hot. It hauls harder and throws more scrap.",
+   "moves": {
+    "rake": {
+     "id": "rake",
+     "name": "Claw Rake",
+     "damage": 20,
+     "telegraphMs": 650,
+     "activeMs": 200,
+     "recoverMs": 650
+    },
+    "haul": {
+     "id": "haul",
+     "name": "Magnet Haul",
+     "damage": 26,
+     "telegraphMs": 900,
+     "activeMs": 1400,
+     "recoverMs": 900
+    },
+    "scrapstorm": {
+     "id": "scrapstorm",
+     "name": "Scrap Storm",
+     "damage": 14,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 700
+    },
+    "burrow": {
+     "id": "burrow",
+     "name": "Burrow Rush",
+     "damage": 28,
+     "telegraphMs": 950,
+     "activeMs": 800,
+     "recoverMs": 900
+    },
+    "tailslam": {
+     "id": "tailslam",
+     "name": "Tail Slam",
+     "damage": 22,
+     "telegraphMs": 750,
+     "activeMs": 220,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 1.5,
+   "kit": {
+    "art": "gv",
+    "origin": [
+     52,
+     78
+    ],
+    "muzzle": [
+     10,
+     -54
+    ],
+    "warnY": -80,
+    "blood": "#c8ccd8",
+    "parts": {
+     "crown": {
+      "at": [
+       -1.0,
+       -54.0
+      ],
+      "back": false
+     },
+     "claws": {
+      "at": [
+       65.0,
+       -5.0
+      ],
+      "back": false
+     },
+     "plates": {
+      "at": [
+       -5.0,
+       -44.0
+      ],
+      "back": false
+     },
+     "tail": {
+      "at": [
+       -59.5,
+       -25.5
+      ],
+      "back": true
+     }
+    },
+    "moves": {
+     "rake": {
+      "kind": "wedge",
+      "r": 72,
+      "half": 0.7,
+      "lunge": 60,
+      "max": 80,
+      "w": 4,
+      "part": "claws"
+     },
+     "haul": {
+      "kind": "pull",
+      "reach": 210,
+      "pull": 75,
+      "hit": 64,
+      "min": 60,
+      "max": 220,
+      "w": 3,
+      "cd": 5000,
+      "part": "crown"
+     },
+     "scrapstorm": {
+      "kind": "marks",
+      "n": 3,
+      "nRage": 2,
+      "r": 20,
+      "spread": [
+       36,
+       90
+      ],
+      "min": 90,
+      "max": 280,
+      "w": 3,
+      "part": "plates",
+      "color": "#c8ccd8"
+     },
+     "burrow": {
+      "kind": "charge",
+      "len": 230,
+      "width": 22,
+      "daze": true,
+      "min": 100,
+      "max": 300,
+      "w": 3,
+      "cd": 5000,
+      "part": "claws",
+      "dust": "#5a4a40"
+     },
+     "tailslam": {
+      "kind": "ring",
+      "r": 74,
+      "max": 75,
+      "w": 2,
+      "part": "tail"
+     }
+    },
+    "reveal": 120,
+    "armor": {
+     "part": "plates",
+     "mult": 0.5
+    }
+   }
+  },
+  "nullweaver": {
+   "id": "nullweaver",
+   "elements": {
+    "arc": 0.75,
+    "thermal": 1.5
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Nullweaver",
+   "faction": "Veilborn",
+   "variant": "normal",
+   "maxHp": 3100,
+   "speed": 58,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -1,
+    "y": -42,
+    "r": 28
+   },
+   "defense": 14,
+   "parts": [
+    {
+     "id": "eyes",
+     "name": "Eye Cluster",
+     "maxHp": 240,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "threadline"
+     ],
+     "rewardTableId": "nw_eyes_break",
+     "region": {
+      "x": 38,
+      "y": -53,
+      "r": 8
+     }
+    },
+    {
+     "id": "forelegs",
+     "name": "Scissor Forelegs",
+     "maxHp": 300,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 1.1,
+     "onBreakDisableMoves": [
+      "scissor"
+     ],
+     "rewardTableId": "nw_forelegs_sever",
+     "region": {
+      "x": 48,
+      "y": -44,
+      "r": 24
+     }
+    },
+    {
+     "id": "loom",
+     "name": "Phase Loom",
+     "maxHp": 320,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "blink"
+     ],
+     "rewardTableId": "nw_loom_break",
+     "region": {
+      "x": -16,
+      "y": -80,
+      "r": 23
+     }
+    },
+    {
+     "id": "spinnerets",
+     "name": "Spinnerets",
+     "maxHp": 260,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "web"
+     ],
+     "rewardTableId": "nw_spinnerets_break",
+     "region": {
+      "x": -48,
+      "y": -42,
+      "r": 9
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "veil_sac",
+     "name": "Veil Sac",
+     "exposedBy": "loom",
+     "zoneMult": 1.6,
+     "region": {
+      "x": -10,
+      "y": -65,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.5
+   ],
+   "tier": 4,
+   "classification": "large",
+   "footprint": {
+    "w": 54,
+    "h": 18
+   },
+   "keepDistance": 60,
+   "partsTip": "A cluster of eyes on its head, scissor forelegs in front, a phase loom floating over its back and spinnerets behind. The loom hides its veil sac.",
+   "enrageText": "Its loom spins faster. More webs, more phase steps.",
+   "moves": {
+    "scissor": {
+     "id": "scissor",
+     "name": "Scissor Cut",
+     "damage": 22,
+     "telegraphMs": 600,
+     "activeMs": 200,
+     "recoverMs": 600
+    },
+    "blink": {
+     "id": "blink",
+     "name": "Phase Step",
+     "damage": 24,
+     "telegraphMs": 700,
+     "activeMs": 220,
+     "recoverMs": 800
+    },
+    "web": {
+     "id": "web",
+     "name": "Veil Web",
+     "damage": 12,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 700
+    },
+    "threadline": {
+     "id": "threadline",
+     "name": "Threadline",
+     "damage": 26,
+     "telegraphMs": 850,
+     "activeMs": 350,
+     "recoverMs": 700
+    },
+    "pulse": {
+     "id": "pulse",
+     "name": "Veil Pulse",
+     "damage": 18,
+     "telegraphMs": 900,
+     "activeMs": 600,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 1.3,
+   "kit": {
+    "art": "nw",
+    "origin": [
+     55,
+     82
+    ],
+    "muzzle": [
+     38,
+     -54
+    ],
+    "warnY": -96,
+    "blood": "#bff8ff",
+    "parts": {
+     "eyes": {
+      "at": [
+       38.5,
+       -53.0
+      ],
+      "back": false
+     },
+     "forelegs": {
+      "at": [
+       48.0,
+       -44.0
+      ],
+      "back": false
+     },
+     "loom": {
+      "at": [
+       -16.0,
+       -80.0
+      ],
+      "back": false
+     },
+     "spinnerets": {
+      "at": [
+       -48.5,
+       -42.5
+      ],
+      "back": true
+     }
+    },
+    "moves": {
+     "scissor": {
+      "kind": "wedge",
+      "r": 68,
+      "half": 0.65,
+      "lunge": 70,
+      "max": 80,
+      "w": 4,
+      "part": "forelegs"
+     },
+     "blink": {
+      "kind": "blink",
+      "dist": 46,
+      "r": 64,
+      "half": 0.9,
+      "min": 90,
+      "max": 320,
+      "w": 3,
+      "cd": 3500,
+      "part": "loom"
+     },
+     "web": {
+      "kind": "marks",
+      "n": 3,
+      "nRage": 2,
+      "r": 22,
+      "spread": [
+       30,
+       80
+      ],
+      "status": [
+       "stun",
+       900
+      ],
+      "min": 80,
+      "max": 280,
+      "w": 3,
+      "part": "spinnerets",
+      "color": "#bff8ff"
+     },
+     "threadline": {
+      "kind": "beam",
+      "len": 300,
+      "width": 12,
+      "track": 0.7,
+      "min": 100,
+      "max": 320,
+      "w": 3,
+      "part": "eyes",
+      "color": "#bff8ff"
+     },
+     "pulse": {
+      "kind": "nova",
+      "r": 150,
+      "band": 16,
+      "max": 120,
+      "w": 2,
+      "cd": 6000
+     }
+    },
+    "reveal": 120,
+    "hover": 6
+   }
+  },
+  "railreaper": {
+   "id": "railreaper",
+   "elements": {
+    "arc": 0.5,
+    "thermal": 1.25
+   },
+   "captureTraps": [
+    "gravity_snare"
+   ],
+   "species": "Railreaper",
+   "faction": "Synthera",
+   "variant": "normal",
+   "maxHp": 3600,
+   "speed": 50,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -7,
+    "y": -27,
+    "r": 20
+   },
+   "defense": 20,
+   "parts": [
+    {
+     "id": "scythes",
+     "name": "Reaper Scythes",
+     "maxHp": 340,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "reap"
+     ],
+     "rewardTableId": "rr_scythes_break",
+     "region": {
+      "x": 62,
+      "y": -60,
+      "r": 22
+     }
+    },
+    {
+     "id": "railspine",
+     "name": "Rail Spine",
+     "maxHp": 380,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "railshot"
+     ],
+     "rewardTableId": "rr_railspine_break",
+     "region": {
+      "x": -7,
+      "y": -48,
+      "r": 24
+     }
+    },
+    {
+     "id": "wheels",
+     "name": "Drive Wheels",
+     "maxHp": 320,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "derail"
+     ],
+     "rewardTableId": "rr_wheels_break",
+     "region": {
+      "x": -6,
+      "y": -12,
+      "r": 24
+     },
+     "toppleMs": 2400
+    },
+    {
+     "id": "lamp",
+     "name": "Headlamp",
+     "maxHp": 220,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "sparkline"
+     ],
+     "rewardTableId": "rr_lamp_break",
+     "region": {
+      "x": 58,
+      "y": -38,
+      "r": 8
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "reactor",
+     "name": "Rail Reactor",
+     "exposedBy": "railspine",
+     "zoneMult": 1.5,
+     "region": {
+      "x": -7,
+      "y": -40,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.6,
+    0.3
+   ],
+   "tier": 5,
+   "classification": "large",
+   "footprint": {
+    "w": 80,
+    "h": 20
+   },
+   "keepDistance": 60,
+   "partsTip": "Scythes at the head, a headlamp under them, a rail spine down its back and drive wheels below. The spine hides its rail reactor.",
+   "enrageText": "Its rail spine screams. Longer charges, faster shots.",
+   "moves": {
+    "reap": {
+     "id": "reap",
+     "name": "Reap",
+     "damage": 24,
+     "telegraphMs": 650,
+     "activeMs": 220,
+     "recoverMs": 650
+    },
+    "railshot": {
+     "id": "railshot",
+     "name": "Rail Shot",
+     "damage": 34,
+     "telegraphMs": 1000,
+     "activeMs": 300,
+     "recoverMs": 900
+    },
+    "derail": {
+     "id": "derail",
+     "name": "Derail",
+     "damage": 30,
+     "telegraphMs": 950,
+     "activeMs": 800,
+     "recoverMs": 1000
+    },
+    "sparkline": {
+     "id": "sparkline",
+     "name": "Spark Line",
+     "damage": 18,
+     "telegraphMs": 800,
+     "activeMs": 700,
+     "recoverMs": 700
+    },
+    "brake": {
+     "id": "brake",
+     "name": "Steam Brake",
+     "damage": 22,
+     "telegraphMs": 750,
+     "activeMs": 250,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 1.7,
+   "kit": {
+    "art": "rr",
+    "origin": [
+     91,
+     54
+    ],
+    "muzzle": [
+     40,
+     -54
+    ],
+    "warnY": -80,
+    "blood": "#7ff8ea",
+    "parts": {
+     "scythes": {
+      "at": [
+       62.5,
+       -59.5
+      ],
+      "back": false
+     },
+     "railspine": {
+      "at": [
+       -7.0,
+       -48.0
+      ],
+      "back": false
+     },
+     "wheels": {
+      "at": [
+       -6.0,
+       -12.0
+      ],
+      "back": false
+     },
+     "lamp": {
+      "at": [
+       58.0,
+       -38.0
+      ],
+      "back": false
+     }
+    },
+    "moves": {
+     "reap": {
+      "kind": "wedge",
+      "r": 76,
+      "half": 0.75,
+      "lunge": 60,
+      "max": 85,
+      "w": 4,
+      "part": "scythes"
+     },
+     "railshot": {
+      "kind": "beam",
+      "len": 420,
+      "width": 10,
+      "track": 0.8,
+      "min": 120,
+      "max": 440,
+      "w": 3,
+      "cd": 3000,
+      "part": "railspine",
+      "color": "#7ff8ea"
+     },
+     "derail": {
+      "kind": "charge",
+      "len": 280,
+      "width": 22,
+      "daze": true,
+      "min": 110,
+      "max": 320,
+      "w": 3,
+      "cd": 5000,
+      "part": "wheels",
+      "dust": "#7a8090"
+     },
+     "sparkline": {
+      "kind": "trail",
+      "len": 260,
+      "n": 7,
+      "r": 18,
+      "min": 80,
+      "max": 300,
+      "w": 2,
+      "part": "lamp",
+      "color": "#7ff8ea"
+     },
+     "brake": {
+      "kind": "ring",
+      "r": 80,
+      "max": 80,
+      "w": 2,
+      "jump": false
+     }
+    },
+    "reveal": 120
+   }
+  },
+  "mawdrone": {
+   "id": "mawdrone",
+   "elements": {
+    "arc": 1.5,
+    "thermal": 1.0
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Mawdrone",
+   "faction": "Synthera",
+   "variant": "normal",
+   "maxHp": 2700,
+   "speed": 62,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": 0,
+    "y": -41,
+    "r": 20
+   },
+   "defense": 12,
+   "parts": [
+    {
+     "id": "maw",
+     "name": "Grinder Maw",
+     "maxHp": 260,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "bite"
+     ],
+     "rewardTableId": "md_maw_break",
+     "region": {
+      "x": 22,
+      "y": -38,
+      "r": 10
+     }
+    },
+    {
+     "id": "eyes",
+     "name": "Sensor Array",
+     "maxHp": 220,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "spray"
+     ],
+     "rewardTableId": "md_eyes_break",
+     "region": {
+      "x": 7,
+      "y": -57,
+      "r": 12
+     }
+    },
+    {
+     "id": "rotors",
+     "name": "Rotor Discs",
+     "maxHp": 280,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "dive"
+     ],
+     "rewardTableId": "md_rotors_break",
+     "region": {
+      "x": -3,
+      "y": -59,
+      "r": 24
+     },
+     "breakSlow": 0.8
+    },
+    {
+     "id": "pods",
+     "name": "Drone Pods",
+     "maxHp": 300,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "swarm"
+     ],
+     "rewardTableId": "md_pods_break",
+     "region": {
+      "x": -4,
+      "y": -11,
+      "r": 13
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "core",
+     "name": "Hive Core",
+     "exposedBy": "pods",
+     "zoneMult": 1.5,
+     "region": {
+      "x": -2,
+      "y": -23,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.4
+   ],
+   "tier": 4,
+   "classification": "medium",
+   "footprint": {
+    "w": 40,
+    "h": 16
+   },
+   "keepDistance": 70,
+   "partsTip": "A grinder maw at the front, sensor eyes on top, rotor discs on its sides and drone pods hanging below. The pods hide its hive core.",
+   "enrageText": "Its pods split open. More drones, more acid.",
+   "moves": {
+    "bite": {
+     "id": "bite",
+     "name": "Grinder Bite",
+     "damage": 20,
+     "telegraphMs": 550,
+     "activeMs": 200,
+     "recoverMs": 600
+    },
+    "swarm": {
+     "id": "swarm",
+     "name": "Drone Swarm",
+     "damage": 10,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 900
+    },
+    "dive": {
+     "id": "dive",
+     "name": "Strafing Dive",
+     "damage": 24,
+     "telegraphMs": 800,
+     "activeMs": 650,
+     "recoverMs": 800
+    },
+    "spray": {
+     "id": "spray",
+     "name": "Acid Spray",
+     "damage": 12,
+     "telegraphMs": 750,
+     "activeMs": 200,
+     "recoverMs": 700
+    }
+   },
+   "sizeScale": 1.85,
+   "kit": {
+    "art": "md",
+    "origin": [
+     30,
+     70
+    ],
+    "muzzle": [
+     24,
+     -40
+    ],
+    "warnY": -90,
+    "blood": "#9dff5c",
+    "parts": {
+     "maw": {
+      "at": [
+       22.0,
+       -38.0
+      ],
+      "back": false
+     },
+     "eyes": {
+      "at": [
+       7.0,
+       -57.0
+      ],
+      "back": false
+     },
+     "rotors": {
+      "at": [
+       -3.0,
+       -59.0
+      ],
+      "back": true
+     },
+     "pods": {
+      "at": [
+       -4.0,
+       -11.0
+      ],
+      "back": false
+     }
+    },
+    "moves": {
+     "bite": {
+      "kind": "wedge",
+      "r": 60,
+      "half": 0.6,
+      "lunge": 80,
+      "max": 70,
+      "w": 4,
+      "part": "maw"
+     },
+     "swarm": {
+      "kind": "homing",
+      "n": 3,
+      "nRage": 2,
+      "speed": 85,
+      "turn": 1.8,
+      "life": 4200,
+      "r": 8,
+      "min": 60,
+      "max": 320,
+      "w": 3,
+      "cd": 4500,
+      "part": "pods",
+      "color": "#9dff5c"
+     },
+     "dive": {
+      "kind": "charge",
+      "len": 240,
+      "width": 18,
+      "min": 100,
+      "max": 300,
+      "w": 3,
+      "cd": 4000,
+      "part": "rotors",
+      "dust": "#3e4650"
+     },
+     "spray": {
+      "kind": "marks",
+      "n": 3,
+      "nRage": 2,
+      "r": 20,
+      "status": [
+       "corrode",
+       5000
+      ],
+      "min": 80,
+      "max": 260,
+      "w": 3,
+      "part": "eyes",
+      "color": "#9dff5c"
+     }
+    },
+    "reveal": 120,
+    "hover": 18
+   }
+  },
+  "voidmanta": {
+   "id": "voidmanta",
+   "elements": {
+    "arc": 0.75,
+    "thermal": 1.5
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Voidmanta",
+   "faction": "Veilborn",
+   "variant": "normal",
+   "maxHp": 3300,
+   "speed": 56,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": 7,
+    "y": -39,
+    "r": 18
+   },
+   "defense": 14,
+   "parts": [
+    {
+     "id": "wings",
+     "name": "Gravity Wings",
+     "maxHp": 340,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "glide"
+     ],
+     "rewardTableId": "vm_wings_break",
+     "region": {
+      "x": 0,
+      "y": -40,
+      "r": 24
+     }
+    },
+    {
+     "id": "tail",
+     "name": "Void Tail",
+     "maxHp": 260,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "lash"
+     ],
+     "rewardTableId": "vm_tail_sever",
+     "region": {
+      "x": -58,
+      "y": -37,
+      "r": 24
+     }
+    },
+    {
+     "id": "gland",
+     "name": "Gravity Gland",
+     "maxHp": 300,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "well"
+     ],
+     "rewardTableId": "vm_gland_break",
+     "region": {
+      "x": 8,
+      "y": -26,
+      "r": 8
+     }
+    },
+    {
+     "id": "crest",
+     "name": "Void Crest",
+     "maxHp": 240,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "voidrain"
+     ],
+     "rewardTableId": "vm_crest_break",
+     "region": {
+      "x": 11,
+      "y": -55,
+      "r": 9
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "heart",
+     "name": "Null Heart",
+     "exposedBy": "gland",
+     "zoneMult": 1.6,
+     "region": {
+      "x": 8,
+      "y": -31,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.5
+   ],
+   "tier": 5,
+   "classification": "large",
+   "footprint": {
+    "w": 60,
+    "h": 18
+   },
+   "keepDistance": 60,
+   "partsTip": "Wide gravity wings, a long tail, a crest on top and a glowing gland underneath. The gland hides its null heart.",
+   "enrageText": "Gravity bends round it. Stronger wells and heavier rain.",
+   "moves": {
+    "lash": {
+     "id": "lash",
+     "name": "Tail Lash",
+     "damage": 20,
+     "telegraphMs": 650,
+     "activeMs": 240,
+     "recoverMs": 700
+    },
+    "glide": {
+     "id": "glide",
+     "name": "Void Glide",
+     "damage": 26,
+     "telegraphMs": 850,
+     "activeMs": 700,
+     "recoverMs": 800
+    },
+    "well": {
+     "id": "well",
+     "name": "Gravity Well",
+     "damage": 28,
+     "telegraphMs": 950,
+     "activeMs": 1500,
+     "recoverMs": 900
+    },
+    "voidrain": {
+     "id": "voidrain",
+     "name": "Void Rain",
+     "damage": 14,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 700
+    },
+    "wave": {
+     "id": "wave",
+     "name": "Gravity Wave",
+     "damage": 20,
+     "telegraphMs": 900,
+     "activeMs": 700,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 2.2,
+   "kit": {
+    "art": "vm",
+    "origin": [
+     22,
+     64
+    ],
+    "muzzle": [
+     34,
+     -36
+    ],
+    "warnY": -84,
+    "blood": "#bff8ff",
+    "parts": {
+     "wings": {
+      "at": [
+       0.0,
+       -40.0
+      ],
+      "back": true
+     },
+     "tail": {
+      "at": [
+       -57.5,
+       -37.0
+      ],
+      "back": true
+     },
+     "gland": {
+      "at": [
+       8.0,
+       -26.0
+      ],
+      "back": false
+     },
+     "crest": {
+      "at": [
+       11.0,
+       -55.0
+      ],
+      "back": false
+     }
+    },
+    "moves": {
+     "lash": {
+      "kind": "ring",
+      "r": 80,
+      "max": 85,
+      "w": 3,
+      "part": "tail",
+      "jump": false
+     },
+     "glide": {
+      "kind": "charge",
+      "len": 260,
+      "width": 24,
+      "min": 100,
+      "max": 300,
+      "w": 3,
+      "cd": 4000,
+      "part": "wings",
+      "dust": "#6a5ab0"
+     },
+     "well": {
+      "kind": "pull",
+      "reach": 230,
+      "pull": 85,
+      "hit": 70,
+      "min": 50,
+      "max": 240,
+      "w": 3,
+      "cd": 5500,
+      "part": "gland"
+     },
+     "voidrain": {
+      "kind": "marks",
+      "n": 4,
+      "nRage": 2,
+      "r": 22,
+      "spread": [
+       30,
+       100
+      ],
+      "min": 80,
+      "max": 300,
+      "w": 3,
+      "part": "crest",
+      "color": "#b06aff"
+     },
+     "wave": {
+      "kind": "nova",
+      "r": 170,
+      "band": 18,
+      "max": 140,
+      "w": 2,
+      "cd": 6000
+     }
+    },
+    "reveal": 120,
+    "hover": 20
+   }
+  },
+  "crown_wyrm_9": {
+   "id": "crown_wyrm_9",
+   "elements": {
+    "arc": 1.0,
+    "thermal": 0.75
+   },
+   "captureTraps": [
+    "gravity_snare"
+   ],
+   "species": "Crown Wyrm-9",
+   "faction": "Broodkin",
+   "variant": "normal",
+   "maxHp": 5200,
+   "speed": 52,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -1,
+    "y": -55,
+    "r": 34
+   },
+   "defense": 22,
+   "parts": [
+    {
+     "id": "crown",
+     "name": "Sovereign Crown",
+     "maxHp": 420,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "decree"
+     ],
+     "rewardTableId": "cw_crown_break",
+     "region": {
+      "x": 52,
+      "y": -114,
+      "r": 13
+     }
+    },
+    {
+     "id": "jaws",
+     "name": "Plasma Jaws",
+     "maxHp": 380,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "breath"
+     ],
+     "rewardTableId": "cw_jaws_break",
+     "region": {
+      "x": 68,
+      "y": -83,
+      "r": 12
+     }
+    },
+    {
+     "id": "fins",
+     "name": "Brood Fins",
+     "maxHp": 360,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "dive"
+     ],
+     "rewardTableId": "cw_fins_break",
+     "region": {
+      "x": -14,
+      "y": -68,
+      "r": 24
+     }
+    },
+    {
+     "id": "tail",
+     "name": "Crown Tail",
+     "maxHp": 340,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "coil"
+     ],
+     "rewardTableId": "cw_tail_sever",
+     "region": {
+      "x": -88,
+      "y": -28,
+      "r": 24
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "cortex",
+     "name": "Sovereign Cortex",
+     "exposedBy": "crown",
+     "zoneMult": 1.6,
+     "region": {
+      "x": 31,
+      "y": -90,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [],
+   "tier": 6,
+   "classification": "apex",
+   "footprint": {
+    "w": 80,
+    "h": 24
+   },
+   "keepDistance": 70,
+   "partsTip": "A crown of horn on its head, plasma jaws below it, brood fins along its back and a spiked tail. The crown hides the sovereign cortex. It fights in three phases.",
+   "enrageText": "The wyrm's blood boils. Everything comes faster.",
+   "moves": {
+    "bite": {
+     "id": "bite",
+     "name": "Crown Bite",
+     "damage": 26,
+     "telegraphMs": 600,
+     "activeMs": 220,
+     "recoverMs": 650
+    },
+    "breath": {
+     "id": "breath",
+     "name": "Plasma Breath",
+     "damage": 30,
+     "telegraphMs": 950,
+     "activeMs": 500,
+     "recoverMs": 900
+    },
+    "coil": {
+     "id": "coil",
+     "name": "Coil Crush",
+     "damage": 28,
+     "telegraphMs": 800,
+     "activeMs": 260,
+     "recoverMs": 850
+    },
+    "dive": {
+     "id": "dive",
+     "name": "Sovereign Dive",
+     "damage": 32,
+     "telegraphMs": 900,
+     "activeMs": 750,
+     "recoverMs": 950
+    },
+    "broodrain": {
+     "id": "broodrain",
+     "name": "Brood Rain",
+     "damage": 16,
+     "telegraphMs": 850,
+     "activeMs": 200,
+     "recoverMs": 800
+    },
+    "decree": {
+     "id": "decree",
+     "name": "Royal Decree",
+     "damage": 24,
+     "telegraphMs": 1000,
+     "activeMs": 800,
+     "recoverMs": 900
+    },
+    "sunder": {
+     "id": "sunder",
+     "name": "Sovereign Beam",
+     "damage": 36,
+     "telegraphMs": 1100,
+     "activeMs": 400,
+     "recoverMs": 1000
+    }
+   },
+   "sizeScale": 1.4,
+   "kit": {
+    "art": "cw",
+    "origin": [
+     72,
+     110
+    ],
+    "muzzle": [
+     70,
+     -86
+    ],
+    "warnY": -140,
+    "blood": "#ffb03b",
+    "parts": {
+     "crown": {
+      "at": [
+       52.0,
+       -114.0
+      ],
+      "back": false
+     },
+     "jaws": {
+      "at": [
+       68.0,
+       -83.0
+      ],
+      "back": false
+     },
+     "fins": {
+      "at": [
+       -14.0,
+       -68.0
+      ],
+      "back": true
+     },
+     "tail": {
+      "at": [
+       -88.5,
+       -27.5
+      ],
+      "back": true
+     }
+    },
+    "moves": {
+     "bite": {
+      "kind": "wedge",
+      "r": 80,
+      "half": 0.6,
+      "lunge": 70,
+      "max": 90,
+      "w": 4
+     },
+     "breath": {
+      "kind": "wedge",
+      "r": 170,
+      "half": 0.35,
+      "lunge": 0,
+      "status": [
+       "burn",
+       4000
+      ],
+      "min": 60,
+      "max": 190,
+      "w": 3,
+      "cd": 3500,
+      "part": "jaws"
+     },
+     "coil": {
+      "kind": "ring",
+      "r": 96,
+      "max": 95,
+      "w": 3,
+      "part": "tail"
+     },
+     "dive": {
+      "kind": "charge",
+      "len": 300,
+      "width": 26,
+      "daze": true,
+      "min": 110,
+      "max": 340,
+      "w": 3,
+      "cd": 4500,
+      "part": "fins",
+      "dust": "#7a3a2a"
+     },
+     "broodrain": {
+      "kind": "marks",
+      "n": 4,
+      "nRage": 2,
+      "r": 22,
+      "phase": 1,
+      "min": 80,
+      "max": 320,
+      "w": 3,
+      "color": "#ffb03b"
+     },
+     "decree": {
+      "kind": "nova",
+      "r": 190,
+      "band": 18,
+      "phase": 1,
+      "w": 3,
+      "cd": 6000,
+      "part": "crown"
+     },
+     "sunder": {
+      "kind": "beam",
+      "len": 440,
+      "width": 14,
+      "track": 0.75,
+      "phase": 2,
+      "min": 100,
+      "max": 460,
+      "w": 3,
+      "cd": 4000,
+      "color": "#ff4fd8"
+     }
+    },
+    "reveal": 120,
+    "phases": [
+     0.66,
+     0.33
+    ],
+    "phaseText": [
+     "It rises on its coils and the crown wakes: brood rain and royal decrees.",
+     "Its crown splits the air. It fires the Sovereign Beam."
+    ],
+    "shadow": 1.3,
+    "staggerMs": 1300
+   }
+  },
+  "neurotyrant": {
+   "id": "neurotyrant",
+   "elements": {
+    "arc": 1.5,
+    "thermal": 0.75
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Neurotyrant",
+   "faction": "Veilborn",
+   "variant": "normal",
+   "maxHp": 3800,
+   "speed": 54,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -1,
+    "y": -37,
+    "r": 24
+   },
+   "defense": 16,
+   "parts": [
+    {
+     "id": "lobes",
+     "name": "Psionic Lobes",
+     "maxHp": 360,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "psiwave"
+     ],
+     "rewardTableId": "nt_lobes_break",
+     "region": {
+      "x": 0,
+      "y": -65,
+      "r": 24
+     }
+    },
+    {
+     "id": "eye",
+     "name": "Mind Eye",
+     "maxHp": 260,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "mindlance"
+     ],
+     "rewardTableId": "nt_eye_break",
+     "region": {
+      "x": 24,
+      "y": -46,
+      "r": 8
+     }
+    },
+    {
+     "id": "tendrils",
+     "name": "Tendrils",
+     "maxHp": 300,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "lash"
+     ],
+     "rewardTableId": "nt_tendrils_sever",
+     "region": {
+      "x": 28,
+      "y": -19,
+      "r": 20
+     }
+    },
+    {
+     "id": "spine",
+     "name": "Neural Spine",
+     "maxHp": 280,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "psiorbs"
+     ],
+     "rewardTableId": "nt_spine_break",
+     "region": {
+      "x": -38,
+      "y": -52,
+      "r": 16
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "knot",
+     "name": "Synapse Knot",
+     "exposedBy": "lobes",
+     "zoneMult": 1.6,
+     "region": {
+      "x": 0,
+      "y": -54,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.5
+   ],
+   "tier": 5,
+   "classification": "large",
+   "footprint": {
+    "w": 46,
+    "h": 16
+   },
+   "keepDistance": 70,
+   "partsTip": "Psionic lobes on top, one mind eye in front, tendrils hanging below and a neural spine behind. The lobes hide its synapse knot.",
+   "enrageText": "Its lobes flare. Psi orbs multiply.",
+   "moves": {
+    "lash": {
+     "id": "lash",
+     "name": "Tendril Lash",
+     "damage": 22,
+     "telegraphMs": 600,
+     "activeMs": 220,
+     "recoverMs": 650
+    },
+    "mindlance": {
+     "id": "mindlance",
+     "name": "Mind Lance",
+     "damage": 26,
+     "telegraphMs": 900,
+     "activeMs": 300,
+     "recoverMs": 800
+    },
+    "psiorbs": {
+     "id": "psiorbs",
+     "name": "Psi Orbs",
+     "damage": 14,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 800
+    },
+    "psiwave": {
+     "id": "psiwave",
+     "name": "Psi Wave",
+     "damage": 22,
+     "telegraphMs": 950,
+     "activeMs": 700,
+     "recoverMs": 850
+    },
+    "shift": {
+     "id": "shift",
+     "name": "Mind Shift",
+     "damage": 24,
+     "telegraphMs": 700,
+     "activeMs": 220,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 1.6,
+   "kit": {
+    "art": "nt",
+    "origin": [
+     30,
+     70
+    ],
+    "muzzle": [
+     28,
+     -46
+    ],
+    "warnY": -96,
+    "blood": "#ff4fd8",
+    "parts": {
+     "lobes": {
+      "at": [
+       0.0,
+       -65.0
+      ],
+      "back": false
+     },
+     "eye": {
+      "at": [
+       24.0,
+       -46.0
+      ],
+      "back": false
+     },
+     "tendrils": {
+      "at": [
+       28.0,
+       -19.0
+      ],
+      "back": false
+     },
+     "spine": {
+      "at": [
+       -38.0,
+       -52.0
+      ],
+      "back": true
+     }
+    },
+    "moves": {
+     "lash": {
+      "kind": "wedge",
+      "r": 66,
+      "half": 0.75,
+      "lunge": 50,
+      "max": 75,
+      "w": 4,
+      "part": "tendrils"
+     },
+     "mindlance": {
+      "kind": "beam",
+      "len": 320,
+      "width": 12,
+      "status": [
+       "stun",
+       1100
+      ],
+      "min": 90,
+      "max": 340,
+      "w": 3,
+      "cd": 3000,
+      "part": "eye",
+      "color": "#ff4fd8"
+     },
+     "psiorbs": {
+      "kind": "homing",
+      "n": 3,
+      "nRage": 2,
+      "speed": 80,
+      "turn": 1.5,
+      "life": 4500,
+      "min": 60,
+      "max": 340,
+      "w": 3,
+      "cd": 4500,
+      "part": "spine",
+      "color": "#bff8ff"
+     },
+     "psiwave": {
+      "kind": "nova",
+      "r": 170,
+      "band": 16,
+      "status": [
+       "stun",
+       700
+      ],
+      "max": 140,
+      "w": 2,
+      "cd": 6000,
+      "part": "lobes"
+     },
+     "shift": {
+      "kind": "blink",
+      "dist": 48,
+      "r": 66,
+      "half": 0.9,
+      "min": 100,
+      "max": 320,
+      "w": 2,
+      "cd": 4000
+     }
+    },
+    "reveal": 120,
+    "hover": 12
+   }
+  },
+  "synapse_colossus": {
+   "id": "synapse_colossus",
+   "elements": {
+    "arc": 0.5,
+    "thermal": 1.25
+   },
+   "captureTraps": [
+    "gravity_snare"
+   ],
+   "species": "Synapse Colossus",
+   "faction": "Synthera",
+   "variant": "normal",
+   "maxHp": 5600,
+   "speed": 40,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": 1,
+    "y": -59,
+    "r": 28
+   },
+   "defense": 24,
+   "parts": [
+    {
+     "id": "arms",
+     "name": "Piston Arms",
+     "maxHp": 420,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "slam"
+     ],
+     "rewardTableId": "sc_arms_break",
+     "region": {
+      "x": 39,
+      "y": -44,
+      "r": 24
+     }
+    },
+    {
+     "id": "vents",
+     "name": "Reactor Vents",
+     "maxHp": 380,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "fallout"
+     ],
+     "rewardTableId": "sc_vents_break",
+     "region": {
+      "x": -42,
+      "y": -65,
+      "r": 13
+     }
+    },
+    {
+     "id": "coils",
+     "name": "Spine Coils",
+     "maxHp": 360,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "discharge"
+     ],
+     "rewardTableId": "sc_coils_break",
+     "region": {
+      "x": 0,
+      "y": -94,
+      "r": 18
+     }
+    },
+    {
+     "id": "legs",
+     "name": "Colossus Legs",
+     "maxHp": 400,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [
+      "march"
+     ],
+     "rewardTableId": "sc_legs_break",
+     "region": {
+      "x": -1,
+      "y": -20,
+      "r": 24
+     },
+     "toppleMs": 3000
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "reactor",
+     "name": "Exposed Reactor",
+     "exposedBy": "vents",
+     "zoneMult": 1.6,
+     "region": {
+      "x": -25,
+      "y": -63,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [],
+   "tier": 6,
+   "classification": "apex",
+   "footprint": {
+    "w": 60,
+    "h": 22
+   },
+   "keepDistance": 66,
+   "partsTip": "Piston arms, reactor vents on its back, coils on its spine, legs like towers. The vents turn half of every body hit and hide the reactor. It fights in three phases.",
+   "enrageText": "Its reactor redlines. Everything hits harder.",
+   "moves": {
+    "sweep": {
+     "id": "sweep",
+     "name": "Arm Sweep",
+     "damage": 26,
+     "telegraphMs": 650,
+     "activeMs": 240,
+     "recoverMs": 700
+    },
+    "slam": {
+     "id": "slam",
+     "name": "Piston Slam",
+     "damage": 30,
+     "telegraphMs": 850,
+     "activeMs": 250,
+     "recoverMs": 900
+    },
+    "fallout": {
+     "id": "fallout",
+     "name": "Fallout",
+     "damage": 16,
+     "telegraphMs": 850,
+     "activeMs": 200,
+     "recoverMs": 800
+    },
+    "march": {
+     "id": "march",
+     "name": "Reactor March",
+     "damage": 30,
+     "telegraphMs": 950,
+     "activeMs": 850,
+     "recoverMs": 1000
+    },
+    "discharge": {
+     "id": "discharge",
+     "name": "Discharge",
+     "damage": 34,
+     "telegraphMs": 1000,
+     "activeMs": 350,
+     "recoverMs": 900
+    },
+    "fault": {
+     "id": "fault",
+     "name": "Ground Fault",
+     "damage": 22,
+     "telegraphMs": 850,
+     "activeMs": 700,
+     "recoverMs": 800
+    },
+    "meltdown": {
+     "id": "meltdown",
+     "name": "Meltdown",
+     "damage": 28,
+     "telegraphMs": 1100,
+     "activeMs": 900,
+     "recoverMs": 1000
+    }
+   },
+   "sizeScale": 1.6,
+   "kit": {
+    "art": "sc",
+    "origin": [
+     32,
+     98
+    ],
+    "muzzle": [
+     4,
+     -96
+    ],
+    "warnY": -130,
+    "blood": "#9dff5c",
+    "parts": {
+     "legs": {
+      "at": [
+       -1.0,
+       -20.0
+      ],
+      "back": true
+     },
+     "arms": {
+      "at": [
+       39.0,
+       -44.0
+      ],
+      "back": false
+     },
+     "vents": {
+      "at": [
+       -42.0,
+       -65.0
+      ],
+      "back": true
+     },
+     "coils": {
+      "at": [
+       0.5,
+       -93.5
+      ],
+      "back": false
+     }
+    },
+    "moves": {
+     "sweep": {
+      "kind": "wedge",
+      "r": 84,
+      "half": 0.8,
+      "lunge": 40,
+      "max": 90,
+      "w": 4
+     },
+     "slam": {
+      "kind": "ring",
+      "r": 90,
+      "max": 90,
+      "w": 3,
+      "part": "arms"
+     },
+     "fallout": {
+      "kind": "marks",
+      "n": 4,
+      "nRage": 2,
+      "r": 22,
+      "status": [
+       "burn",
+       3500
+      ],
+      "min": 80,
+      "max": 320,
+      "w": 3,
+      "part": "vents",
+      "color": "#ffb03b"
+     },
+     "march": {
+      "kind": "charge",
+      "len": 260,
+      "width": 24,
+      "daze": true,
+      "min": 110,
+      "max": 320,
+      "w": 3,
+      "cd": 5000,
+      "part": "legs",
+      "dust": "#4a5560"
+     },
+     "discharge": {
+      "kind": "beam",
+      "len": 400,
+      "width": 14,
+      "track": 0.75,
+      "phase": 1,
+      "min": 100,
+      "max": 420,
+      "w": 3,
+      "cd": 3500,
+      "part": "coils",
+      "color": "#9dff5c"
+     },
+     "fault": {
+      "kind": "trail",
+      "len": 300,
+      "n": 8,
+      "r": 20,
+      "phase": 1,
+      "min": 80,
+      "max": 320,
+      "w": 2,
+      "color": "#9dff5c"
+     },
+     "meltdown": {
+      "kind": "nova",
+      "r": 200,
+      "band": 20,
+      "phase": 2,
+      "w": 3,
+      "cd": 6500
+     }
+    },
+    "reveal": 120,
+    "phases": [
+     0.6,
+     0.3
+    ],
+    "phaseText": [
+     "Its spine coils light up: discharge beams and ground faults.",
+     "The reactor goes critical. Roll through the Meltdown rings."
+    ],
+    "armor": {
+     "part": "vents",
+     "mult": 0.5
+    },
+    "shadow": 1.3,
+    "staggerMs": 1300
+   }
+  },
+  "broodmother": {
+   "id": "broodmother",
+   "elements": {
+    "arc": 1.25,
+    "thermal": 1.25
+   },
+   "captureTraps": [
+    "gravity_snare"
+   ],
+   "species": "Broodmother",
+   "faction": "Broodkin",
+   "variant": "normal",
+   "maxHp": 6200,
+   "speed": 46,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": 1,
+    "y": -36,
+    "r": 26
+   },
+   "defense": 20,
+   "parts": [
+    {
+     "id": "eggsac",
+     "name": "Egg Chambers",
+     "maxHp": 440,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "brood",
+      "acid"
+     ],
+     "rewardTableId": "bm_eggsac_break",
+     "region": {
+      "x": -36,
+      "y": -46,
+      "r": 24
+     }
+    },
+    {
+     "id": "mandibles",
+     "name": "Royal Mandibles",
+     "maxHp": 380,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "bite"
+     ],
+     "rewardTableId": "bm_mandibles_break",
+     "region": {
+      "x": 59,
+      "y": -39,
+      "r": 13
+     }
+    },
+    {
+     "id": "crown",
+     "name": "Hive Crown",
+     "maxHp": 360,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.1,
+     "onBreakDisableMoves": [
+      "primordial"
+     ],
+     "rewardTableId": "bm_crown_break",
+     "region": {
+      "x": 39,
+      "y": -77,
+      "r": 11
+     }
+    },
+    {
+     "id": "talons",
+     "name": "Royal Talons",
+     "maxHp": 400,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "skitter"
+     ],
+     "rewardTableId": "bm_talons_sever",
+     "region": {
+      "x": 50,
+      "y": -18,
+      "r": 22
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "heart",
+     "name": "Primordial Heart",
+     "exposedBy": "eggsac",
+     "zoneMult": 1.6,
+     "region": {
+      "x": -21,
+      "y": -42,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [],
+   "tier": 6,
+   "classification": "apex",
+   "footprint": {
+    "w": 74,
+    "h": 24
+   },
+   "keepDistance": 64,
+   "partsTip": "Egg chambers behind, royal mandibles in front, a hive crown on her head and royal talons on her forelegs. The chambers hide her primordial heart. She fights in four phases.",
+   "enrageText": "The Broodmother screams. Every brood in the Cradle hears it.",
+   "moves": {
+    "bite": {
+     "id": "bite",
+     "name": "Royal Bite",
+     "damage": 28,
+     "telegraphMs": 600,
+     "activeMs": 220,
+     "recoverMs": 650
+    },
+    "quake": {
+     "id": "quake",
+     "name": "Hive Quake",
+     "damage": 26,
+     "telegraphMs": 800,
+     "activeMs": 250,
+     "recoverMs": 850
+    },
+    "brood": {
+     "id": "brood",
+     "name": "Brood Swarm",
+     "damage": 12,
+     "telegraphMs": 850,
+     "activeMs": 200,
+     "recoverMs": 900
+    },
+    "acid": {
+     "id": "acid",
+     "name": "Acid Rain",
+     "damage": 14,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 750
+    },
+    "skitter": {
+     "id": "skitter",
+     "name": "Skitter Charge",
+     "damage": 30,
+     "telegraphMs": 900,
+     "activeMs": 750,
+     "recoverMs": 950
+    },
+    "devour": {
+     "id": "devour",
+     "name": "Devour",
+     "damage": 32,
+     "telegraphMs": 950,
+     "activeMs": 1400,
+     "recoverMs": 900
+    },
+    "primordial": {
+     "id": "primordial",
+     "name": "Primordial Cry",
+     "damage": 26,
+     "telegraphMs": 1100,
+     "activeMs": 900,
+     "recoverMs": 1000
+    },
+    "eruption": {
+     "id": "eruption",
+     "name": "Hive Eruption",
+     "damage": 24,
+     "telegraphMs": 900,
+     "activeMs": 700,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 1.95,
+   "kit": {
+    "art": "bm",
+    "origin": [
+     56,
+     72
+    ],
+    "muzzle": [
+     56,
+     -50
+    ],
+    "warnY": -110,
+    "blood": "#ffb03b",
+    "parts": {
+     "eggsac": {
+      "at": [
+       -36.0,
+       -46.0
+      ],
+      "back": true
+     },
+     "mandibles": {
+      "at": [
+       59.0,
+       -39.0
+      ],
+      "back": false
+     },
+     "crown": {
+      "at": [
+       39.0,
+       -77.0
+      ],
+      "back": false
+     },
+     "talons": {
+      "at": [
+       50.0,
+       -18.0
+      ],
+      "back": false
+     }
+    },
+    "moves": {
+     "bite": {
+      "kind": "wedge",
+      "r": 80,
+      "half": 0.65,
+      "lunge": 60,
+      "max": 90,
+      "w": 4,
+      "part": "mandibles"
+     },
+     "quake": {
+      "kind": "ring",
+      "r": 92,
+      "max": 95,
+      "w": 3
+     },
+     "brood": {
+      "kind": "homing",
+      "n": 3,
+      "nRage": 2,
+      "speed": 80,
+      "turn": 1.7,
+      "life": 4500,
+      "min": 60,
+      "max": 340,
+      "w": 3,
+      "cd": 4500,
+      "part": "eggsac",
+      "color": "#ffb03b"
+     },
+     "acid": {
+      "kind": "marks",
+      "n": 4,
+      "nRage": 2,
+      "r": 22,
+      "status": [
+       "corrode",
+       5000
+      ],
+      "phase": 1,
+      "min": 80,
+      "max": 300,
+      "w": 3,
+      "part": "eggsac",
+      "color": "#9dff5c"
+     },
+     "skitter": {
+      "kind": "charge",
+      "len": 280,
+      "width": 24,
+      "min": 110,
+      "max": 320,
+      "w": 3,
+      "cd": 4500,
+      "part": "talons",
+      "dust": "#5a2a22"
+     },
+     "devour": {
+      "kind": "pull",
+      "reach": 230,
+      "pull": 85,
+      "hit": 72,
+      "phase": 2,
+      "min": 50,
+      "max": 240,
+      "w": 3,
+      "cd": 6000,
+      "part": "mandibles"
+     },
+     "primordial": {
+      "kind": "nova",
+      "r": 200,
+      "band": 20,
+      "status": [
+       "stun",
+       800
+      ],
+      "phase": 2,
+      "w": 3,
+      "cd": 6500,
+      "part": "crown"
+     },
+     "eruption": {
+      "kind": "trail",
+      "len": 300,
+      "n": 8,
+      "r": 22,
+      "phase": 3,
+      "min": 80,
+      "max": 320,
+      "w": 3,
+      "color": "#ffb03b"
+     }
+    },
+    "reveal": 120,
+    "phases": [
+     0.75,
+     0.5,
+     0.25
+    ],
+    "phaseText": [
+     "The egg chambers split. Acid rains from the brood.",
+     "She feeds. Devour drags you toward her mandibles.",
+     "The hive answers her cry. The floor erupts."
+    ],
+    "shadow": 1.3,
+    "staggerMs": 1300
+   }
+  },
+  "voltshrike_alpha": {
+   "id": "voltshrike_alpha",
+   "elements": {
+    "arc": 0.5,
+    "thermal": 1.25
+   },
+   "captureTraps": [
+    "gravity_snare"
+   ],
+   "species": "Alpha Voltshrike",
+   "faction": "Synthera",
+   "variant": "alpha",
+   "maxHp": 2560,
+   "speed": 54,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -2,
+    "y": -34,
+    "r": 24
+   },
+   "defense": 14,
+   "parts": [
+    {
+     "id": "crest",
+     "name": "Coil Crest",
+     "maxHp": 260,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.25,
+     "onBreakDisableMoves": [
+      "stormCall"
+     ],
+     "rewardTableId": "vs_crest_break",
+     "region": {
+      "x": 34,
+      "y": -66,
+      "r": 10
+     }
+    },
+    {
+     "id": "wings",
+     "name": "Storm Wings",
+     "maxHp": 364,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "dive"
+     ],
+     "rewardTableId": "vs_wings_break",
+     "region": {
+      "x": -8,
+      "y": -62,
+      "r": 16
+     }
+    },
+    {
+     "id": "talons",
+     "name": "Shock Talons",
+     "maxHp": 312,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "rake"
+     ],
+     "rewardTableId": "vs_talons_sever",
+     "region": {
+      "x": 10,
+      "y": -12,
+      "r": 11
+     }
+    },
+    {
+     "id": "capacitor",
+     "name": "Tail Capacitor",
+     "maxHp": 338,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [
+      "overcharge"
+     ],
+     "rewardTableId": "vs_capacitor_break",
+     "region": {
+      "x": -40,
+      "y": -30,
+      "r": 10
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "core",
+     "name": "Charge Core",
+     "exposedBy": "capacitor",
+     "zoneMult": 1.5,
+     "region": {
+      "x": -40,
+      "y": -30,
+      "r": 9
+     }
+    }
+   ],
+   "retreatAt": [
+    0.45
+   ],
+   "tier": 4,
+   "classification": "large",
+   "footprint": {
+    "w": 48,
+    "h": 16
+   },
+   "keepDistance": 72,
+   "partsTip": "Coil crest on its head, wings on its back, talons below, a capacitor on its tail. Each break disarms an attack.",
+   "enrageText": "Its capacitor screams. Overcharge comes often now.",
+   "moves": {
+    "peck": {
+     "id": "peck",
+     "name": "Hook Beak",
+     "damage": 12,
+     "telegraphMs": 450,
+     "activeMs": 140,
+     "recoverMs": 450
+    },
+    "rake": {
+     "id": "rake",
+     "name": "Talon Rake",
+     "damage": 20,
+     "telegraphMs": 620,
+     "activeMs": 180,
+     "recoverMs": 620
+    },
+    "dive": {
+     "id": "dive",
+     "name": "Storm Dive",
+     "damage": 26,
+     "telegraphMs": 950,
+     "activeMs": 450,
+     "recoverMs": 800
+    },
+    "arcBolt": {
+     "id": "arcBolt",
+     "name": "Arc Bolt",
+     "damage": 18,
+     "telegraphMs": 750,
+     "activeMs": 160,
+     "recoverMs": 600
+    },
+    "stormCall": {
+     "id": "stormCall",
+     "name": "Lightning Call",
+     "damage": 16,
+     "telegraphMs": 1050,
+     "activeMs": 280,
+     "recoverMs": 650
+    },
+    "overcharge": {
+     "id": "overcharge",
+     "name": "Overcharge",
+     "damage": 30,
+     "telegraphMs": 1150,
+     "activeMs": 300,
+     "recoverMs": 1000
+    }
+   },
+   "sizeScale": 2.13,
+   "baseId": "voltshrike",
+   "look": {
+    "tint": 16767120,
+    "aura": "#ffb03b"
+   },
+   "variantNotes": [
+    "Bigger and faster than any Voltshrike on record. Its arc bolts come in pairs.",
+    "Every move hits harder and winds up faster."
+   ],
+   "variantPower": {
+    "damage": 1.15,
+    "tele": 0.9
+   },
+   "addedBy": "ch3_6"
+  },
+  "mirebelcher_alpha": {
+   "id": "mirebelcher_alpha",
+   "elements": {
+    "arc": 0.75,
+    "thermal": 1.5
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Alpha Mirebelcher",
+   "faction": "Broodkin",
+   "variant": "alpha",
+   "maxHp": 1690,
+   "speed": 48,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -2,
+    "y": -16,
+    "r": 19
+   },
+   "defense": 10,
+   "parts": [
+    {
+     "id": "sacs",
+     "name": "Acid Sacs",
+     "maxHp": 221,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "spray"
+     ],
+     "rewardTableId": "mb_sacs_break",
+     "region": {
+      "x": -10,
+      "y": -30,
+      "r": 11
+     }
+    },
+    {
+     "id": "throat",
+     "name": "Belch Throat",
+     "maxHp": 195,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "mortar"
+     ],
+     "rewardTableId": "mb_throat_break",
+     "region": {
+      "x": 20,
+      "y": -16,
+      "r": 9
+     }
+    },
+    {
+     "id": "shell",
+     "name": "Rust Shell",
+     "maxHp": 286,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.7,
+     "onBreakDisableMoves": [
+      "roll"
+     ],
+     "rewardTableId": "mb_shell_break",
+     "region": {
+      "x": -20,
+      "y": -18,
+      "r": 11
+     }
+    },
+    {
+     "id": "tongue",
+     "name": "Barbed Tongue",
+     "maxHp": 182,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "lash"
+     ],
+     "rewardTableId": "mb_tongue_sever",
+     "region": {
+      "x": 30,
+      "y": -12,
+      "r": 8
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "gut",
+     "name": "Soft Gut",
+     "exposedBy": "shell",
+     "zoneMult": 1.5,
+     "region": {
+      "x": -14,
+      "y": -10,
+      "r": 9
+     }
+    }
+   ],
+   "retreatAt": [
+    0.4
+   ],
+   "tier": 3,
+   "classification": "medium",
+   "footprint": {
+    "w": 40,
+    "h": 14
+   },
+   "keepDistance": 62,
+   "partsTip": "Acid sacs on its back, throat under the jaw, rust shell over the rump. The shell hides a soft gut.",
+   "enrageText": "It swells with bile. The puddles spread wider.",
+   "moves": {
+    "lash": {
+     "id": "lash",
+     "name": "Tongue Lash",
+     "damage": 12,
+     "telegraphMs": 520,
+     "activeMs": 160,
+     "recoverMs": 480
+    },
+    "flop": {
+     "id": "flop",
+     "name": "Belly Flop",
+     "damage": 16,
+     "telegraphMs": 680,
+     "activeMs": 220,
+     "recoverMs": 700
+    },
+    "spray": {
+     "id": "spray",
+     "name": "Acid Spray",
+     "damage": 10,
+     "telegraphMs": 700,
+     "activeMs": 600,
+     "recoverMs": 600
+    },
+    "mortar": {
+     "id": "mortar",
+     "name": "Bile Mortar",
+     "damage": 12,
+     "telegraphMs": 900,
+     "activeMs": 300,
+     "recoverMs": 650
+    },
+    "roll": {
+     "id": "roll",
+     "name": "Shell Roll",
+     "damage": 17,
+     "telegraphMs": 750,
+     "activeMs": 650,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 3.36,
+   "baseId": "mirebelcher",
+   "look": {
+    "tint": 16767120,
+    "aura": "#ffb03b"
+   },
+   "variantNotes": [
+    "An old bull Mirebelcher. More acid per spray and a heavier body.",
+    "Every move hits harder and winds up faster."
+   ],
+   "variantPower": {
+    "damage": 1.15,
+    "tele": 0.9
+   },
+   "addedBy": "ch3_6"
+  },
+  "guttermaw_alpha": {
+   "id": "guttermaw_alpha",
+   "elements": {
+    "arc": 1.5,
+    "thermal": 0.75
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Alpha Guttermaw",
+   "faction": "Broodkin",
+   "variant": "alpha",
+   "maxHp": 3100,
+   "speed": 52,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -4,
+    "y": -24,
+    "r": 26
+   },
+   "defense": 16,
+   "parts": [
+    {
+     "id": "jaw",
+     "name": "Grinder Jaw",
+     "maxHp": 338,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "charge"
+     ],
+     "rewardTableId": "gm_jaw_break",
+     "region": {
+      "x": 34,
+      "y": -22,
+      "r": 14
+     }
+    },
+    {
+     "id": "sac",
+     "name": "Bellow Sac",
+     "maxHp": 286,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "roar"
+     ],
+     "rewardTableId": "gm_sac_break",
+     "region": {
+      "x": 20,
+      "y": -12,
+      "r": 11
+     }
+    },
+    {
+     "id": "claws",
+     "name": "Digging Claws",
+     "maxHp": 364,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "burrow"
+     ],
+     "rewardTableId": "gm_claws_sever",
+     "region": {
+      "x": 12,
+      "y": -6,
+      "r": 12
+     }
+    },
+    {
+     "id": "hide",
+     "name": "Sump Hide",
+     "maxHp": 416,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [
+      "slam"
+     ],
+     "rewardTableId": "gm_hide_break",
+     "region": {
+      "x": -18,
+      "y": -36,
+      "r": 14
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "gullet",
+     "name": "Gullet",
+     "exposedBy": "jaw",
+     "zoneMult": 1.5,
+     "region": {
+      "x": 28,
+      "y": -26,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.6,
+    0.3
+   ],
+   "tier": 4,
+   "classification": "large",
+   "footprint": {
+    "w": 60,
+    "h": 18
+   },
+   "keepDistance": 50,
+   "partsTip": "Jaw at the front, bellow sac under its throat, digging claws below, thick hide on its back. Breaking the jaw opens its gullet.",
+   "enrageText": "It thrashes. Burrows come faster. Keep still when it is under the floor.",
+   "moves": {
+    "chomp": {
+     "id": "chomp",
+     "name": "Grinder Chomp",
+     "damage": 18,
+     "telegraphMs": 600,
+     "activeMs": 180,
+     "recoverMs": 600
+    },
+    "slam": {
+     "id": "slam",
+     "name": "Body Slam",
+     "damage": 22,
+     "telegraphMs": 850,
+     "activeMs": 250,
+     "recoverMs": 800
+    },
+    "roar": {
+     "id": "roar",
+     "name": "Bellow",
+     "damage": 8,
+     "telegraphMs": 1000,
+     "activeMs": 500,
+     "recoverMs": 700
+    },
+    "burrow": {
+     "id": "burrow",
+     "name": "Burrow Strike",
+     "damage": 24,
+     "telegraphMs": 650,
+     "activeMs": 2600,
+     "recoverMs": 900
+    },
+    "charge": {
+     "id": "charge",
+     "name": "Gulp Charge",
+     "damage": 20,
+     "telegraphMs": 800,
+     "activeMs": 600,
+     "recoverMs": 850
+    }
+   },
+   "sizeScale": 2.41,
+   "baseId": "guttermaw",
+   "look": {
+    "tint": 16767120,
+    "aura": "#ffb03b"
+   },
+   "variantNotes": [
+    "The nest's oldest Guttermaw. It tunnels faster and its bellow lasts longer.",
+    "Every move hits harder and winds up faster."
+   ],
+   "variantPower": {
+    "damage": 1.15,
+    "tele": 0.9
+   },
+   "addedBy": "ch3_6"
+  },
+  "ironmaw_alpha": {
+   "id": "ironmaw_alpha",
+   "elements": {
+    "arc": 1.25,
+    "thermal": 0.75
+   },
+   "captureTraps": [
+    "gravity_snare"
+   ],
+   "species": "Alpha Ironmaw",
+   "faction": "Broodkin",
+   "variant": "alpha",
+   "maxHp": 3510,
+   "speed": 48,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -4,
+    "y": -24,
+    "r": 26
+   },
+   "defense": 20,
+   "parts": [
+    {
+     "id": "mandibles",
+     "name": "Scrap Mandibles",
+     "maxHp": 338,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "spit"
+     ],
+     "rewardTableId": "im_mandibles_break",
+     "region": {
+      "x": 38,
+      "y": -14,
+      "r": 12
+     }
+    },
+    {
+     "id": "ram",
+     "name": "Ram Plate",
+     "maxHp": 390,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.1,
+     "onBreakDisableMoves": [
+      "charge"
+     ],
+     "rewardTableId": "im_ram_break",
+     "region": {
+      "x": 30,
+      "y": -32,
+      "r": 12
+     }
+    },
+    {
+     "id": "legs",
+     "name": "Leg Armor",
+     "maxHp": 364,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "stomp"
+     ],
+     "rewardTableId": "im_legs_break",
+     "region": {
+      "x": 4,
+      "y": -8,
+      "r": 12
+     }
+    },
+    {
+     "id": "shell",
+     "name": "Siege Shell",
+     "maxHp": 468,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [
+      "roll"
+     ],
+     "rewardTableId": "im_shell_break",
+     "region": {
+      "x": -14,
+      "y": -40,
+      "r": 16
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "core",
+     "name": "Furnace Core",
+     "exposedBy": "shell",
+     "zoneMult": 1.5,
+     "region": {
+      "x": -10,
+      "y": -30,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.6,
+    0.3
+   ],
+   "tier": 5,
+   "classification": "large",
+   "footprint": {
+    "w": 64,
+    "h": 20
+   },
+   "keepDistance": 48,
+   "partsTip": "Mandibles at the front, ram plate on its head, armored legs below, siege shell on its back. Its body shrugs off half of every hit until the shell cracks, and the shell hides its core.",
+   "enrageText": "Its furnace roars. It charges further and spits more scrap.",
+   "moves": {
+    "crush": {
+     "id": "crush",
+     "name": "Mandible Crush",
+     "damage": 20,
+     "telegraphMs": 650,
+     "activeMs": 200,
+     "recoverMs": 650
+    },
+    "stomp": {
+     "id": "stomp",
+     "name": "Quake Stomp",
+     "damage": 24,
+     "telegraphMs": 900,
+     "activeMs": 250,
+     "recoverMs": 850
+    },
+    "charge": {
+     "id": "charge",
+     "name": "Siege Charge",
+     "damage": 28,
+     "telegraphMs": 950,
+     "activeMs": 750,
+     "recoverMs": 900
+    },
+    "roll": {
+     "id": "roll",
+     "name": "Shell Roll",
+     "damage": 22,
+     "telegraphMs": 800,
+     "activeMs": 1300,
+     "recoverMs": 900
+    },
+    "spit": {
+     "id": "spit",
+     "name": "Scrap Spit",
+     "damage": 14,
+     "telegraphMs": 750,
+     "activeMs": 200,
+     "recoverMs": 650
+    }
+   },
+   "sizeScale": 2.35,
+   "baseId": "ironmaw",
+   "look": {
+    "tint": 16767120,
+    "aura": "#ffb03b"
+   },
+   "variantNotes": [
+    "Helix's prize Ironmaw: grown, not born. The first Alpha Sera wants studied.",
+    "Every move hits harder and winds up faster. Its shell is thicker."
+   ],
+   "variantPower": {
+    "damage": 1.15,
+    "tele": 0.9
+   },
+   "addedBy": "ch3_6"
+  },
+  "gravemolt_alpha": {
+   "id": "gravemolt_alpha",
+   "elements": {
+    "arc": 1.5,
+    "thermal": 0.75
+   },
+   "captureTraps": [
+    "gravity_snare"
+   ],
+   "species": "Alpha Gravemolt",
+   "faction": "Synthera",
+   "variant": "alpha",
+   "maxHp": 4050,
+   "speed": 45,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": 5,
+    "y": -32,
+    "r": 33
+   },
+   "defense": 22,
+   "parts": [
+    {
+     "id": "crown",
+     "name": "Lodestone Crown",
+     "maxHp": 416,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.1,
+     "onBreakDisableMoves": [
+      "haul"
+     ],
+     "rewardTableId": "gv_crown_break",
+     "region": {
+      "x": -1,
+      "y": -54,
+      "r": 23
+     }
+    },
+    {
+     "id": "claws",
+     "name": "Shovel Claws",
+     "maxHp": 390,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "burrow"
+     ],
+     "rewardTableId": "gv_claws_break",
+     "region": {
+      "x": 65,
+      "y": -5,
+      "r": 13
+     }
+    },
+    {
+     "id": "plates",
+     "name": "Slag Plates",
+     "maxHp": 468,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [
+      "scrapstorm"
+     ],
+     "rewardTableId": "gv_plates_break",
+     "region": {
+      "x": -5,
+      "y": -44,
+      "r": 24
+     }
+    },
+    {
+     "id": "tail",
+     "name": "Slag Tail",
+     "maxHp": 338,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "tailslam"
+     ],
+     "rewardTableId": "gv_tail_sever",
+     "region": {
+      "x": -60,
+      "y": -26,
+      "r": 20
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "coil",
+     "name": "Magnet Coil",
+     "exposedBy": "crown",
+     "zoneMult": 1.5,
+     "region": {
+      "x": 1,
+      "y": -45,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.6,
+    0.3
+   ],
+   "tier": 5,
+   "classification": "large",
+   "footprint": {
+    "w": 70,
+    "h": 22
+   },
+   "keepDistance": 50,
+   "partsTip": "Lodestone crown on its back, shovel claws in front, slag plates along its spine, a club tail behind. The plates turn half of every body hit; the crown hides its magnet coil.",
+   "enrageText": "Its lodestones glow white-hot. It hauls harder and throws more scrap.",
+   "moves": {
+    "rake": {
+     "id": "rake",
+     "name": "Claw Rake",
+     "damage": 20,
+     "telegraphMs": 650,
+     "activeMs": 200,
+     "recoverMs": 650
+    },
+    "haul": {
+     "id": "haul",
+     "name": "Magnet Haul",
+     "damage": 26,
+     "telegraphMs": 900,
+     "activeMs": 1400,
+     "recoverMs": 900
+    },
+    "scrapstorm": {
+     "id": "scrapstorm",
+     "name": "Scrap Storm",
+     "damage": 14,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 700
+    },
+    "burrow": {
+     "id": "burrow",
+     "name": "Burrow Rush",
+     "damage": 28,
+     "telegraphMs": 950,
+     "activeMs": 800,
+     "recoverMs": 900
+    },
+    "tailslam": {
+     "id": "tailslam",
+     "name": "Tail Slam",
+     "damage": 22,
+     "telegraphMs": 750,
+     "activeMs": 220,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 1.68,
+   "kit": {
+    "art": "gv",
+    "origin": [
+     52,
+     78
+    ],
+    "muzzle": [
+     10,
+     -54
+    ],
+    "warnY": -80,
+    "blood": "#c8ccd8",
+    "parts": {
+     "crown": {
+      "at": [
+       -1.0,
+       -54.0
+      ],
+      "back": false
+     },
+     "claws": {
+      "at": [
+       65.0,
+       -5.0
+      ],
+      "back": false
+     },
+     "plates": {
+      "at": [
+       -5.0,
+       -44.0
+      ],
+      "back": false
+     },
+     "tail": {
+      "at": [
+       -59.5,
+       -25.5
+      ],
+      "back": true
+     }
+    },
+    "moves": {
+     "rake": {
+      "kind": "wedge",
+      "r": 72,
+      "half": 0.7,
+      "lunge": 60,
+      "max": 80,
+      "w": 4,
+      "part": "claws"
+     },
+     "haul": {
+      "kind": "pull",
+      "reach": 210,
+      "pull": 75,
+      "hit": 64,
+      "min": 60,
+      "max": 220,
+      "w": 3,
+      "cd": 5000,
+      "part": "crown"
+     },
+     "scrapstorm": {
+      "kind": "marks",
+      "n": 3,
+      "nRage": 2,
+      "r": 20,
+      "spread": [
+       36,
+       90
+      ],
+      "min": 90,
+      "max": 280,
+      "w": 3,
+      "part": "plates",
+      "color": "#c8ccd8"
+     },
+     "burrow": {
+      "kind": "charge",
+      "len": 230,
+      "width": 22,
+      "daze": true,
+      "min": 100,
+      "max": 300,
+      "w": 3,
+      "cd": 5000,
+      "part": "claws",
+      "dust": "#5a4a40"
+     },
+     "tailslam": {
+      "kind": "ring",
+      "r": 74,
+      "max": 75,
+      "w": 2,
+      "part": "tail"
+     }
+    },
+    "reveal": 120,
+    "armor": {
+     "part": "plates",
+     "mult": 0.5
+    }
+   },
+   "baseId": "gravemolt",
+   "look": {
+    "tint": 16767120,
+    "aura": "#ffb03b"
+   },
+   "variantNotes": [
+    "An Alpha Gravemolt. One more scrap shard in every storm, and its haul reaches further.",
+    "Every move hits harder and winds up faster."
+   ],
+   "variantPower": {
+    "damage": 1.15,
+    "tele": 0.9
+   },
+   "addedBy": "ch3_6",
+   "kitBoost": {
+    "n": 1
+   }
+  },
+  "railreaper_alpha": {
+   "id": "railreaper_alpha",
+   "elements": {
+    "arc": 0.5,
+    "thermal": 1.25
+   },
+   "captureTraps": [
+    "gravity_snare"
+   ],
+   "species": "Alpha Railreaper",
+   "faction": "Synthera",
+   "variant": "alpha",
+   "maxHp": 4860,
+   "speed": 54,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -7,
+    "y": -27,
+    "r": 20
+   },
+   "defense": 24,
+   "parts": [
+    {
+     "id": "scythes",
+     "name": "Reaper Scythes",
+     "maxHp": 442,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "reap"
+     ],
+     "rewardTableId": "rr_scythes_break",
+     "region": {
+      "x": 62,
+      "y": -60,
+      "r": 22
+     }
+    },
+    {
+     "id": "railspine",
+     "name": "Rail Spine",
+     "maxHp": 494,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "railshot"
+     ],
+     "rewardTableId": "rr_railspine_break",
+     "region": {
+      "x": -7,
+      "y": -48,
+      "r": 24
+     }
+    },
+    {
+     "id": "wheels",
+     "name": "Drive Wheels",
+     "maxHp": 416,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "derail"
+     ],
+     "rewardTableId": "rr_wheels_break",
+     "region": {
+      "x": -6,
+      "y": -12,
+      "r": 24
+     },
+     "toppleMs": 2400
+    },
+    {
+     "id": "lamp",
+     "name": "Headlamp",
+     "maxHp": 286,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "sparkline"
+     ],
+     "rewardTableId": "rr_lamp_break",
+     "region": {
+      "x": 58,
+      "y": -38,
+      "r": 8
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "reactor",
+     "name": "Rail Reactor",
+     "exposedBy": "railspine",
+     "zoneMult": 1.5,
+     "region": {
+      "x": -7,
+      "y": -40,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.6,
+    0.3
+   ],
+   "tier": 6,
+   "classification": "large",
+   "footprint": {
+    "w": 80,
+    "h": 20
+   },
+   "keepDistance": 60,
+   "partsTip": "Scythes at the head, a headlamp under them, a rail spine down its back and drive wheels below. The spine hides its rail reactor.",
+   "enrageText": "Its rail spine screams. Longer charges, faster shots.",
+   "moves": {
+    "reap": {
+     "id": "reap",
+     "name": "Reap",
+     "damage": 24,
+     "telegraphMs": 650,
+     "activeMs": 220,
+     "recoverMs": 650
+    },
+    "railshot": {
+     "id": "railshot",
+     "name": "Rail Shot",
+     "damage": 34,
+     "telegraphMs": 1000,
+     "activeMs": 300,
+     "recoverMs": 900
+    },
+    "derail": {
+     "id": "derail",
+     "name": "Derail",
+     "damage": 30,
+     "telegraphMs": 950,
+     "activeMs": 800,
+     "recoverMs": 1000
+    },
+    "sparkline": {
+     "id": "sparkline",
+     "name": "Spark Line",
+     "damage": 18,
+     "telegraphMs": 800,
+     "activeMs": 700,
+     "recoverMs": 700
+    },
+    "brake": {
+     "id": "brake",
+     "name": "Steam Brake",
+     "damage": 22,
+     "telegraphMs": 750,
+     "activeMs": 250,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 1.9,
+   "kit": {
+    "art": "rr",
+    "origin": [
+     91,
+     54
+    ],
+    "muzzle": [
+     40,
+     -54
+    ],
+    "warnY": -80,
+    "blood": "#7ff8ea",
+    "parts": {
+     "scythes": {
+      "at": [
+       62.5,
+       -59.5
+      ],
+      "back": false
+     },
+     "railspine": {
+      "at": [
+       -7.0,
+       -48.0
+      ],
+      "back": false
+     },
+     "wheels": {
+      "at": [
+       -6.0,
+       -12.0
+      ],
+      "back": false
+     },
+     "lamp": {
+      "at": [
+       58.0,
+       -38.0
+      ],
+      "back": false
+     }
+    },
+    "moves": {
+     "reap": {
+      "kind": "wedge",
+      "r": 76,
+      "half": 0.75,
+      "lunge": 60,
+      "max": 85,
+      "w": 4,
+      "part": "scythes"
+     },
+     "railshot": {
+      "kind": "beam",
+      "len": 420,
+      "width": 10,
+      "track": 0.8,
+      "min": 120,
+      "max": 440,
+      "w": 3,
+      "cd": 3000,
+      "part": "railspine",
+      "color": "#7ff8ea"
+     },
+     "derail": {
+      "kind": "charge",
+      "len": 280,
+      "width": 22,
+      "daze": true,
+      "min": 110,
+      "max": 320,
+      "w": 3,
+      "cd": 5000,
+      "part": "wheels",
+      "dust": "#7a8090"
+     },
+     "sparkline": {
+      "kind": "trail",
+      "len": 260,
+      "n": 7,
+      "r": 18,
+      "min": 80,
+      "max": 300,
+      "w": 2,
+      "part": "lamp",
+      "color": "#7ff8ea"
+     },
+     "brake": {
+      "kind": "ring",
+      "r": 80,
+      "max": 80,
+      "w": 2,
+      "jump": false
+     }
+    },
+    "reveal": 120
+   },
+   "baseId": "railreaper",
+   "look": {
+    "tint": 16767120,
+    "aura": "#ffb03b"
+   },
+   "variantNotes": [
+    "The Alpha Railreaper runs the whole line. Its spark line and rail shot hit harder.",
+    "Every move hits harder and winds up faster."
+   ],
+   "variantPower": {
+    "damage": 1.15,
+    "tele": 0.9
+   },
+   "addedBy": "ch3_6",
+   "kitBoost": {
+    "n": 1
+   }
+  },
+  "mawdrone_alpha": {
+   "id": "mawdrone_alpha",
+   "elements": {
+    "arc": 1.5,
+    "thermal": 1.0
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Alpha Mawdrone",
+   "faction": "Synthera",
+   "variant": "alpha",
+   "maxHp": 3650,
+   "speed": 67,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": 0,
+    "y": -41,
+    "r": 20
+   },
+   "defense": 16,
+   "parts": [
+    {
+     "id": "maw",
+     "name": "Grinder Maw",
+     "maxHp": 338,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "bite"
+     ],
+     "rewardTableId": "md_maw_break",
+     "region": {
+      "x": 22,
+      "y": -38,
+      "r": 10
+     }
+    },
+    {
+     "id": "eyes",
+     "name": "Sensor Array",
+     "maxHp": 286,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "spray"
+     ],
+     "rewardTableId": "md_eyes_break",
+     "region": {
+      "x": 7,
+      "y": -57,
+      "r": 12
+     }
+    },
+    {
+     "id": "rotors",
+     "name": "Rotor Discs",
+     "maxHp": 364,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "dive"
+     ],
+     "rewardTableId": "md_rotors_break",
+     "region": {
+      "x": -3,
+      "y": -59,
+      "r": 24
+     },
+     "breakSlow": 0.8
+    },
+    {
+     "id": "pods",
+     "name": "Drone Pods",
+     "maxHp": 390,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "swarm"
+     ],
+     "rewardTableId": "md_pods_break",
+     "region": {
+      "x": -4,
+      "y": -11,
+      "r": 13
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "core",
+     "name": "Hive Core",
+     "exposedBy": "pods",
+     "zoneMult": 1.5,
+     "region": {
+      "x": -2,
+      "y": -23,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.4
+   ],
+   "tier": 5,
+   "classification": "medium",
+   "footprint": {
+    "w": 40,
+    "h": 16
+   },
+   "keepDistance": 70,
+   "partsTip": "A grinder maw at the front, sensor eyes on top, rotor discs on its sides and drone pods hanging below. The pods hide its hive core.",
+   "enrageText": "Its pods split open. More drones, more acid.",
+   "moves": {
+    "bite": {
+     "id": "bite",
+     "name": "Grinder Bite",
+     "damage": 20,
+     "telegraphMs": 550,
+     "activeMs": 200,
+     "recoverMs": 600
+    },
+    "swarm": {
+     "id": "swarm",
+     "name": "Drone Swarm",
+     "damage": 10,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 900
+    },
+    "dive": {
+     "id": "dive",
+     "name": "Strafing Dive",
+     "damage": 24,
+     "telegraphMs": 800,
+     "activeMs": 650,
+     "recoverMs": 800
+    },
+    "spray": {
+     "id": "spray",
+     "name": "Acid Spray",
+     "damage": 12,
+     "telegraphMs": 750,
+     "activeMs": 200,
+     "recoverMs": 700
+    }
+   },
+   "sizeScale": 2.07,
+   "kit": {
+    "art": "md",
+    "origin": [
+     30,
+     70
+    ],
+    "muzzle": [
+     24,
+     -40
+    ],
+    "warnY": -90,
+    "blood": "#9dff5c",
+    "parts": {
+     "maw": {
+      "at": [
+       22.0,
+       -38.0
+      ],
+      "back": false
+     },
+     "eyes": {
+      "at": [
+       7.0,
+       -57.0
+      ],
+      "back": false
+     },
+     "rotors": {
+      "at": [
+       -3.0,
+       -59.0
+      ],
+      "back": true
+     },
+     "pods": {
+      "at": [
+       -4.0,
+       -11.0
+      ],
+      "back": false
+     }
+    },
+    "moves": {
+     "bite": {
+      "kind": "wedge",
+      "r": 60,
+      "half": 0.6,
+      "lunge": 80,
+      "max": 70,
+      "w": 4,
+      "part": "maw"
+     },
+     "swarm": {
+      "kind": "homing",
+      "n": 3,
+      "nRage": 2,
+      "speed": 85,
+      "turn": 1.8,
+      "life": 4200,
+      "r": 8,
+      "min": 60,
+      "max": 320,
+      "w": 3,
+      "cd": 4500,
+      "part": "pods",
+      "color": "#9dff5c"
+     },
+     "dive": {
+      "kind": "charge",
+      "len": 240,
+      "width": 18,
+      "min": 100,
+      "max": 300,
+      "w": 3,
+      "cd": 4000,
+      "part": "rotors",
+      "dust": "#3e4650"
+     },
+     "spray": {
+      "kind": "marks",
+      "n": 3,
+      "nRage": 2,
+      "r": 20,
+      "status": [
+       "corrode",
+       5000
+      ],
+      "min": 80,
+      "max": 260,
+      "w": 3,
+      "part": "eyes",
+      "color": "#9dff5c"
+     }
+    },
+    "reveal": 120,
+    "hover": 18
+   },
+   "baseId": "mawdrone",
+   "look": {
+    "tint": 16767120,
+    "aura": "#ffb03b"
+   },
+   "variantNotes": [
+    "An Alpha Mawdrone launches one more drone in every swarm.",
+    "Every move hits harder and winds up faster."
+   ],
+   "variantPower": {
+    "damage": 1.15,
+    "tele": 0.9
+   },
+   "addedBy": "ch3_6",
+   "kitBoost": {
+    "n": 1
+   }
+  },
+  "neurotyrant_alpha": {
+   "id": "neurotyrant_alpha",
+   "elements": {
+    "arc": 1.5,
+    "thermal": 0.75
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Alpha Neurotyrant",
+   "faction": "Veilborn",
+   "variant": "alpha",
+   "maxHp": 5130,
+   "speed": 58,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -1,
+    "y": -37,
+    "r": 24
+   },
+   "defense": 20,
+   "parts": [
+    {
+     "id": "lobes",
+     "name": "Psionic Lobes",
+     "maxHp": 468,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "psiwave"
+     ],
+     "rewardTableId": "nt_lobes_break",
+     "region": {
+      "x": 0,
+      "y": -65,
+      "r": 24
+     }
+    },
+    {
+     "id": "eye",
+     "name": "Mind Eye",
+     "maxHp": 338,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "mindlance"
+     ],
+     "rewardTableId": "nt_eye_break",
+     "region": {
+      "x": 24,
+      "y": -46,
+      "r": 8
+     }
+    },
+    {
+     "id": "tendrils",
+     "name": "Tendrils",
+     "maxHp": 390,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "lash"
+     ],
+     "rewardTableId": "nt_tendrils_sever",
+     "region": {
+      "x": 28,
+      "y": -19,
+      "r": 20
+     }
+    },
+    {
+     "id": "spine",
+     "name": "Neural Spine",
+     "maxHp": 364,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "psiorbs"
+     ],
+     "rewardTableId": "nt_spine_break",
+     "region": {
+      "x": -38,
+      "y": -52,
+      "r": 16
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "knot",
+     "name": "Synapse Knot",
+     "exposedBy": "lobes",
+     "zoneMult": 1.6,
+     "region": {
+      "x": 0,
+      "y": -54,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.5
+   ],
+   "tier": 6,
+   "classification": "large",
+   "footprint": {
+    "w": 46,
+    "h": 16
+   },
+   "keepDistance": 70,
+   "partsTip": "Psionic lobes on top, one mind eye in front, tendrils hanging below and a neural spine behind. The lobes hide its synapse knot.",
+   "enrageText": "Its lobes flare. Psi orbs multiply.",
+   "moves": {
+    "lash": {
+     "id": "lash",
+     "name": "Tendril Lash",
+     "damage": 22,
+     "telegraphMs": 600,
+     "activeMs": 220,
+     "recoverMs": 650
+    },
+    "mindlance": {
+     "id": "mindlance",
+     "name": "Mind Lance",
+     "damage": 26,
+     "telegraphMs": 900,
+     "activeMs": 300,
+     "recoverMs": 800
+    },
+    "psiorbs": {
+     "id": "psiorbs",
+     "name": "Psi Orbs",
+     "damage": 14,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 800
+    },
+    "psiwave": {
+     "id": "psiwave",
+     "name": "Psi Wave",
+     "damage": 22,
+     "telegraphMs": 950,
+     "activeMs": 700,
+     "recoverMs": 850
+    },
+    "shift": {
+     "id": "shift",
+     "name": "Mind Shift",
+     "damage": 24,
+     "telegraphMs": 700,
+     "activeMs": 220,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 1.79,
+   "kit": {
+    "art": "nt",
+    "origin": [
+     30,
+     70
+    ],
+    "muzzle": [
+     28,
+     -46
+    ],
+    "warnY": -96,
+    "blood": "#ff4fd8",
+    "parts": {
+     "lobes": {
+      "at": [
+       0.0,
+       -65.0
+      ],
+      "back": false
+     },
+     "eye": {
+      "at": [
+       24.0,
+       -46.0
+      ],
+      "back": false
+     },
+     "tendrils": {
+      "at": [
+       28.0,
+       -19.0
+      ],
+      "back": false
+     },
+     "spine": {
+      "at": [
+       -38.0,
+       -52.0
+      ],
+      "back": true
+     }
+    },
+    "moves": {
+     "lash": {
+      "kind": "wedge",
+      "r": 66,
+      "half": 0.75,
+      "lunge": 50,
+      "max": 75,
+      "w": 4,
+      "part": "tendrils"
+     },
+     "mindlance": {
+      "kind": "beam",
+      "len": 320,
+      "width": 12,
+      "status": [
+       "stun",
+       1100
+      ],
+      "min": 90,
+      "max": 340,
+      "w": 3,
+      "cd": 3000,
+      "part": "eye",
+      "color": "#ff4fd8"
+     },
+     "psiorbs": {
+      "kind": "homing",
+      "n": 3,
+      "nRage": 2,
+      "speed": 80,
+      "turn": 1.5,
+      "life": 4500,
+      "min": 60,
+      "max": 340,
+      "w": 3,
+      "cd": 4500,
+      "part": "spine",
+      "color": "#bff8ff"
+     },
+     "psiwave": {
+      "kind": "nova",
+      "r": 170,
+      "band": 16,
+      "status": [
+       "stun",
+       700
+      ],
+      "max": 140,
+      "w": 2,
+      "cd": 6000,
+      "part": "lobes"
+     },
+     "shift": {
+      "kind": "blink",
+      "dist": 48,
+      "r": 66,
+      "half": 0.9,
+      "min": 100,
+      "max": 320,
+      "w": 2,
+      "cd": 4000
+     }
+    },
+    "reveal": 120,
+    "hover": 12
+   },
+   "baseId": "neurotyrant",
+   "look": {
+    "tint": 16767120,
+    "aura": "#ffb03b"
+   },
+   "variantNotes": [
+    "The Alpha Neurotyrant fires one more psi orb in every volley.",
+    "Every move hits harder and winds up faster."
+   ],
+   "variantPower": {
+    "damage": 1.15,
+    "tele": 0.9
+   },
+   "addedBy": "ch3_6",
+   "kitBoost": {
+    "n": 1
+   }
+  },
+  "sporemother_mutated": {
+   "id": "sporemother_mutated",
+   "elements": {
+    "arc": 1.5,
+    "thermal": 0.25
+   },
+   "captureTraps": [
+    "gravity_snare"
+   ],
+   "species": "Mutated Sporemother",
+   "faction": "Veilborn",
+   "variant": "mutated",
+   "maxHp": 2250,
+   "speed": 39,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": 0,
+    "y": -28,
+    "r": 24
+   },
+   "defense": 12,
+   "parts": [
+    {
+     "id": "crown",
+     "name": "Spore Crown",
+     "maxHp": 260,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "burst"
+     ],
+     "rewardTableId": "sm_crown_break",
+     "region": {
+      "x": 4,
+      "y": -54,
+      "r": 13
+     }
+    },
+    {
+     "id": "pods",
+     "name": "Brood Pods",
+     "maxHp": 234,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.1,
+     "onBreakDisableMoves": [
+      "mines"
+     ],
+     "rewardTableId": "sm_pods_break",
+     "region": {
+      "x": -22,
+      "y": -30,
+      "r": 12
+     }
+    },
+    {
+     "id": "tendrils",
+     "name": "Feeding Tendrils",
+     "maxHp": 286,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "sweep"
+     ],
+     "rewardTableId": "sm_tendrils_sever",
+     "region": {
+      "x": 30,
+      "y": -14,
+      "r": 12
+     }
+    },
+    {
+     "id": "veil",
+     "name": "Veil Membrane",
+     "maxHp": 312,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [
+      "veilStep"
+     ],
+     "rewardTableId": "sm_veil_break",
+     "region": {
+      "x": -4,
+      "y": -12,
+      "r": 13
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "heart",
+     "name": "Mycelial Heart",
+     "exposedBy": "veil",
+     "zoneMult": 1.5,
+     "region": {
+      "x": -2,
+      "y": -20,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.55,
+    0.25
+   ],
+   "tier": 4,
+   "classification": "large",
+   "footprint": {
+    "w": 52,
+    "h": 16
+   },
+   "keepDistance": 70,
+   "partsTip": "Spore crown on top, brood pods on its flank, tendrils in front, veil membrane below. The veil hides its heart.",
+   "enrageText": "The nursery exhales. Clouds spread faster.",
+   "moves": {
+    "bite": {
+     "id": "bite",
+     "name": "Cap Bite",
+     "damage": 14,
+     "telegraphMs": 500,
+     "activeMs": 160,
+     "recoverMs": 500
+    },
+    "sweep": {
+     "id": "sweep",
+     "name": "Tendril Sweep",
+     "damage": 16,
+     "telegraphMs": 700,
+     "activeMs": 220,
+     "recoverMs": 650
+    },
+    "roots": {
+     "id": "roots",
+     "name": "Root Spears",
+     "damage": 18,
+     "telegraphMs": 900,
+     "activeMs": 360,
+     "recoverMs": 700
+    },
+    "burst": {
+     "id": "burst",
+     "name": "Spore Burst",
+     "damage": 14,
+     "telegraphMs": 1000,
+     "activeMs": 300,
+     "recoverMs": 800
+    },
+    "mines": {
+     "id": "mines",
+     "name": "Spore Mines",
+     "damage": 9,
+     "telegraphMs": 700,
+     "activeMs": 200,
+     "recoverMs": 600
+    },
+    "veilStep": {
+     "id": "veilStep",
+     "name": "Veil Step",
+     "damage": 0,
+     "telegraphMs": 600,
+     "activeMs": 400,
+     "recoverMs": 300
+    }
+   },
+   "sizeScale": 1.9,
+   "baseId": "sporemother",
+   "look": {
+    "tint": 16748656,
+    "aura": "#ff5a3a"
+   },
+   "variantNotes": [
+    "Mutated: its spores smoulder. Its direct hits set you burning; roll to put it out.",
+    "Heat barely hurts it now. Arc hurts more."
+   ],
+   "variantPower": {
+    "damage": 1.1,
+    "tele": 0.95
+   },
+   "addedBy": "ch3_6",
+   "onHitStatus": [
+    "burn",
+    3000
+   ]
+  },
+  "ashcrawler_mutated": {
+   "id": "ashcrawler_mutated",
+   "elements": {
+    "arc": 1.5,
+    "thermal": 0.25
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Mutated Ashcrawler",
+   "faction": "Veilborn",
+   "variant": "mutated",
+   "maxHp": 1810,
+   "speed": 67,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -2,
+    "y": -14,
+    "r": 18
+   },
+   "defense": 12,
+   "parts": [
+    {
+     "id": "glands",
+     "name": "Cinder Glands",
+     "maxHp": 234,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "spit"
+     ],
+     "rewardTableId": "ac_glands_break",
+     "region": {
+      "x": 20,
+      "y": -12,
+      "r": 9
+     }
+    },
+    {
+     "id": "vents",
+     "name": "Ash Vents",
+     "maxHp": 260,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1,
+     "onBreakDisableMoves": [
+      "veil"
+     ],
+     "rewardTableId": "ac_vents_break",
+     "region": {
+      "x": -6,
+      "y": -26,
+      "r": 11
+     }
+    },
+    {
+     "id": "tail",
+     "name": "Slag Tail",
+     "maxHp": 247,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 0.8,
+     "onBreakDisableMoves": [
+      "lash"
+     ],
+     "rewardTableId": "ac_tail_sever",
+     "region": {
+      "x": -30,
+      "y": -10,
+      "r": 10
+     }
+    },
+    {
+     "id": "claws",
+     "name": "Ember Claws",
+     "maxHp": 221,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "claw"
+     ],
+     "rewardTableId": "ac_claws_break",
+     "region": {
+      "x": 26,
+      "y": -4,
+      "r": 8
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "ember",
+     "name": "Ember Heart",
+     "exposedBy": "vents",
+     "zoneMult": 1.5,
+     "region": {
+      "x": -4,
+      "y": -18,
+      "r": 8
+     }
+    }
+   ],
+   "retreatAt": [
+    0.4
+   ],
+   "tier": 4,
+   "classification": "medium",
+   "footprint": {
+    "w": 44,
+    "h": 14
+   },
+   "keepDistance": 70,
+   "partsTip": "Cinder glands at its throat, ash vents along its back, a slag tail behind. Break the vents to stop it vanishing and bare its ember heart. If you catch fire, roll.",
+   "enrageText": "It glows white-hot. Its trail burns longer.",
+   "moves": {
+    "claw": {
+     "id": "claw",
+     "name": "Ember Claw",
+     "damage": 13,
+     "telegraphMs": 520,
+     "activeMs": 160,
+     "recoverMs": 480
+    },
+    "spit": {
+     "id": "spit",
+     "name": "Cinder Spit",
+     "damage": 11,
+     "telegraphMs": 650,
+     "activeMs": 200,
+     "recoverMs": 550
+    },
+    "dash": {
+     "id": "dash",
+     "name": "Ember Dash",
+     "damage": 16,
+     "telegraphMs": 700,
+     "activeMs": 450,
+     "recoverMs": 650
+    },
+    "veil": {
+     "id": "veil",
+     "name": "Ash Veil",
+     "damage": 0,
+     "telegraphMs": 500,
+     "activeMs": 600,
+     "recoverMs": 250
+    },
+    "lash": {
+     "id": "lash",
+     "name": "Slag Lash",
+     "damage": 15,
+     "telegraphMs": 600,
+     "activeMs": 220,
+     "recoverMs": 600
+    }
+   },
+   "sizeScale": 3.2,
+   "baseId": "ashcrawler",
+   "look": {
+    "tint": 10354589,
+    "aura": "#9dff5c"
+   },
+   "variantNotes": [
+    "Mutated: its ash is caustic. Its direct hits corrode you (its ember trail does not).",
+    "Arc hurts it more; heat barely."
+   ],
+   "variantPower": {
+    "damage": 1.1,
+    "tele": 0.95
+   },
+   "addedBy": "ch3_6",
+   "onHitStatus": [
+    "corrode",
+    4000
+   ]
+  },
+  "voidmanta_mutated": {
+   "id": "voidmanta_mutated",
+   "elements": {
+    "arc": 1.5,
+    "thermal": 0.75
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Mutated Voidmanta",
+   "faction": "Veilborn",
+   "variant": "mutated",
+   "maxHp": 4120,
+   "speed": 60,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": 7,
+    "y": -39,
+    "r": 18
+   },
+   "defense": 18,
+   "parts": [
+    {
+     "id": "wings",
+     "name": "Gravity Wings",
+     "maxHp": 442,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "glide"
+     ],
+     "rewardTableId": "vm_wings_break",
+     "region": {
+      "x": 0,
+      "y": -40,
+      "r": 24
+     }
+    },
+    {
+     "id": "tail",
+     "name": "Void Tail",
+     "maxHp": 338,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "lash"
+     ],
+     "rewardTableId": "vm_tail_sever",
+     "region": {
+      "x": -58,
+      "y": -37,
+      "r": 24
+     }
+    },
+    {
+     "id": "gland",
+     "name": "Gravity Gland",
+     "maxHp": 390,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "well"
+     ],
+     "rewardTableId": "vm_gland_break",
+     "region": {
+      "x": 8,
+      "y": -26,
+      "r": 8
+     }
+    },
+    {
+     "id": "crest",
+     "name": "Void Crest",
+     "maxHp": 312,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.2,
+     "onBreakDisableMoves": [
+      "voidrain"
+     ],
+     "rewardTableId": "vm_crest_break",
+     "region": {
+      "x": 11,
+      "y": -55,
+      "r": 9
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "heart",
+     "name": "Null Heart",
+     "exposedBy": "gland",
+     "zoneMult": 1.6,
+     "region": {
+      "x": 8,
+      "y": -31,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.5
+   ],
+   "tier": 6,
+   "classification": "large",
+   "footprint": {
+    "w": 60,
+    "h": 18
+   },
+   "keepDistance": 60,
+   "partsTip": "Wide gravity wings, a long tail, a crest on top and a glowing gland underneath. The gland hides its null heart.",
+   "enrageText": "Gravity bends round it. Stronger wells and heavier rain.",
+   "moves": {
+    "lash": {
+     "id": "lash",
+     "name": "Tail Lash",
+     "damage": 20,
+     "telegraphMs": 650,
+     "activeMs": 240,
+     "recoverMs": 700
+    },
+    "glide": {
+     "id": "glide",
+     "name": "Void Glide",
+     "damage": 26,
+     "telegraphMs": 850,
+     "activeMs": 700,
+     "recoverMs": 800
+    },
+    "well": {
+     "id": "well",
+     "name": "Gravity Well",
+     "damage": 28,
+     "telegraphMs": 950,
+     "activeMs": 1500,
+     "recoverMs": 900
+    },
+    "voidrain": {
+     "id": "voidrain",
+     "name": "Void Rain",
+     "damage": 14,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 700
+    },
+    "wave": {
+     "id": "wave",
+     "name": "Gravity Wave",
+     "damage": 20,
+     "telegraphMs": 900,
+     "activeMs": 700,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 2.2,
+   "kit": {
+    "art": "vm",
+    "origin": [
+     22,
+     64
+    ],
+    "muzzle": [
+     34,
+     -36
+    ],
+    "warnY": -84,
+    "blood": "#bff8ff",
+    "parts": {
+     "wings": {
+      "at": [
+       0.0,
+       -40.0
+      ],
+      "back": true
+     },
+     "tail": {
+      "at": [
+       -57.5,
+       -37.0
+      ],
+      "back": true
+     },
+     "gland": {
+      "at": [
+       8.0,
+       -26.0
+      ],
+      "back": false
+     },
+     "crest": {
+      "at": [
+       11.0,
+       -55.0
+      ],
+      "back": false
+     }
+    },
+    "moves": {
+     "lash": {
+      "kind": "ring",
+      "r": 80,
+      "max": 85,
+      "w": 3,
+      "part": "tail",
+      "jump": false
+     },
+     "glide": {
+      "kind": "charge",
+      "len": 260,
+      "width": 24,
+      "min": 100,
+      "max": 300,
+      "w": 3,
+      "cd": 4000,
+      "part": "wings",
+      "dust": "#6a5ab0"
+     },
+     "well": {
+      "kind": "pull",
+      "reach": 230,
+      "pull": 85,
+      "hit": 70,
+      "min": 50,
+      "max": 240,
+      "w": 3,
+      "cd": 5500,
+      "part": "gland"
+     },
+     "voidrain": {
+      "kind": "marks",
+      "n": 4,
+      "nRage": 2,
+      "r": 22,
+      "spread": [
+       30,
+       100
+      ],
+      "min": 80,
+      "max": 300,
+      "w": 3,
+      "part": "crest",
+      "color": "#b06aff"
+     },
+     "wave": {
+      "kind": "nova",
+      "r": 170,
+      "band": 18,
+      "max": 140,
+      "w": 2,
+      "cd": 6000
+     }
+    },
+    "reveal": 120,
+    "hover": 20
+   },
+   "baseId": "voidmanta",
+   "look": {
+    "tint": 16748799,
+    "aura": "#ff4fd8"
+   },
+   "variantNotes": [
+    "Mutated: its gravity is wrong. Its direct hits stun you for a moment.",
+    "Arc hurts it more now; heat less."
+   ],
+   "variantPower": {
+    "damage": 1.1,
+    "tele": 0.95
+   },
+   "addedBy": "ch3_6",
+   "onHitStatus": [
+    "stun",
+    700
+   ]
+  },
+  "neurotyrant_mutated": {
+   "id": "neurotyrant_mutated",
+   "elements": {
+    "arc": 0.75,
+    "thermal": 1.5
+   },
+   "captureTraps": [
+    "shock_trap"
+   ],
+   "species": "Mutated Neurotyrant",
+   "faction": "Veilborn",
+   "variant": "mutated",
+   "maxHp": 4750,
+   "speed": 58,
+   "phaseTwoAt": 0.5,
+   "bodyRegion": {
+    "x": -1,
+    "y": -37,
+    "r": 24
+   },
+   "defense": 20,
+   "parts": [
+    {
+     "id": "lobes",
+     "name": "Psionic Lobes",
+     "maxHp": 468,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "psiwave"
+     ],
+     "rewardTableId": "nt_lobes_break",
+     "region": {
+      "x": 0,
+      "y": -65,
+      "r": 24
+     }
+    },
+    {
+     "id": "eye",
+     "name": "Mind Eye",
+     "maxHp": 338,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.3,
+     "onBreakDisableMoves": [
+      "mindlance"
+     ],
+     "rewardTableId": "nt_eye_break",
+     "region": {
+      "x": 24,
+      "y": -46,
+      "r": 8
+     }
+    },
+    {
+     "id": "tendrils",
+     "name": "Tendrils",
+     "maxHp": 390,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "lash"
+     ],
+     "rewardTableId": "nt_tendrils_sever",
+     "region": {
+      "x": 28,
+      "y": -19,
+      "r": 20
+     }
+    },
+    {
+     "id": "spine",
+     "name": "Neural Spine",
+     "maxHp": 364,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "psiorbs"
+     ],
+     "rewardTableId": "nt_spine_break",
+     "region": {
+      "x": -38,
+      "y": -52,
+      "r": 16
+     }
+    }
+   ],
+   "weakZones": [
+    {
+     "id": "knot",
+     "name": "Synapse Knot",
+     "exposedBy": "lobes",
+     "zoneMult": 1.6,
+     "region": {
+      "x": 0,
+      "y": -54,
+      "r": 10
+     }
+    }
+   ],
+   "retreatAt": [
+    0.5
+   ],
+   "tier": 6,
+   "classification": "large",
+   "footprint": {
+    "w": 46,
+    "h": 16
+   },
+   "keepDistance": 70,
+   "partsTip": "Psionic lobes on top, one mind eye in front, tendrils hanging below and a neural spine behind. The lobes hide its synapse knot.",
+   "enrageText": "Its lobes flare. Psi orbs multiply.",
+   "moves": {
+    "lash": {
+     "id": "lash",
+     "name": "Tendril Lash",
+     "damage": 22,
+     "telegraphMs": 600,
+     "activeMs": 220,
+     "recoverMs": 650
+    },
+    "mindlance": {
+     "id": "mindlance",
+     "name": "Mind Lance",
+     "damage": 26,
+     "telegraphMs": 900,
+     "activeMs": 300,
+     "recoverMs": 800
+    },
+    "psiorbs": {
+     "id": "psiorbs",
+     "name": "Psi Orbs",
+     "damage": 14,
+     "telegraphMs": 800,
+     "activeMs": 200,
+     "recoverMs": 800
+    },
+    "psiwave": {
+     "id": "psiwave",
+     "name": "Psi Wave",
+     "damage": 22,
+     "telegraphMs": 950,
+     "activeMs": 700,
+     "recoverMs": 850
+    },
+    "shift": {
+     "id": "shift",
+     "name": "Mind Shift",
+     "damage": 24,
+     "telegraphMs": 700,
+     "activeMs": 220,
+     "recoverMs": 800
+    }
+   },
+   "sizeScale": 1.6,
+   "kit": {
+    "art": "nt",
+    "origin": [
+     30,
+     70
+    ],
+    "muzzle": [
+     28,
+     -46
+    ],
+    "warnY": -96,
+    "blood": "#ff4fd8",
+    "parts": {
+     "lobes": {
+      "at": [
+       0.0,
+       -65.0
+      ],
+      "back": false
+     },
+     "eye": {
+      "at": [
+       24.0,
+       -46.0
+      ],
+      "back": false
+     },
+     "tendrils": {
+      "at": [
+       28.0,
+       -19.0
+      ],
+      "back": false
+     },
+     "spine": {
+      "at": [
+       -38.0,
+       -52.0
+      ],
+      "back": true
+     }
+    },
+    "moves": {
+     "lash": {
+      "kind": "wedge",
+      "r": 66,
+      "half": 0.75,
+      "lunge": 50,
+      "max": 75,
+      "w": 4,
+      "part": "tendrils"
+     },
+     "mindlance": {
+      "kind": "beam",
+      "len": 320,
+      "width": 12,
+      "status": [
+       "stun",
+       1100
+      ],
+      "min": 90,
+      "max": 340,
+      "w": 3,
+      "cd": 3000,
+      "part": "eye",
+      "color": "#ff4fd8"
+     },
+     "psiorbs": {
+      "kind": "homing",
+      "n": 3,
+      "nRage": 2,
+      "speed": 80,
+      "turn": 1.5,
+      "life": 4500,
+      "min": 60,
+      "max": 340,
+      "w": 3,
+      "cd": 4500,
+      "part": "spine",
+      "color": "#bff8ff"
+     },
+     "psiwave": {
+      "kind": "nova",
+      "r": 170,
+      "band": 16,
+      "status": [
+       "stun",
+       700
+      ],
+      "max": 140,
+      "w": 2,
+      "cd": 6000,
+      "part": "lobes"
+     },
+     "shift": {
+      "kind": "blink",
+      "dist": 48,
+      "r": 66,
+      "half": 0.9,
+      "min": 100,
+      "max": 320,
+      "w": 2,
+      "cd": 4000
+     }
+    },
+    "reveal": 120,
+    "hover": 12
+   },
+   "baseId": "neurotyrant",
+   "look": {
+    "tint": 10354589,
+    "aura": "#9dff5c"
+   },
+   "variantNotes": [
+    "Mutated: its thoughts rot. Its direct hits spore you, slowing your stamina.",
+    "Heat hurts it more now; arc less."
+   ],
+   "variantPower": {
+    "damage": 1.1,
+    "tele": 0.95
+   },
+   "addedBy": "ch3_6",
+   "onHitStatus": [
+    "spore",
+    5000
+   ]
   }
  }
 }

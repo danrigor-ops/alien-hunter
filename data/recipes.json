@@ -525,6 +525,288 @@
    },
    "credits": 20,
    "source": "HX-017"
+  },
+  {
+   "id": "lodestone_lance",
+   "outputItemId": "lodestone_lance",
+   "outputQty": 1,
+   "materials": {
+    "guild_lance": 1,
+    "lodestone": 3,
+    "shovel_claw": 2,
+    "slag_plate": 2,
+    "magnet_coil": 1
+   },
+   "credits": 4600,
+   "source": "Gravemolt hunts"
+  },
+  {
+   "id": "lodestone_greaves",
+   "outputItemId": "lodestone_greaves",
+   "outputQty": 1,
+   "materials": {
+    "gravemolt_hide": 6,
+    "slag_plate": 2,
+    "slag_tail": 1
+   },
+   "credits": 2800,
+   "source": "Gravemolt hunts"
+  },
+  {
+   "id": "nullweave_caster",
+   "outputItemId": "nullweave_caster",
+   "outputQty": 1,
+   "materials": {
+    "brood_caster": 1,
+    "phase_thread": 3,
+    "scissor_blade": 2,
+    "null_eye": 2,
+    "veil_sac": 1
+   },
+   "credits": 5200,
+   "source": "Nullweaver hunts"
+  },
+  {
+   "id": "nullweave_hood",
+   "outputItemId": "nullweave_hood",
+   "outputQty": 1,
+   "materials": {
+    "null_silk": 5,
+    "veil_spinneret": 2,
+    "null_eye": 1
+   },
+   "credits": 2600,
+   "source": "Nullweaver hunts"
+  },
+  {
+   "id": "railreaper_cannon",
+   "outputItemId": "railreaper_cannon",
+   "outputQty": 1,
+   "materials": {
+    "cinder_rifle": 1,
+    "rail_coil": 3,
+    "reaper_scythe": 2,
+    "drive_gear": 2,
+    "rail_reactor": 1
+   },
+   "credits": 6000,
+   "source": "Railreaper hunts"
+  },
+  {
+   "id": "reaper_plate",
+   "outputItemId": "reaper_plate",
+   "outputQty": 1,
+   "materials": {
+    "rail_plating": 8,
+    "drive_gear": 2,
+    "reaper_scythe": 1
+   },
+   "credits": 3600,
+   "source": "Railreaper hunts"
+  },
+  {
+   "id": "swarm_razors",
+   "outputItemId": "swarm_razors",
+   "outputQty": 1,
+   "materials": {
+    "rift_razors": 1,
+    "grinder_fang": 3,
+    "drone_pod": 2,
+    "sensor_lens": 2,
+    "hive_core": 1
+   },
+   "credits": 5400,
+   "source": "Mawdrone hunts"
+  },
+  {
+   "id": "sensor_visor",
+   "outputItemId": "sensor_visor",
+   "outputQty": 1,
+   "materials": {
+    "drone_shell": 5,
+    "sensor_lens": 2,
+    "rotor_disc": 1
+   },
+   "credits": 2600,
+   "source": "Mawdrone hunts"
+  },
+  {
+   "id": "gravity_lance",
+   "outputItemId": "gravity_lance",
+   "outputQty": 1,
+   "materials": {
+    "lodestone_lance": 1,
+    "gravity_wing": 3,
+    "gravity_gland": 2,
+    "void_crest": 2,
+    "null_heart": 1
+   },
+   "credits": 6400,
+   "source": "Voidmanta hunts"
+  },
+  {
+   "id": "voidwing_mantle",
+   "outputItemId": "voidwing_mantle",
+   "outputQty": 1,
+   "materials": {
+    "void_membrane": 8,
+    "gravity_wing": 2,
+    "void_stinger": 1
+   },
+   "credits": 3400,
+   "source": "Voidmanta hunts"
+  },
+  {
+   "id": "sovereign_wyrmblade",
+   "outputItemId": "sovereign_wyrmblade",
+   "outputQty": 1,
+   "materials": {
+    "hex_phase_blade": 1,
+    "crown_horn": 5,
+    "plasma_jaw": 3,
+    "sovereign_cortex": 1,
+    "apex_catalyst": 1
+   },
+   "credits": 30000,
+   "source": "Crown Wyrm-9 hunts"
+  },
+  {
+   "id": "wyrmcrown_helm",
+   "outputItemId": "wyrmcrown_helm",
+   "outputQty": 1,
+   "materials": {
+    "wyrm_scale": 8,
+    "crown_horn": 2,
+    "plasma_jaw": 2
+   },
+   "credits": 9000,
+   "source": "Crown Wyrm-9 hunts"
+  },
+  {
+   "id": "mindlance_rifle",
+   "outputItemId": "mindlance_rifle",
+   "outputQty": 1,
+   "materials": {
+    "railreaper_cannon": 1,
+    "psi_lobe": 3,
+    "mind_eye": 2,
+    "neural_tendril": 2,
+    "synapse_knot": 1
+   },
+   "credits": 7200,
+   "source": "Neurotyrant hunts"
+  },
+  {
+   "id": "synapse_hood",
+   "outputItemId": "synapse_hood",
+   "outputQty": 1,
+   "materials": {
+    "neural_tissue": 6,
+    "neural_spine": 2,
+    "psi_lobe": 1
+   },
+   "credits": 3400,
+   "source": "Neurotyrant hunts"
+  },
+  {
+   "id": "colossus_breaker",
+   "outputItemId": "colossus_breaker",
+   "outputQty": 1,
+   "materials": {
+    "siegebreaker": 1,
+    "reactor_plate": 6,
+    "piston_core": 3,
+    "colossus_heart": 1,
+    "apex_catalyst": 1
+   },
+   "credits": 35000,
+   "source": "Synapse Colossus hunts"
+  },
+  {
+   "id": "colossus_carapace",
+   "outputItemId": "colossus_carapace",
+   "outputQty": 1,
+   "materials": {
+    "reactor_plate": 8,
+    "colossus_strut": 2,
+    "vent_grille": 2
+   },
+   "credits": 9500,
+   "source": "Synapse Colossus hunts"
+  },
+  {
+   "id": "primordial_talons",
+   "outputItemId": "primordial_talons",
+   "outputQty": 1,
+   "materials": {
+    "swarm_razors": 1,
+    "royal_talon": 6,
+    "hive_membrane": 4,
+    "primordial_heart": 1,
+    "apex_catalyst": 1
+   },
+   "credits": 38000,
+   "source": "Broodmother hunts"
+  },
+  {
+   "id": "broodqueen_greaves",
+   "outputItemId": "broodqueen_greaves",
+   "outputQty": 1,
+   "materials": {
+    "hive_membrane": 8,
+    "royal_talon": 2,
+    "brood_egg": 1
+   },
+   "credits": 9000,
+   "source": "Broodmother hunts"
+  },
+  {
+   "id": "alpha_lodestar_lance",
+   "outputItemId": "alpha_lodestar_lance",
+   "outputQty": 1,
+   "materials": {
+    "lodestone_lance": 1,
+    "alpha_gravemolt_heart": 1,
+    "alpha_ironmaw_heart": 1,
+    "lodestone": 3
+   },
+   "credits": 9000,
+   "source": "Alpha Gravemolt and Alpha Ironmaw hunts"
+  },
+  {
+   "id": "mutant_bloom_caster",
+   "outputItemId": "mutant_bloom_caster",
+   "outputQty": 1,
+   "materials": {
+    "nullweave_caster": 1,
+    "mutated_sporemother_gland": 1,
+    "mutated_ashcrawler_gland": 1,
+    "veil_spinneret": 3
+   },
+   "credits": 9000,
+   "source": "Mutated Sporemother and Mutated Ashcrawler hunts"
   }
+ ],
+ "CH3_6_RECIPES": [
+  "alpha_lodestar_lance",
+  "broodqueen_greaves",
+  "colossus_breaker",
+  "colossus_carapace",
+  "gravity_lance",
+  "lodestone_greaves",
+  "lodestone_lance",
+  "mindlance_rifle",
+  "mutant_bloom_caster",
+  "nullweave_caster",
+  "nullweave_hood",
+  "primordial_talons",
+  "railreaper_cannon",
+  "reaper_plate",
+  "sensor_visor",
+  "sovereign_wyrmblade",
+  "swarm_razors",
+  "synapse_hood",
+  "voidwing_mantle",
+  "wyrmcrown_helm"
  ]
 }

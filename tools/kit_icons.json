@@ -1,0 +1,354 @@
+{
+ "icons": {
+  "apex_catalyst": [
+   "organ",
+   "#ff4fd8"
+  ],
+  "gravemolt_hide": [
+   "hide",
+   "#c8ccd8"
+  ],
+  "lodestone": [
+   "shard",
+   "#c8ccd8"
+  ],
+  "shovel_claw": [
+   "claw",
+   "#c8ccd8"
+  ],
+  "slag_plate": [
+   "plate",
+   "#c8ccd8"
+  ],
+  "slag_tail": [
+   "coil",
+   "#c8ccd8"
+  ],
+  "magnet_coil": [
+   "organ",
+   "#c8ccd8"
+  ],
+  "living_lodestone": [
+   "gland",
+   "#3ff0ff"
+  ],
+  "null_silk": [
+   "hide",
+   "#bff8ff"
+  ],
+  "null_eye": [
+   "shard",
+   "#bff8ff"
+  ],
+  "scissor_blade": [
+   "claw",
+   "#bff8ff"
+  ],
+  "phase_thread": [
+   "plate",
+   "#bff8ff"
+  ],
+  "veil_spinneret": [
+   "coil",
+   "#bff8ff"
+  ],
+  "veil_sac": [
+   "organ",
+   "#bff8ff"
+  ],
+  "woven_specimen": [
+   "gland",
+   "#3ff0ff"
+  ],
+  "rail_plating": [
+   "hide",
+   "#7ff8ea"
+  ],
+  "reaper_scythe": [
+   "shard",
+   "#7ff8ea"
+  ],
+  "rail_coil": [
+   "claw",
+   "#7ff8ea"
+  ],
+  "drive_gear": [
+   "plate",
+   "#7ff8ea"
+  ],
+  "headlamp_lens": [
+   "coil",
+   "#7ff8ea"
+  ],
+  "rail_reactor": [
+   "organ",
+   "#7ff8ea"
+  ],
+  "live_rail_nerve": [
+   "gland",
+   "#3ff0ff"
+  ],
+  "drone_shell": [
+   "hide",
+   "#9dff5c"
+  ],
+  "grinder_fang": [
+   "shard",
+   "#9dff5c"
+  ],
+  "sensor_lens": [
+   "claw",
+   "#9dff5c"
+  ],
+  "rotor_disc": [
+   "plate",
+   "#9dff5c"
+  ],
+  "drone_pod": [
+   "coil",
+   "#9dff5c"
+  ],
+  "hive_core": [
+   "organ",
+   "#9dff5c"
+  ],
+  "live_drone_larva": [
+   "gland",
+   "#3ff0ff"
+  ],
+  "void_membrane": [
+   "hide",
+   "#bff8ff"
+  ],
+  "gravity_wing": [
+   "shard",
+   "#bff8ff"
+  ],
+  "void_stinger": [
+   "claw",
+   "#bff8ff"
+  ],
+  "gravity_gland": [
+   "plate",
+   "#bff8ff"
+  ],
+  "void_crest": [
+   "coil",
+   "#bff8ff"
+  ],
+  "null_heart": [
+   "organ",
+   "#bff8ff"
+  ],
+  "living_void_ink": [
+   "gland",
+   "#3ff0ff"
+  ],
+  "wyrm_scale": [
+   "hide",
+   "#ffb03b"
+  ],
+  "crown_horn": [
+   "shard",
+   "#ffb03b"
+  ],
+  "plasma_jaw": [
+   "claw",
+   "#ffb03b"
+  ],
+  "brood_fin": [
+   "plate",
+   "#ffb03b"
+  ],
+  "crown_tail": [
+   "coil",
+   "#ffb03b"
+  ],
+  "sovereign_cortex": [
+   "organ",
+   "#ffb03b"
+  ],
+  "royal_brood_sample": [
+   "gland",
+   "#3ff0ff"
+  ],
+  "neural_tissue": [
+   "hide",
+   "#ff4fd8"
+  ],
+  "psi_lobe": [
+   "shard",
+   "#ff4fd8"
+  ],
+  "mind_eye": [
+   "claw",
+   "#ff4fd8"
+  ],
+  "neural_tendril": [
+   "plate",
+   "#ff4fd8"
+  ],
+  "neural_spine": [
+   "coil",
+   "#ff4fd8"
+  ],
+  "synapse_knot": [
+   "organ",
+   "#ff4fd8"
+  ],
+  "bottled_thought": [
+   "gland",
+   "#3ff0ff"
+  ],
+  "reactor_plate": [
+   "hide",
+   "#9dff5c"
+  ],
+  "piston_core": [
+   "shard",
+   "#9dff5c"
+  ],
+  "vent_grille": [
+   "claw",
+   "#9dff5c"
+  ],
+  "spine_coil": [
+   "plate",
+   "#9dff5c"
+  ],
+  "colossus_strut": [
+   "coil",
+   "#9dff5c"
+  ],
+  "colossus_heart": [
+   "organ",
+   "#9dff5c"
+  ],
+  "live_reactor_cell": [
+   "gland",
+   "#3ff0ff"
+  ],
+  "hive_membrane": [
+   "hide",
+   "#ffb03b"
+  ],
+  "brood_egg": [
+   "shard",
+   "#ffb03b"
+  ],
+  "royal_mandible": [
+   "claw",
+   "#ffb03b"
+  ],
+  "hive_crown_shard": [
+   "plate",
+   "#ffb03b"
+  ],
+  "royal_talon": [
+   "coil",
+   "#ffb03b"
+  ],
+  "primordial_heart": [
+   "organ",
+   "#ffb03b"
+  ],
+  "primordial_larva": [
+   "gland",
+   "#3ff0ff"
+  ],
+  "alpha_voltshrike_heart": [
+   "organ",
+   "#ffb03b"
+  ],
+  "alpha_mirebelcher_heart": [
+   "organ",
+   "#ffb03b"
+  ],
+  "alpha_guttermaw_heart": [
+   "organ",
+   "#ffb03b"
+  ],
+  "alpha_ironmaw_heart": [
+   "organ",
+   "#ffb03b"
+  ],
+  "alpha_gravemolt_heart": [
+   "organ",
+   "#ffb03b"
+  ],
+  "alpha_railreaper_heart": [
+   "organ",
+   "#ffb03b"
+  ],
+  "alpha_mawdrone_heart": [
+   "organ",
+   "#ffb03b"
+  ],
+  "alpha_neurotyrant_heart": [
+   "organ",
+   "#ffb03b"
+  ],
+  "mutated_sporemother_gland": [
+   "organ",
+   "#ff5a3a"
+  ],
+  "mutated_ashcrawler_gland": [
+   "organ",
+   "#9dff5c"
+  ],
+  "mutated_voidmanta_gland": [
+   "organ",
+   "#ff4fd8"
+  ],
+  "mutated_neurotyrant_gland": [
+   "organ",
+   "#9dff5c"
+  ]
+ },
+ "weapons": {
+  "lodestone_lance": [
+   "guild_lance",
+   "#ff5a5a"
+  ],
+  "nullweave_caster": [
+   "brood_caster",
+   "#b06aff"
+  ],
+  "railreaper_cannon": [
+   "cinder_rifle",
+   "#7ff8ea"
+  ],
+  "swarm_razors": [
+   "rift_razors",
+   "#9dff5c"
+  ],
+  "gravity_lance": [
+   "guild_lance",
+   "#b06aff"
+  ],
+  "sovereign_wyrmblade": [
+   "phase",
+   "#ffb03b"
+  ],
+  "mindlance_rifle": [
+   "wraith_rifle",
+   "#ff4fd8"
+  ],
+  "colossus_breaker": [
+   "siegebreaker",
+   "#9dff5c"
+  ],
+  "primordial_talons": [
+   "rift_razors",
+   "#ff4fd8"
+  ],
+  "alpha_lodestar_lance": [
+   "guild_lance",
+   "#ffd890"
+  ],
+  "mutant_bloom_caster": [
+   "brood_caster",
+   "#ff9070"
+  ]
+ }
+}

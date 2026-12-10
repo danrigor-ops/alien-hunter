@@ -22,7 +22,7 @@ func _ready() -> void:
 		sl.size.x = 120
 		sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		left.add_child(UI.place(sl, 316, y - 4))
-		y += 20
+		y += 18
 	y += 6
 	left.add_child(UI.place(UI.label("CHOICES", 9, Pal.MAGENTA, true), 16, y))
 	y += 16
@@ -41,7 +41,7 @@ func _ready() -> void:
 					if o["id"] == choices[cid]:
 						label = o["label"]
 		left.add_child(UI.place(UI.para("%s  %s" % [prompt, label], 420, 17), 16, y))
-		y += 20
+		y += 18
 	y += 6
 	left.add_child(UI.place(UI.label("STANDING", 9, Pal.MAGENTA, true), 16, y))
 	y += 16

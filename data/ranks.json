@@ -31,6 +31,42 @@
    "minParts": 4,
    "noDowns": true,
    "text": "Clear HX-017 with every Hexstalker part broken and no incapacitations."
+  },
+  {
+   "rank": 11,
+   "flag": "promotion.hr11",
+   "title": "Magnetic North",
+   "contractId": "GV-017",
+   "minParts": 2,
+   "noDowns": false,
+   "text": "Clear GV-017 and break at least two of the Gravemolt's parts."
+  },
+  {
+   "rank": 16,
+   "flag": "promotion.hr16",
+   "title": "Last Train",
+   "contractId": "RR-019",
+   "minParts": 3,
+   "noDowns": false,
+   "text": "Clear RR-019 and break at least three of the Railreaper's parts."
+  },
+  {
+   "rank": 21,
+   "flag": "promotion.hr21",
+   "title": "The Ninth Crown",
+   "contractId": "CW-022",
+   "minParts": 3,
+   "noDowns": false,
+   "text": "Clear CW-022 and break at least three of Crown Wyrm-9's parts."
+  },
+  {
+   "rank": 26,
+   "flag": "promotion.hr26",
+   "title": "Hive Heart",
+   "contractId": "BM-025",
+   "minParts": 3,
+   "noDowns": true,
+   "text": "Clear BM-025 with three of the Broodmother's parts broken and no incapacitations."
   }
  ],
  "HR_THRESHOLDS": [

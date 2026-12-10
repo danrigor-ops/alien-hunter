@@ -1192,6 +1192,1919 @@
     "point": "den"
    },
    "intro": "Mutated. Roll through its shock rings."
+  },
+  {
+   "id": "GV-017",
+   "title": "Magnetic North",
+   "zoneId": "the_spill",
+   "zoneName": "The Spill",
+   "threatTier": 4,
+   "recommendedHr": 9,
+   "hrXp": 320,
+   "targetAlienId": "gravemolt",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_3.completed"
+   ],
+   "objective": "Eliminate the Gravemolt",
+   "bonuses": [
+    {
+     "id": "partBreak:crown",
+     "label": "Break the lodestone crown"
+    },
+    {
+     "id": "partBreak:claws",
+     "label": "Break the shovel claws"
+    },
+    {
+     "id": "partBreak:plates",
+     "label": "Break the slag plates"
+    },
+    {
+     "id": "partSever:tail",
+     "label": "Sever the slag tail"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "gv_completion",
+    "gv_elimination",
+    "gv_capture",
+    "gv_crown_break",
+    "gv_claws_break",
+    "gv_plates_break",
+    "gv_tail_sever",
+    "gv_no_downs"
+   ],
+   "briefing": "The Gravemolt in Pit 2 is back and hungry. It drags steel to it from fifty metres and crushes whatever comes with it. Its pull is a ring: when the ring appears, run straight out of it.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Every bolt in the refinery has been pulled out of the wall in the same direction.",
+    "A crane hook bent toward the pit, still swinging."
+   ],
+   "trackSites": [
+    {
+     "area": "refinery_interior",
+     "point": "clue"
+    },
+    {
+     "area": "magnet_crane_field",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "gravemolt_pit",
+    "point": "den"
+   },
+   "intro": "Its pull is a ring. Run out of it, or roll."
+  },
+  {
+   "id": "ST-301",
+   "title": "The Iron Hunger",
+   "zoneId": "the_spill",
+   "zoneName": "The Spill",
+   "threatTier": 4,
+   "recommendedHr": 9,
+   "hrXp": 420,
+   "targetAlienId": "gravemolt",
+   "repeatable": false,
+   "story": true,
+   "cinematic": "ch3_gravemolt_reveal",
+   "unlockConditions": [
+    "story.ch3.finale_open"
+   ],
+   "objective": "Bring down the Gravemolt in Pit 2",
+   "bonuses": [
+    {
+     "id": "partBreak:crown",
+     "label": "Break the lodestone crown"
+    },
+    {
+     "id": "partBreak:claws",
+     "label": "Break the shovel claws"
+    },
+    {
+     "id": "partBreak:plates",
+     "label": "Break the slag plates"
+    },
+    {
+     "id": "partSever:tail",
+     "label": "Sever the slag tail"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "st3_completion",
+    "gv_elimination",
+    "gv_capture",
+    "gv_crown_break",
+    "gv_claws_break",
+    "gv_plates_break",
+    "gv_tail_sever",
+    "gv_no_downs"
+   ],
+   "briefing": "Helix has been feeding scrap to something in Gravemolt Pit and shipping out what it grows. Voss wants it stopped, and Kade wants to know what it is. It pulls metal, and your weapon is metal. Story mission: plays once; the Guild posts a repeatable contract afterwards.",
+   "maxDowns": 3,
+   "tracks": [
+    "Smelter ledgers torn out and pinned to the wall with a magnet. Someone wanted them found.",
+    "A trench ploughed through the crane field toward Pit 2."
+   ],
+   "trackSites": [
+    {
+     "area": "refinery_interior",
+     "point": "clue"
+    },
+    {
+     "area": "magnet_crane_field",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "gravemolt_pit",
+    "point": "den"
+   },
+   "intro": "The pit is a magnet. So is the thing in it."
+  },
+  {
+   "id": "NW-018",
+   "title": "Loose Threads",
+   "zoneId": "ghost_rail_line",
+   "zoneName": "Ghost Rail",
+   "threatTier": 4,
+   "recommendedHr": 11,
+   "hrXp": 400,
+   "targetAlienId": "nullweaver",
+   "repeatable": true,
+   "unlockConditions": [
+    "region.ghost_rail.full_access"
+   ],
+   "objective": "Eliminate the Nullweaver",
+   "bonuses": [
+    {
+     "id": "partBreak:eyes",
+     "label": "Break the eye cluster"
+    },
+    {
+     "id": "partSever:forelegs",
+     "label": "Sever the scissor forelegs"
+    },
+    {
+     "id": "partBreak:loom",
+     "label": "Break the phase loom"
+    },
+    {
+     "id": "partBreak:spinnerets",
+     "label": "Break the spinnerets"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "nw_completion",
+    "nw_elimination",
+    "nw_capture",
+    "nw_eyes_break",
+    "nw_forelegs_sever",
+    "nw_loom_break",
+    "nw_spinnerets_break",
+    "nw_no_downs"
+   ],
+   "briefing": "Maintenance crews on the Ghost Rail keep walking into webs that are not there. Something is weaving between here and somewhere else. When it fades out, watch the ring: that is where it comes back.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Thread strung across the station turnstiles at neck height. It is not there when you look straight at it.",
+    "Cable in the service tunnel cut clean, both ends cauterised."
+   ],
+   "trackSites": [
+    {
+     "area": "entry_station",
+     "point": "clue"
+    },
+    {
+     "area": "service_tunnel",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "power_substation",
+    "point": "den"
+   },
+   "intro": "It fades and comes back. Watch the ring."
+  },
+  {
+   "id": "RR-019",
+   "title": "Last Train",
+   "zoneId": "ghost_rail_line",
+   "zoneName": "Ghost Rail",
+   "threatTier": 5,
+   "recommendedHr": 13,
+   "hrXp": 480,
+   "targetAlienId": "railreaper",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_4.completed"
+   ],
+   "objective": "Eliminate the Railreaper",
+   "bonuses": [
+    {
+     "id": "partBreak:scythes",
+     "label": "Break the reaper scythes"
+    },
+    {
+     "id": "partBreak:railspine",
+     "label": "Break the rail spine"
+    },
+    {
+     "id": "partBreak:wheels",
+     "label": "Break the drive wheels"
+    },
+    {
+     "id": "partBreak:lamp",
+     "label": "Break the headlamp"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "rr_completion",
+    "rr_elimination",
+    "rr_capture",
+    "rr_scythes_break",
+    "rr_railspine_break",
+    "rr_wheels_break",
+    "rr_lamp_break",
+    "rr_no_downs"
+   ],
+   "briefing": "The Railreaper still runs the old line. It shoots down the rails and charges along them. Stand in front of a wall when it charges, and sidestep its rail shot when the line turns white.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Platform 09's signal board shows a train arriving every night at 03:09. No train runs.",
+    "Wheel ruts in the graveyard that end in a wall."
+   ],
+   "trackSites": [
+    {
+     "area": "platform_09",
+     "point": "clue"
+    },
+    {
+     "area": "train_graveyard",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "alien_nest",
+    "point": "den"
+   },
+   "intro": "Sidestep the rail shot on white. Make it hit a wall."
+  },
+  {
+   "id": "ST-401",
+   "title": "Ghosts in the Machine",
+   "zoneId": "ghost_rail_line",
+   "zoneName": "Ghost Rail",
+   "threatTier": 5,
+   "recommendedHr": 13,
+   "hrXp": 560,
+   "targetAlienId": "railreaper",
+   "repeatable": false,
+   "story": true,
+   "cinematic": "ch4_railreaper_reveal",
+   "unlockConditions": [
+    "story.ch4.finale_open"
+   ],
+   "objective": "Stop the Railreaper in the Alien Nest",
+   "bonuses": [
+    {
+     "id": "partBreak:scythes",
+     "label": "Break the reaper scythes"
+    },
+    {
+     "id": "partBreak:railspine",
+     "label": "Break the rail spine"
+    },
+    {
+     "id": "partBreak:wheels",
+     "label": "Break the drive wheels"
+    },
+    {
+     "id": "partBreak:lamp",
+     "label": "Break the headlamp"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "st4_completion",
+    "rr_elimination",
+    "rr_capture",
+    "rr_scythes_break",
+    "rr_railspine_break",
+    "rr_wheels_break",
+    "rr_lamp_break",
+    "rr_no_downs"
+   ],
+   "briefing": "The Listener says something in the Alien Nest is holding the Veil open, and it is wearing a train. Bring it down and the Ghost Rail goes quiet. Story mission: plays once; the Guild posts a repeatable contract afterwards.",
+   "maxDowns": 3,
+   "tracks": [
+    "A dead Helix courier on the platform, still holding a manifest for 'Line 9 retrieval'.",
+    "The graveyard rails are warm, and they all point to the nest."
+   ],
+   "trackSites": [
+    {
+     "area": "platform_09",
+     "point": "clue"
+    },
+    {
+     "area": "train_graveyard",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "alien_nest",
+    "point": "den"
+   },
+   "intro": "It runs on the rails. Get off them."
+  },
+  {
+   "id": "MD-020",
+   "title": "Customs Hold",
+   "zoneId": "skygrave_port",
+   "zoneName": "Skygrave Port",
+   "threatTier": 4,
+   "recommendedHr": 14,
+   "hrXp": 520,
+   "targetAlienId": "mawdrone",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_4.completed"
+   ],
+   "objective": "Eliminate the Mawdrone",
+   "bonuses": [
+    {
+     "id": "partBreak:maw",
+     "label": "Break the grinder maw"
+    },
+    {
+     "id": "partBreak:eyes",
+     "label": "Break the sensor array"
+    },
+    {
+     "id": "partBreak:rotors",
+     "label": "Break the rotor discs"
+    },
+    {
+     "id": "partBreak:pods",
+     "label": "Break the drone pods"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "md_completion",
+    "md_elimination",
+    "md_capture",
+    "md_maw_break",
+    "md_eyes_break",
+    "md_rotors_break",
+    "md_pods_break",
+    "md_no_downs"
+   ],
+   "briefing": "Something is guarding Helix freight in the Skygrave docks: a flying maw that launches drones. The drones home in slowly; turn hard and they miss.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Freight tags chewed through, all from one Helix shell company.",
+    "A cloud of tiny drones over the customs scanner. They scatter when you get close."
+   ],
+   "trackSites": [
+    {
+     "area": "cargo_customs",
+     "point": "clue"
+    },
+    {
+     "area": "zero_g_freight_hall",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "docking_bays",
+    "point": "den"
+   },
+   "intro": "Its drones home in. Turn hard."
+  },
+  {
+   "id": "VM-021",
+   "title": "Dead Weight",
+   "zoneId": "skygrave_port",
+   "zoneName": "Skygrave Port",
+   "threatTier": 5,
+   "recommendedHr": 15,
+   "hrXp": 560,
+   "targetAlienId": "voidmanta",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_4.completed"
+   ],
+   "objective": "Eliminate the Voidmanta",
+   "bonuses": [
+    {
+     "id": "partBreak:wings",
+     "label": "Break the gravity wings"
+    },
+    {
+     "id": "partSever:tail",
+     "label": "Sever the void tail"
+    },
+    {
+     "id": "partBreak:gland",
+     "label": "Break the gravity gland"
+    },
+    {
+     "id": "partBreak:crest",
+     "label": "Break the void crest"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "vm_completion",
+    "vm_elimination",
+    "vm_capture",
+    "vm_wings_break",
+    "vm_tail_sever",
+    "vm_gland_break",
+    "vm_crest_break",
+    "vm_no_downs"
+   ],
+   "briefing": "The Zero-G Freight Hall lost its gravity three weeks ago and nobody can say why. Something in there is eating it. When it pulls, run straight out of the ring.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Cargo stacked on the ceiling of the freight hall, perfectly balanced.",
+    "A dock worker's boots, floating, two metres up."
+   ],
+   "trackSites": [
+    {
+     "area": "docking_bays",
+     "point": "clue"
+    },
+    {
+     "area": "derelict_freighter",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "zero_g_freight_hall",
+    "point": "den"
+   },
+   "intro": "Gravity wells pull you in. Run out of the ring."
+  },
+  {
+   "id": "ST-501",
+   "title": "Cargo of the Dead",
+   "zoneId": "skygrave_port",
+   "zoneName": "Skygrave Port",
+   "threatTier": 6,
+   "recommendedHr": 17,
+   "hrXp": 900,
+   "targetAlienId": "crown_wyrm_9",
+   "repeatable": false,
+   "story": true,
+   "cinematic": "ch5_wyrm_reveal",
+   "unlockConditions": [
+    "story.ch5.finale_open"
+   ],
+   "objective": "Bring down Crown Wyrm-9",
+   "bonuses": [
+    {
+     "id": "partBreak:crown",
+     "label": "Break the sovereign crown"
+    },
+    {
+     "id": "partBreak:jaws",
+     "label": "Break the plasma jaws"
+    },
+    {
+     "id": "partBreak:fins",
+     "label": "Break the brood fins"
+    },
+    {
+     "id": "partSever:tail",
+     "label": "Sever the crown tail"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "st5_completion",
+    "cw_elimination",
+    "cw_capture",
+    "cw_crown_break",
+    "cw_jaws_break",
+    "cw_fins_break",
+    "cw_tail_sever",
+    "cw_no_downs"
+   ],
+   "briefing": "The classified shipment is awake. Crown Wyrm-9 is the oldest Broodkin line anyone has found, and Helix kept it in a freighter. It fights in three phases, and each one adds new attacks. Story mission: plays once; the Guild posts an apex replay afterwards.",
+   "maxDowns": 3,
+   "tracks": [
+    "Containment logs: Crown Wyrm-9, 'recovered lineage, do not wake'. The last line is a heartbeat graph that does not stop.",
+    "Claw marks on the inside of a freight container. Big ones."
+   ],
+   "trackSites": [
+    {
+     "area": "launch_control",
+     "point": "clue"
+    },
+    {
+     "area": "derelict_freighter",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "wyrm_containment",
+    "point": "den"
+   },
+   "intro": "Apex. Three phases. Each adds new attacks."
+  },
+  {
+   "id": "CW-022",
+   "title": "The Ninth Crown",
+   "zoneId": "skygrave_port",
+   "zoneName": "Skygrave Port",
+   "threatTier": 6,
+   "recommendedHr": 18,
+   "hrXp": 1000,
+   "targetAlienId": "crown_wyrm_9",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_5.completed"
+   ],
+   "gate": {
+    "hr": 16,
+    "rl": 1
+   },
+   "objective": "Eliminate the Crown Wyrm-9",
+   "bonuses": [
+    {
+     "id": "partBreak:crown",
+     "label": "Break the sovereign crown"
+    },
+    {
+     "id": "partBreak:jaws",
+     "label": "Break the plasma jaws"
+    },
+    {
+     "id": "partBreak:fins",
+     "label": "Break the brood fins"
+    },
+    {
+     "id": "partSever:tail",
+     "label": "Sever the crown tail"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "cw_completion",
+    "cw_elimination",
+    "cw_capture",
+    "cw_crown_break",
+    "cw_jaws_break",
+    "cw_fins_break",
+    "cw_tail_sever",
+    "cw_no_downs"
+   ],
+   "briefing": "Skygrave has another crowned wyrm in containment, and it has woken up. Apex replay: three phases. Break the crown before the third.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Brood eggs in the cargo nets, each one marked with a crown.",
+    "The containment ring is cracked again from the inside."
+   ],
+   "trackSites": [
+    {
+     "area": "launch_control",
+     "point": "clue"
+    },
+    {
+     "area": "derelict_freighter",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "wyrm_containment",
+    "point": "den"
+   },
+   "intro": "Apex replay. Break the crown before the third phase."
+  },
+  {
+   "id": "NT-023",
+   "title": "Thought Police",
+   "zoneId": "the_cradle",
+   "zoneName": "The Cradle",
+   "threatTier": 5,
+   "recommendedHr": 19,
+   "hrXp": 700,
+   "targetAlienId": "neurotyrant",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_5.completed"
+   ],
+   "objective": "Eliminate the Neurotyrant",
+   "bonuses": [
+    {
+     "id": "partBreak:lobes",
+     "label": "Break the psionic lobes"
+    },
+    {
+     "id": "partBreak:eye",
+     "label": "Break the mind eye"
+    },
+    {
+     "id": "partSever:tendrils",
+     "label": "Sever the tendrils"
+    },
+    {
+     "id": "partBreak:spine",
+     "label": "Break the neural spine"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "nt_completion",
+    "nt_elimination",
+    "nt_capture",
+    "nt_lobes_break",
+    "nt_eye_break",
+    "nt_tendrils_sever",
+    "nt_spine_break",
+    "nt_no_downs"
+   ],
+   "briefing": "Helix wired a Veilborn mind into the Cradle's network. It now owns the network. Its Mind Lance stuns: sidestep before it fires.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Guards at the checkpoint, standing perfectly still, eyes open, all facing the same wall.",
+    "Server lights in the archive blinking in time with something breathing."
+   ],
+   "trackSites": [
+    {
+     "area": "security_checkpoint",
+     "point": "clue"
+    },
+    {
+     "area": "genetic_archive",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "neural_network",
+    "point": "den"
+   },
+   "intro": "Its lance stuns. Sidestep the line."
+  },
+  {
+   "id": "SC-024",
+   "title": "The Machine Half",
+   "zoneId": "the_cradle",
+   "zoneName": "The Cradle",
+   "threatTier": 6,
+   "recommendedHr": 21,
+   "hrXp": 1000,
+   "targetAlienId": "synapse_colossus",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_5.completed"
+   ],
+   "objective": "Eliminate the Synapse Colossus",
+   "bonuses": [
+    {
+     "id": "partBreak:arms",
+     "label": "Break the piston arms"
+    },
+    {
+     "id": "partBreak:vents",
+     "label": "Break the reactor vents"
+    },
+    {
+     "id": "partBreak:coils",
+     "label": "Break the spine coils"
+    },
+    {
+     "id": "partBreak:legs",
+     "label": "Break the colossus legs"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "sc_completion",
+    "sc_elimination",
+    "sc_capture",
+    "sc_arms_break",
+    "sc_vents_break",
+    "sc_coils_break",
+    "sc_legs_break",
+    "sc_no_downs"
+   ],
+   "briefing": "The Synapse Colossus is the machine half of the mind Helix is building in the Cradle. It is armored until its reactor vents are broken, and it fights in three phases.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Footprints a metre deep in the archive floor, glowing faintly green.",
+    "A test cell door folded outward like paper."
+   ],
+   "trackSites": [
+    {
+     "area": "genetic_archive",
+     "point": "clue"
+    },
+    {
+     "area": "containment_breach",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "experiment_chambers",
+    "point": "den"
+   },
+   "intro": "Apex. Break the vents to reach the reactor."
+  },
+  {
+   "id": "ST-601",
+   "title": "The Cradle of Gods",
+   "zoneId": "the_cradle",
+   "zoneName": "The Cradle",
+   "threatTier": 6,
+   "recommendedHr": 23,
+   "hrXp": 1400,
+   "targetAlienId": "broodmother",
+   "repeatable": false,
+   "story": true,
+   "cinematic": "ch6_broodmother_reveal",
+   "unlockConditions": [
+    "story.ch6.finale_open"
+   ],
+   "objective": "Bring down the Broodmother",
+   "bonuses": [
+    {
+     "id": "partBreak:eggsac",
+     "label": "Break the egg chambers"
+    },
+    {
+     "id": "partBreak:mandibles",
+     "label": "Break the royal mandibles"
+    },
+    {
+     "id": "partBreak:crown",
+     "label": "Break the hive crown"
+    },
+    {
+     "id": "partSever:talons",
+     "label": "Sever the royal talons"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "st6_completion",
+    "bm_elimination",
+    "bm_capture",
+    "bm_eggsac_break",
+    "bm_mandibles_break",
+    "bm_crown_break",
+    "bm_talons_sever",
+    "bm_no_downs"
+   ],
+   "briefing": "The Broodmother is the hive half of Vale's god, and the Chorus is the rest. Bring her down before the three minds join. Four phases. Then the city has a choice to make, and so do you. Story mission: plays once.",
+   "maxDowns": 3,
+   "tracks": [
+    "Every brood trail in the Cradle runs to one door.",
+    "The air in the breach tastes of the Veil, and something under the floor is singing."
+   ],
+   "trackSites": [
+    {
+     "area": "containment_breach",
+     "point": "clue"
+    },
+    {
+     "area": "neural_network",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "primordial_chamber",
+    "point": "den"
+   },
+   "intro": "Apex. Four phases. End it."
+  },
+  {
+   "id": "BM-025",
+   "title": "Hive Heart",
+   "zoneId": "the_cradle",
+   "zoneName": "The Cradle",
+   "threatTier": 6,
+   "recommendedHr": 24,
+   "hrXp": 1300,
+   "targetAlienId": "broodmother",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_6.completed"
+   ],
+   "gate": {
+    "hr": 21,
+    "rl": 1
+   },
+   "objective": "Eliminate the Broodmother",
+   "bonuses": [
+    {
+     "id": "partBreak:eggsac",
+     "label": "Break the egg chambers"
+    },
+    {
+     "id": "partBreak:mandibles",
+     "label": "Break the royal mandibles"
+    },
+    {
+     "id": "partBreak:crown",
+     "label": "Break the hive crown"
+    },
+    {
+     "id": "partSever:talons",
+     "label": "Sever the royal talons"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "bm_completion",
+    "bm_elimination",
+    "bm_capture",
+    "bm_eggsac_break",
+    "bm_mandibles_break",
+    "bm_crown_break",
+    "bm_talons_sever",
+    "bm_no_downs"
+   ],
+   "briefing": "The Cradle grew a new Broodmother. Apex replay: four phases. Break the egg chambers early to stop the brood and the acid.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "New eggs in the Primordial Chamber. The hive has a new queen.",
+    "Brood trails again, all pointing to one door."
+   ],
+   "trackSites": [
+    {
+     "area": "containment_breach",
+     "point": "clue"
+    },
+    {
+     "area": "neural_network",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "primordial_chamber",
+    "point": "den"
+   },
+   "intro": "Apex replay. Break the egg chambers early."
+  },
+  {
+   "id": "VS-A51",
+   "title": "Storm Front",
+   "zoneId": "neon_core",
+   "zoneName": "Neon Core",
+   "threatTier": 4,
+   "recommendedHr": 9,
+   "hrXp": 380,
+   "targetAlienId": "voltshrike_alpha",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_3.completed"
+   ],
+   "gate": {
+    "hr": 9,
+    "rl": 2
+   },
+   "objective": "Eliminate the Alpha Voltshrike",
+   "bonuses": [
+    {
+     "id": "partBreak:crest",
+     "label": "Break the coil crest"
+    },
+    {
+     "id": "partBreak:wings",
+     "label": "Break the storm wings"
+    },
+    {
+     "id": "partSever:talons",
+     "label": "Sever the shock talons"
+    },
+    {
+     "id": "partBreak:capacitor",
+     "label": "Break the tail capacitor"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "vsa_completion",
+    "vsa_elimination",
+    "vs_capture",
+    "vs_crest_break",
+    "vs_wings_break",
+    "vs_talons_sever",
+    "vs_capacitor_break",
+    "vsa_no_downs"
+   ],
+   "briefing": "An Alpha Voltshrike has been sighted where the Voltshrike hunts. Bigger and faster than any Voltshrike on record. Its arc bolts come in pairs.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Burn marks in a straight line across the rooftops.",
+    "Dead holo-signs, magnetised dust. It is nesting at Grid 7."
+   ],
+   "trackSites": [
+    {
+     "area": "rainmarket_alley",
+     "point": "clue"
+    },
+    {
+     "area": "holo_plaza",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "power_junction",
+    "point": "den"
+   },
+   "intro": "Alpha. Bigger and faster than any Voltshrike on record."
+  },
+  {
+   "id": "MB-A61",
+   "title": "King of the Sump",
+   "zoneId": "rust_warrens",
+   "zoneName": "Rust Warrens",
+   "threatTier": 3,
+   "recommendedHr": 9,
+   "hrXp": 380,
+   "targetAlienId": "mirebelcher_alpha",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_3.completed"
+   ],
+   "gate": {
+    "hr": 9,
+    "rl": 2
+   },
+   "objective": "Eliminate the Alpha Mirebelcher",
+   "bonuses": [
+    {
+     "id": "partBreak:sacs",
+     "label": "Break the acid sacs"
+    },
+    {
+     "id": "partBreak:throat",
+     "label": "Break the belch throat"
+    },
+    {
+     "id": "partBreak:shell",
+     "label": "Break the rust shell"
+    },
+    {
+     "id": "partSever:tongue",
+     "label": "Sever the barbed tongue"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "mba_completion",
+    "mba_elimination",
+    "mb_capture",
+    "mb_sacs_break",
+    "mb_throat_break",
+    "mb_shell_break",
+    "mb_tongue_sever",
+    "mba_no_downs"
+   ],
+   "briefing": "An Alpha Mirebelcher has been sighted where the Mirebelcher hunts. An old bull Mirebelcher. More acid per spray and a heavier body.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Melted crates and a trail of green slime toward the drains.",
+    "Pitted railings, eaten through. It came up out of the canal here."
+   ],
+   "trackSites": [
+    {
+     "area": "lower_market",
+     "point": "clue"
+    },
+    {
+     "area": "residential_blocks",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "drainage_canal",
+    "point": "den"
+   },
+   "intro": "Alpha. An old bull Mirebelcher."
+  },
+  {
+   "id": "GM-A71",
+   "title": "The Deep Floor",
+   "zoneId": "rust_warrens",
+   "zoneName": "Rust Warrens",
+   "threatTier": 4,
+   "recommendedHr": 10,
+   "hrXp": 420,
+   "targetAlienId": "guttermaw_alpha",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_3.completed"
+   ],
+   "gate": {
+    "hr": 10,
+    "rl": 2
+   },
+   "objective": "Eliminate the Alpha Guttermaw",
+   "bonuses": [
+    {
+     "id": "partBreak:jaw",
+     "label": "Break the grinder jaw"
+    },
+    {
+     "id": "partBreak:sac",
+     "label": "Break the bellow sac"
+    },
+    {
+     "id": "partSever:claws",
+     "label": "Sever the digging claws"
+    },
+    {
+     "id": "partBreak:hide",
+     "label": "Break the sump hide"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "gma_completion",
+    "gma_elimination",
+    "gm_capture",
+    "gm_jaw_break",
+    "gm_sac_break",
+    "gm_claws_sever",
+    "gm_hide_break",
+    "gma_no_downs"
+   ],
+   "briefing": "An Alpha Guttermaw has been sighted where the Guttermaw hunts. The nest's oldest Guttermaw. It tunnels faster and its bellow lasts longer.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "A trench torn through the clinic floor, tiles pushed up in a ridge.",
+    "Bent sewer grates, all bent upward from below."
+   ],
+   "trackSites": [
+    {
+     "area": "abandoned_clinic",
+     "point": "clue"
+    },
+    {
+     "area": "spore_nursery",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "guttermaw_nest",
+    "point": "den"
+   },
+   "intro": "Alpha. The nest's oldest Guttermaw."
+  },
+  {
+   "id": "IM-A81",
+   "title": "Iron Crown",
+   "zoneId": "the_spill",
+   "zoneName": "The Spill",
+   "threatTier": 5,
+   "recommendedHr": 9,
+   "hrXp": 420,
+   "targetAlienId": "ironmaw_alpha",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.ch3.alpha_study"
+   ],
+   "objective": "Eliminate the Alpha Ironmaw",
+   "bonuses": [
+    {
+     "id": "partBreak:mandibles",
+     "label": "Break the scrap mandibles"
+    },
+    {
+     "id": "partBreak:ram",
+     "label": "Break the ram plate"
+    },
+    {
+     "id": "partBreak:legs",
+     "label": "Break the leg armor"
+    },
+    {
+     "id": "partBreak:shell",
+     "label": "Break the siege shell"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "ima_completion",
+    "ima_elimination",
+    "im_capture",
+    "im_mandibles_break",
+    "im_ram_break",
+    "im_legs_break",
+    "im_shell_break",
+    "ima_no_downs"
+   ],
+   "briefing": "An Alpha Ironmaw has been sighted where the Ironmaw hunts. Helix's prize Ironmaw: grown, not born. The first Alpha Sera wants studied.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "A crushed car, folded in half from one side. Something hit it at speed.",
+    "Furnace-warm footprints in the slag, pressed deep. Whatever made them is heavy."
+   ],
+   "trackSites": [
+    {
+     "area": "scrap_entrance",
+     "point": "clue"
+    },
+    {
+     "area": "smelter_yard",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "magnet_crane_field",
+    "point": "den"
+   },
+   "intro": "Alpha. Helix's prize Ironmaw: grown, not born."
+  },
+  {
+   "id": "GV-A91",
+   "title": "Lodestar",
+   "zoneId": "the_spill",
+   "zoneName": "The Spill",
+   "threatTier": 5,
+   "recommendedHr": 12,
+   "hrXp": 520,
+   "targetAlienId": "gravemolt_alpha",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_4.completed"
+   ],
+   "gate": {
+    "hr": 12,
+    "rl": 2
+   },
+   "objective": "Eliminate the Alpha Gravemolt",
+   "bonuses": [
+    {
+     "id": "partBreak:crown",
+     "label": "Break the lodestone crown"
+    },
+    {
+     "id": "partBreak:claws",
+     "label": "Break the shovel claws"
+    },
+    {
+     "id": "partBreak:plates",
+     "label": "Break the slag plates"
+    },
+    {
+     "id": "partSever:tail",
+     "label": "Sever the slag tail"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "gva_completion",
+    "gva_elimination",
+    "gv_capture",
+    "gv_crown_break",
+    "gv_claws_break",
+    "gv_plates_break",
+    "gv_tail_sever",
+    "gva_no_downs"
+   ],
+   "briefing": "An Alpha Gravemolt has been sighted where the Gravemolt hunts. An Alpha Gravemolt. One more scrap shard in every storm, and its haul reaches further.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Every bolt in the refinery has been pulled out of the wall in the same direction.",
+    "A crane hook bent toward the pit, still swinging."
+   ],
+   "trackSites": [
+    {
+     "area": "refinery_interior",
+     "point": "clue"
+    },
+    {
+     "area": "magnet_crane_field",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "gravemolt_pit",
+    "point": "den"
+   },
+   "intro": "Alpha. An Alpha Gravemolt."
+  },
+  {
+   "id": "RR-A92",
+   "title": "Express Service",
+   "zoneId": "ghost_rail_line",
+   "zoneName": "Ghost Rail",
+   "threatTier": 6,
+   "recommendedHr": 15,
+   "hrXp": 640,
+   "targetAlienId": "railreaper_alpha",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_5.completed"
+   ],
+   "gate": {
+    "hr": 15,
+    "rl": 2
+   },
+   "objective": "Eliminate the Alpha Railreaper",
+   "bonuses": [
+    {
+     "id": "partBreak:scythes",
+     "label": "Break the reaper scythes"
+    },
+    {
+     "id": "partBreak:railspine",
+     "label": "Break the rail spine"
+    },
+    {
+     "id": "partBreak:wheels",
+     "label": "Break the drive wheels"
+    },
+    {
+     "id": "partBreak:lamp",
+     "label": "Break the headlamp"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "rra_completion",
+    "rra_elimination",
+    "rr_capture",
+    "rr_scythes_break",
+    "rr_railspine_break",
+    "rr_wheels_break",
+    "rr_lamp_break",
+    "rra_no_downs"
+   ],
+   "briefing": "An Alpha Railreaper has been sighted where the Railreaper hunts. The Alpha Railreaper runs the whole line. Its spark line and rail shot hit harder.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Platform 09's signal board shows a train arriving every night at 03:09. No train runs.",
+    "Wheel ruts in the graveyard that end in a wall."
+   ],
+   "trackSites": [
+    {
+     "area": "platform_09",
+     "point": "clue"
+    },
+    {
+     "area": "train_graveyard",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "alien_nest",
+    "point": "den"
+   },
+   "intro": "Alpha. The Alpha Railreaper runs the whole line."
+  },
+  {
+   "id": "MD-A93",
+   "title": "Hive Freight",
+   "zoneId": "skygrave_port",
+   "zoneName": "Skygrave Port",
+   "threatTier": 5,
+   "recommendedHr": 15,
+   "hrXp": 620,
+   "targetAlienId": "mawdrone_alpha",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_5.completed"
+   ],
+   "gate": {
+    "hr": 15,
+    "rl": 2
+   },
+   "objective": "Eliminate the Alpha Mawdrone",
+   "bonuses": [
+    {
+     "id": "partBreak:maw",
+     "label": "Break the grinder maw"
+    },
+    {
+     "id": "partBreak:eyes",
+     "label": "Break the sensor array"
+    },
+    {
+     "id": "partBreak:rotors",
+     "label": "Break the rotor discs"
+    },
+    {
+     "id": "partBreak:pods",
+     "label": "Break the drone pods"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "mda_completion",
+    "mda_elimination",
+    "md_capture",
+    "md_maw_break",
+    "md_eyes_break",
+    "md_rotors_break",
+    "md_pods_break",
+    "mda_no_downs"
+   ],
+   "briefing": "An Alpha Mawdrone has been sighted where the Mawdrone hunts. An Alpha Mawdrone launches one more drone in every swarm.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Freight tags chewed through, all from one Helix shell company.",
+    "A cloud of tiny drones over the customs scanner. They scatter when you get close."
+   ],
+   "trackSites": [
+    {
+     "area": "cargo_customs",
+     "point": "clue"
+    },
+    {
+     "area": "zero_g_freight_hall",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "docking_bays",
+    "point": "den"
+   },
+   "intro": "Alpha. An Alpha Mawdrone launches one more drone in every swarm."
+  },
+  {
+   "id": "NT-A94",
+   "title": "Overmind",
+   "zoneId": "the_cradle",
+   "zoneName": "The Cradle",
+   "threatTier": 6,
+   "recommendedHr": 20,
+   "hrXp": 900,
+   "targetAlienId": "neurotyrant_alpha",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_6.completed"
+   ],
+   "gate": {
+    "hr": 20,
+    "rl": 2
+   },
+   "objective": "Eliminate the Alpha Neurotyrant",
+   "bonuses": [
+    {
+     "id": "partBreak:lobes",
+     "label": "Break the psionic lobes"
+    },
+    {
+     "id": "partBreak:eye",
+     "label": "Break the mind eye"
+    },
+    {
+     "id": "partSever:tendrils",
+     "label": "Sever the tendrils"
+    },
+    {
+     "id": "partBreak:spine",
+     "label": "Break the neural spine"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "nta_completion",
+    "nta_elimination",
+    "nt_capture",
+    "nt_lobes_break",
+    "nt_eye_break",
+    "nt_tendrils_sever",
+    "nt_spine_break",
+    "nta_no_downs"
+   ],
+   "briefing": "An Alpha Neurotyrant has been sighted where the Neurotyrant hunts. The Alpha Neurotyrant fires one more psi orb in every volley.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Guards at the checkpoint, standing perfectly still, eyes open, all facing the same wall.",
+    "Server lights in the archive blinking in time with something breathing."
+   ],
+   "trackSites": [
+    {
+     "area": "security_checkpoint",
+     "point": "clue"
+    },
+    {
+     "area": "genetic_archive",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "neural_network",
+    "point": "den"
+   },
+   "intro": "Alpha. The Alpha Neurotyrant fires one more psi orb in every volley."
+  },
+  {
+   "id": "SM-M51",
+   "title": "Ember Bloom",
+   "zoneId": "rust_warrens",
+   "zoneName": "Rust Warrens",
+   "threatTier": 4,
+   "recommendedHr": 10,
+   "hrXp": 420,
+   "targetAlienId": "sporemother_mutated",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_3.completed"
+   ],
+   "gate": {
+    "hr": 10,
+    "rl": 3
+   },
+   "objective": "Eliminate the Mutated Sporemother",
+   "bonuses": [
+    {
+     "id": "partBreak:crown",
+     "label": "Break the spore crown"
+    },
+    {
+     "id": "partBreak:pods",
+     "label": "Break the brood pods"
+    },
+    {
+     "id": "partSever:tendrils",
+     "label": "Sever the feeding tendrils"
+    },
+    {
+     "id": "partBreak:veil",
+     "label": "Break the veil membrane"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "smm_completion",
+    "smm_elimination",
+    "sm_capture",
+    "sm_crown_break",
+    "sm_pods_break",
+    "sm_tendrils_sever",
+    "sm_veil_break",
+    "smm_no_downs"
+   ],
+   "briefing": "A Mutated Sporemother has been sighted where the Sporemother hunts. Mutated: its spores smoulder. Its direct hits set you burning; roll to put it out.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Violet dust on the canal railings, thick as frost.",
+    "Fungus pushing through the clinic floor tiles, all leaning one way."
+   ],
+   "trackSites": [
+    {
+     "area": "drainage_canal",
+     "point": "clue"
+    },
+    {
+     "area": "abandoned_clinic",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "spore_nursery",
+    "point": "den"
+   },
+   "intro": "Mutated. Mutated: its spores smoulder."
+  },
+  {
+   "id": "AC-M61",
+   "title": "Acid Ash",
+   "zoneId": "the_spill",
+   "zoneName": "The Spill",
+   "threatTier": 4,
+   "recommendedHr": 12,
+   "hrXp": 520,
+   "targetAlienId": "ashcrawler_mutated",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_4.completed"
+   ],
+   "gate": {
+    "hr": 12,
+    "rl": 3
+   },
+   "objective": "Eliminate the Mutated Ashcrawler",
+   "bonuses": [
+    {
+     "id": "partBreak:glands",
+     "label": "Break the cinder glands"
+    },
+    {
+     "id": "partBreak:vents",
+     "label": "Break the ash vents"
+    },
+    {
+     "id": "partSever:tail",
+     "label": "Sever the slag tail"
+    },
+    {
+     "id": "partBreak:claws",
+     "label": "Break the ember claws"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "acm_completion",
+    "acm_elimination",
+    "ac_capture",
+    "ac_glands_break",
+    "ac_vents_break",
+    "ac_tail_sever",
+    "ac_claws_break",
+    "acm_no_downs"
+   ],
+   "briefing": "A Mutated Ashcrawler has been sighted where the Ashcrawler hunts. Mutated: its ash is caustic. Its direct hits corrode you (its ember trail does not).",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "A line of scorch marks across the catwalk, a stride apart.",
+    "Warm ash drifts against the pond fence, and it is still smoking."
+   ],
+   "trackSites": [
+    {
+     "area": "refinery_interior",
+     "point": "clue"
+    },
+    {
+     "area": "toxic_reservoir",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "smelter_yard",
+    "point": "den"
+   },
+   "intro": "Mutated. Mutated: its ash is caustic."
+  },
+  {
+   "id": "VM-M71",
+   "title": "Event Horizon",
+   "zoneId": "skygrave_port",
+   "zoneName": "Skygrave Port",
+   "threatTier": 6,
+   "recommendedHr": 17,
+   "hrXp": 700,
+   "targetAlienId": "voidmanta_mutated",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_5.completed"
+   ],
+   "gate": {
+    "hr": 17,
+    "rl": 3
+   },
+   "objective": "Eliminate the Mutated Voidmanta",
+   "bonuses": [
+    {
+     "id": "partBreak:wings",
+     "label": "Break the gravity wings"
+    },
+    {
+     "id": "partSever:tail",
+     "label": "Sever the void tail"
+    },
+    {
+     "id": "partBreak:gland",
+     "label": "Break the gravity gland"
+    },
+    {
+     "id": "partBreak:crest",
+     "label": "Break the void crest"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "vmm_completion",
+    "vmm_elimination",
+    "vm_capture",
+    "vm_wings_break",
+    "vm_tail_sever",
+    "vm_gland_break",
+    "vm_crest_break",
+    "vmm_no_downs"
+   ],
+   "briefing": "A Mutated Voidmanta has been sighted where the Voidmanta hunts. Mutated: its gravity is wrong. Its direct hits stun you for a moment.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Cargo stacked on the ceiling of the freight hall, perfectly balanced.",
+    "A dock worker's boots, floating, two metres up."
+   ],
+   "trackSites": [
+    {
+     "area": "docking_bays",
+     "point": "clue"
+    },
+    {
+     "area": "derelict_freighter",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "zero_g_freight_hall",
+    "point": "den"
+   },
+   "intro": "Mutated. Mutated: its gravity is wrong."
+  },
+  {
+   "id": "NT-M81",
+   "title": "Rotting Mind",
+   "zoneId": "the_cradle",
+   "zoneName": "The Cradle",
+   "threatTier": 6,
+   "recommendedHr": 21,
+   "hrXp": 960,
+   "targetAlienId": "neurotyrant_mutated",
+   "repeatable": true,
+   "unlockConditions": [
+    "story.chapter_6.completed"
+   ],
+   "gate": {
+    "hr": 21,
+    "rl": 3
+   },
+   "objective": "Eliminate the Mutated Neurotyrant",
+   "bonuses": [
+    {
+     "id": "partBreak:lobes",
+     "label": "Break the psionic lobes"
+    },
+    {
+     "id": "partBreak:eye",
+     "label": "Break the mind eye"
+    },
+    {
+     "id": "partSever:tendrils",
+     "label": "Sever the tendrils"
+    },
+    {
+     "id": "partBreak:spine",
+     "label": "Break the neural spine"
+    },
+    {
+     "id": "optional:noDowns",
+     "label": "No incapacitations"
+    }
+   ],
+   "rewardTableIds": [
+    "ntm_completion",
+    "ntm_elimination",
+    "nt_capture",
+    "nt_lobes_break",
+    "nt_eye_break",
+    "nt_tendrils_sever",
+    "nt_spine_break",
+    "ntm_no_downs"
+   ],
+   "briefing": "A Mutated Neurotyrant has been sighted where the Neurotyrant hunts. Mutated: its thoughts rot. Its direct hits spore you, slowing your stamina.",
+   "modifiers": [
+    "storm",
+    "frenzy",
+    "lean",
+    "rush"
+   ],
+   "maxDowns": 2,
+   "tracks": [
+    "Guards at the checkpoint, standing perfectly still, eyes open, all facing the same wall.",
+    "Server lights in the archive blinking in time with something breathing."
+   ],
+   "trackSites": [
+    {
+     "area": "security_checkpoint",
+     "point": "clue"
+    },
+    {
+     "area": "genetic_archive",
+     "point": "clue"
+    }
+   ],
+   "lairSite": {
+    "area": "neural_network",
+    "point": "den"
+   },
+   "intro": "Mutated. Mutated: its thoughts rot."
   }
+ ],
+ "CH3_6_CONTRACTS": [
+  "AC-M61",
+  "BM-025",
+  "CW-022",
+  "GM-A71",
+  "GV-017",
+  "GV-A91",
+  "IM-A81",
+  "MB-A61",
+  "MD-020",
+  "MD-A93",
+  "NT-023",
+  "NT-A94",
+  "NT-M81",
+  "NW-018",
+  "RR-019",
+  "RR-A92",
+  "SC-024",
+  "SM-M51",
+  "ST-301",
+  "ST-401",
+  "ST-501",
+  "ST-601",
+  "VM-021",
+  "VM-M71",
+  "VS-A51"
  ]
 }

@@ -270,6 +270,426 @@
    "rl": 5,
    "organ": true,
    "variant": "glasswraith_mutated"
+  },
+  {
+   "species": "gravemolt",
+   "itemId": "lodestone",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "gravemolt",
+   "itemId": "shovel_claw",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "gravemolt",
+   "itemId": "slag_plate",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "gravemolt",
+   "itemId": "slag_tail",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "gravemolt",
+   "itemId": "magnet_coil",
+   "src": 8,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "nullweaver",
+   "itemId": "null_eye",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "nullweaver",
+   "itemId": "scissor_blade",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "nullweaver",
+   "itemId": "phase_thread",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "nullweaver",
+   "itemId": "veil_spinneret",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "nullweaver",
+   "itemId": "veil_sac",
+   "src": 8,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "railreaper",
+   "itemId": "reaper_scythe",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "railreaper",
+   "itemId": "rail_coil",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "railreaper",
+   "itemId": "drive_gear",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "railreaper",
+   "itemId": "headlamp_lens",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "railreaper",
+   "itemId": "rail_reactor",
+   "src": 8,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "mawdrone",
+   "itemId": "grinder_fang",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "mawdrone",
+   "itemId": "sensor_lens",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "mawdrone",
+   "itemId": "rotor_disc",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "mawdrone",
+   "itemId": "drone_pod",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "mawdrone",
+   "itemId": "hive_core",
+   "src": 8,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "voidmanta",
+   "itemId": "gravity_wing",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "voidmanta",
+   "itemId": "void_stinger",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "voidmanta",
+   "itemId": "gravity_gland",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "voidmanta",
+   "itemId": "void_crest",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "voidmanta",
+   "itemId": "null_heart",
+   "src": 8,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "crown_wyrm_9",
+   "itemId": "crown_horn",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "crown_wyrm_9",
+   "itemId": "plasma_jaw",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "crown_wyrm_9",
+   "itemId": "brood_fin",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "crown_wyrm_9",
+   "itemId": "crown_tail",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "crown_wyrm_9",
+   "itemId": "sovereign_cortex",
+   "src": 10,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "neurotyrant",
+   "itemId": "psi_lobe",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "neurotyrant",
+   "itemId": "mind_eye",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "neurotyrant",
+   "itemId": "neural_tendril",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "neurotyrant",
+   "itemId": "neural_spine",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "neurotyrant",
+   "itemId": "synapse_knot",
+   "src": 8,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "synapse_colossus",
+   "itemId": "piston_core",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "synapse_colossus",
+   "itemId": "vent_grille",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "synapse_colossus",
+   "itemId": "spine_coil",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "synapse_colossus",
+   "itemId": "colossus_strut",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "synapse_colossus",
+   "itemId": "colossus_heart",
+   "src": 10,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "broodmother",
+   "itemId": "brood_egg",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "broodmother",
+   "itemId": "royal_mandible",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "broodmother",
+   "itemId": "hive_crown_shard",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "broodmother",
+   "itemId": "royal_talon",
+   "src": 3,
+   "rl": 3,
+   "ch3_6": true
+  },
+  {
+   "species": "broodmother",
+   "itemId": "primordial_heart",
+   "src": 10,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "voltshrike",
+   "itemId": "alpha_voltshrike_heart",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "mirebelcher",
+   "itemId": "alpha_mirebelcher_heart",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "guttermaw",
+   "itemId": "alpha_guttermaw_heart",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "ironmaw",
+   "itemId": "alpha_ironmaw_heart",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "gravemolt",
+   "itemId": "alpha_gravemolt_heart",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "railreaper",
+   "itemId": "alpha_railreaper_heart",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "mawdrone",
+   "itemId": "alpha_mawdrone_heart",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "neurotyrant",
+   "itemId": "alpha_neurotyrant_heart",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "sporemother",
+   "itemId": "mutated_sporemother_gland",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "ashcrawler",
+   "itemId": "mutated_ashcrawler_gland",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "voidmanta",
+   "itemId": "mutated_voidmanta_gland",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
+  },
+  {
+   "species": "neurotyrant",
+   "itemId": "mutated_neurotyrant_gland",
+   "src": 12,
+   "rl": 5,
+   "organ": true,
+   "ch3_6": true
   }
  ]
 }

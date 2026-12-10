@@ -73,6 +73,8 @@ var enraged_tele_mul := 0.85
 var retreat_speed_mul := 2.0
 var backs_off := true
 var approach_slack := 6.0
+## Telegraph time multiplier for variants (under 1 = faster wind-ups).
+var variant_tele := 1.0
 
 func setup(d: Dictionary, w: TileWorld, fx_parent: Node, seed_rng: Rng.Mulberry32) -> void:
 	def = d
@@ -80,6 +82,10 @@ func setup(d: Dictionary, w: TileWorld, fx_parent: Node, seed_rng: Rng.Mulberry3
 	fx_layer = fx_parent
 	rng = seed_rng
 	state = AlienState.create(d)
+	# Alpha and Mutated variants hit harder and wind up faster (aliens.json "variantPower").
+	var vp: Dictionary = d.get("variantPower", {})
+	power["damage"] = float(power["damage"]) * float(vp.get("damage", 1.0))
+	variant_tele = float(vp.get("tele", 1.0))
 	collision_layer = 4
 	collision_mask = 1
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -482,8 +488,10 @@ func strike(h: Hunter, damage: float) -> void:
 		return
 	hit_done = true
 	var dmg := Combat.incoming_damage(damage * (1.15 if enraged else 1.0) * power["damage"], hunter_defense)
-	if h.take_hit(dmg, position) and on_hurt.is_valid():
-		on_hurt.call(dmg)
+	if h.take_hit(dmg, position):
+		on_hit_status(h)
+		if on_hurt.is_valid():
+			on_hurt.call(dmg)
 
 ## Damage from things that are not the current move (projectiles, rings), not limited to once.
 func hurt_by(h: Hunter, damage: float, from: Vector2) -> bool:
@@ -493,6 +501,18 @@ func hurt_by(h: Hunter, damage: float, from: Vector2) -> bool:
 			on_hurt.call(dmg)
 		return true
 	return false
+
+## Mutated variants: every move that lands (not trails or projectiles) carries a status (aliens.json "onHitStatus": [kind, ms]).
+func on_hit_status(h: Hunter) -> void:
+	var st: Array = def.get("onHitStatus", [])
+	if st.is_empty():
+		return
+	var ms := float(st[1])
+	match str(st[0]):
+		"stun": h.stun(ms)
+		"burn": h.ignite(ms)
+		"corrode": h.corrode(ms)
+		"spore": h.spore(ms)
 
 ## Heads for `goal` at `spd`: straight when the way is open, else along an A* path.
 func steer_to(goal: Vector2, spd: float) -> Vector2:
@@ -525,7 +545,7 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 	var delta := h.position - position
 	var dist := delta.length()
 	var speed_mul: float = (enraged_speed_mul if enraged else 1.0) * (float(Content.environment.get("SCALD_SPEED", 0.6)) if slow_ms > 0 else 1.0) * power["speed"]
-	var tele_mul := enraged_tele_mul if enraged else 1.0
+	var tele_mul := (enraged_tele_mul if enraged else 1.0) * variant_tele
 	var spd := float(def["speed"]) * sqrt(S)  # bigger strides, but not fully proportional
 	var m := still()
 	match ai:

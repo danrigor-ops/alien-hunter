@@ -195,6 +195,8 @@ func _watch_hunt(s: HuntScene) -> void:
 		_once("08-part-broken", 0.25)
 	if s.hunt["brokenParts"].size() >= 3 or (a.enraged and s.hunt["brokenParts"].size() >= 2):
 		_once("09-parts-broken", 0.3)
+	if a is KitAlien and (a as KitAlien).phase >= 1:
+		_once("09c-phase", 0.4)
 	if s.ended:
 		_once("10-victory", 0.4)
 
@@ -234,6 +236,7 @@ func on_results_ready(r: ResultsScene) -> void:
 class HuntBot extends RefCounted:
 	var dodged := false
 	var heal_cd := 0.0
+	var kit_dodge_cd := 0
 	var attack_cd := 0
 	var last_hp := 0
 	var n := 0
@@ -317,6 +320,22 @@ class HuntBot extends RefCounted:
 			out["item"] = true
 			return out
 		var to_a := a.position - h.position
+		# Kit aliens: run from a pull or a ground trail, roll through a ring or away from bolts.
+		if a.has_method("bot_active"):
+			var ka: Dictionary = a.call("bot_active", h)
+			if ka.get("run", false):
+				var rv: Vector2 = ka["away"]
+				out["moveX"] = rv.x
+				out["moveY"] = rv.y
+				return out
+			if ka.get("dodge", false) and kit_dodge_cd <= 0 and h.state == "normal":
+				kit_dodge_cd = 40
+				var dv: Vector2 = ka["away"]
+				out["dodge"] = true
+				out["moveX"] = dv.x
+				out["moveY"] = dv.y
+				return out
+		kit_dodge_cd -= 1
 		# Dodge a telegraphed attack late in its wind-up, away from the alien.
 		if a.ai != "telegraph" and a.get("burrowed") != true:
 			dodged = false
@@ -355,6 +374,9 @@ class HuntBot extends RefCounted:
 			var dd := Vector2(r["x"], r["y"]).distance_to(h.position)
 			if r["id"] == "body" or (stuck_ms > 0):
 				dd += 120.0
+			# A part whose standing spot is inside a wall (a tall alien with its back to the wall) is out of reach for now.
+			if s.world.is_solid_at(Vector2(r["x"] + 18, r["y"] + 16)) and s.world.is_solid_at(Vector2(r["x"] - 18, r["y"] + 16)):
+				dd += 2000.0
 			if dd < best:
 				best = dd
 				target_region = r
@@ -417,6 +439,8 @@ class HuntBot extends RefCounted:
 
 	## Whether the telegraphed move will reach the hunter, and which way to roll.
 	func _threat(a: AlienBase, h: Hunter) -> Dictionary:
+		if a.has_method("bot_threat"):
+			return a.call("bot_threat", h)
 		var to_a := a.position - h.position
 		var id: String = a.move["id"]
 		var side := Vector2(-to_a.normalized().y, to_a.normalized().x)

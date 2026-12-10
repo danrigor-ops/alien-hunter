@@ -221,6 +221,204 @@
     "rl": 5,
     "text": "Arc hazards barely hurt it; steam vents scald it badly. It retreats once, near 45%."
    }
+  ],
+  "gravemolt": [
+   {
+    "rl": 1,
+    "text": "Synthera burrower from The Spill. It eats metal and grows a magnet from what it eats."
+   },
+   {
+    "rl": 2,
+    "text": "Magnet Haul drags you in before it crushes. Run straight out of the ring or roll to slip the pull."
+   },
+   {
+    "rl": 3,
+    "text": "The slag plates turn half of every body hit. Break them, or hit the parts."
+   },
+   {
+    "rl": 4,
+    "text": "Break the crown to end the haul, the claws to end Burrow Rush, the plates to stop the scrap storm. Cut the tail to stop the slam."
+   },
+   {
+    "rl": 5,
+    "text": "Arc hurts it more; heat less. Gravity snares hold it. It retreats twice, near 60% and 30%."
+   }
+  ],
+  "nullweaver": [
+   {
+    "rl": 1,
+    "text": "Veilborn weaver from the deep Ghost Rail. It steps out of the world and back in behind you."
+   },
+   {
+    "rl": 2,
+    "text": "When it fades, a ring marks where it will reappear: get out of that ring, not away from where it was."
+   },
+   {
+    "rl": 3,
+    "text": "Veil Web pins you in place for a moment. Roll clear of the marked circles."
+   },
+   {
+    "rl": 4,
+    "text": "Break the eyes to stop the threadline, the loom to stop the phase step, the spinnerets to end the webs. Cut the forelegs to stop the scissor."
+   },
+   {
+    "rl": 5,
+    "text": "Heat hurts it more; arc less. Shock traps hold it. It retreats once, near half health."
+   }
+  ],
+  "railreaper": [
+   {
+    "rl": 1,
+    "text": "Synthera grown through a Ghost Rail train. It runs on the old lines and shoots along them."
+   },
+   {
+    "rl": 2,
+    "text": "Rail Shot tracks you while it charges, then locks. Sidestep when the line turns white."
+   },
+   {
+    "rl": 3,
+    "text": "Derail runs straight. Put a wall behind you and it stuns itself."
+   },
+   {
+    "rl": 4,
+    "text": "Break the spine to end the rail shot, the wheels to stop Derail (it topples), the headlamp to stop the spark line. Break the scythes to end the reap."
+   },
+   {
+    "rl": 5,
+    "text": "Heat hurts it more; arc barely scratches it. Gravity snares hold it. It retreats twice."
+   }
+  ],
+  "mawdrone": [
+   {
+    "rl": 1,
+    "text": "Synthera drone carrier from Skygrave Port. Helix built it to guard freight."
+   },
+   {
+    "rl": 2,
+    "text": "Its drones home in slowly. Turn sharply or roll as they arrive; they cannot turn fast."
+   },
+   {
+    "rl": 3,
+    "text": "Acid Spray corrodes you: you take more damage until it wears off."
+   },
+   {
+    "rl": 4,
+    "text": "Break the pods to stop the drones, the rotors to stop the dive (it slows), the eyes to stop the spray. Break the maw to end the bite."
+   },
+   {
+    "rl": 5,
+    "text": "Arc hurts it more. Shock traps hold it. It retreats once."
+   }
+  ],
+  "voidmanta": [
+   {
+    "rl": 1,
+    "text": "Veilborn ray that swims through Skygrave's dead gravity field."
+   },
+   {
+    "rl": 2,
+    "text": "Gravity Well pulls you in, then crushes. Run straight out or roll to slip it."
+   },
+   {
+    "rl": 3,
+    "text": "Gravity Wave is a ring that grows from it. Roll through the ring as it reaches you."
+   },
+   {
+    "rl": 4,
+    "text": "Break the gland to end the well, the wings to stop the glide, the crest to stop the void rain. Cut the tail to stop the lash."
+   },
+   {
+    "rl": 5,
+    "text": "Heat hurts it more; arc less. Shock traps hold it. It retreats once."
+   }
+  ],
+  "crown_wyrm_9": [
+   {
+    "rl": 1,
+    "text": "Broodkin apex from the Skygrave shipment. Helix calls it the ninth Crown Wyrm; nobody has seen the other eight."
+   },
+   {
+    "rl": 2,
+    "text": "Phase one: bite, plasma breath, coil and dive. At two-thirds health it rises: brood rain and the Royal Decree ring."
+   },
+   {
+    "rl": 3,
+    "text": "At one third its crown splits the air: the Sovereign Beam tracks you, then locks. Sidestep on white."
+   },
+   {
+    "rl": 4,
+    "text": "Break the jaws to end the breath, the fins to stop the dive, the crown to end the decree. Cut the tail to stop the coil. The crown hides its cortex."
+   },
+   {
+    "rl": 5,
+    "text": "Heat hurts it less. Gravity snares hold it. It does not retreat."
+   }
+  ],
+  "neurotyrant": [
+   {
+    "rl": 1,
+    "text": "Veilborn mind from the Cradle's neural network. Helix tried to make it think for them."
+   },
+   {
+    "rl": 2,
+    "text": "Mind Lance stuns. Sidestep the line before it fires; the Synapse Hood stops the stun."
+   },
+   {
+    "rl": 3,
+    "text": "Psi orbs home in slowly. Turn hard and they overshoot."
+   },
+   {
+    "rl": 4,
+    "text": "Break the eye to end the lance, the lobes to end the psi wave, the spine to stop the orbs. Cut the tendrils to end the lash."
+   },
+   {
+    "rl": 5,
+    "text": "Arc hurts it more; heat less. Shock traps hold it. It retreats once."
+   }
+  ],
+  "synapse_colossus": [
+   {
+    "rl": 1,
+    "text": "Synthera apex from the Cradle: Helix's machine half of the mind they were building."
+   },
+   {
+    "rl": 2,
+    "text": "Phase one: sweep, slam, fallout and march. At 60% the coils wake: discharge beams and ground faults."
+   },
+   {
+    "rl": 3,
+    "text": "At 30% the reactor goes critical: Meltdown rings grow from it. Roll through the ring as it reaches you."
+   },
+   {
+    "rl": 4,
+    "text": "The vents turn half of every body hit; break them to expose the reactor. Break the legs to topple it and end the march."
+   },
+   {
+    "rl": 5,
+    "text": "Heat hurts it more; arc barely. Gravity snares hold it. It does not retreat."
+   }
+  ],
+  "broodmother": [
+   {
+    "rl": 1,
+    "text": "Broodkin apex at the heart of the Cradle. Every Broodkin in the city is her line."
+   },
+   {
+    "rl": 2,
+    "text": "Four phases. At 75% acid rain starts. At 50% she devours: run out of the pull. At 25% the floor erupts toward you."
+   },
+   {
+    "rl": 3,
+    "text": "Primordial Cry is a growing ring that stuns. Roll through it as it reaches you."
+   },
+   {
+    "rl": 4,
+    "text": "Break the egg chambers to end the brood and the acid, the crown to end the cry, the mandibles to end the bite. Cut the talons to stop the skitter."
+   },
+   {
+    "rl": 5,
+    "text": "Arc and heat both hurt. Gravity snares hold her. She does not retreat."
+   }
   ]
  }
 }

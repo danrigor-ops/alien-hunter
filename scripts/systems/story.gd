@@ -31,6 +31,10 @@ static func _trigger_met(save: Dictionary, step: Dictionary) -> bool:
 	match t["kind"]:
 		"clear":
 			return int(save["clears"].get(t["contractId"], 0)) > 0 or save["flags"].has("cleared:%s" % t["contractId"])
+		"clear_any":
+			for id in t["contractIds"]:
+				if int(save["clears"].get(id, 0)) > 0 or save["flags"].has("cleared:%s" % id):
+					return true
 		"flag":
 			return save["flags"].has(t["flag"])
 		"capture":
@@ -107,6 +111,9 @@ static func choose(save: Dictionary, choice_id: String, option_id: String) -> Di
 			if o["id"] == option_id:
 				var s := SideQuests.add_standing(save, o.get("standing", {}))
 				s["story"]["choices"][choice_id] = option_id
+				for f in o.get("grants", []):
+					if not s["flags"].has(f):
+						s["flags"].append(f)
 				return s
 	push_error("Unknown choice %s/%s" % [choice_id, option_id])
 	return save
@@ -119,4 +126,15 @@ static func objective_line(save: Dictionary) -> String:
 	for ch in chapters():
 		if ch.get("blocked", false) and not save["flags"].has(chapter_flag(ch["n"])):
 			return "CH%d %s: not in this build yet." % [int(ch["n"]), ch["title"]]
+	var e := ending(save)
+	if not e.is_empty():
+		return "Story complete: %s. The Guild board stays open." % e["title"]
 	return "Story complete. The Guild board stays open."
+
+## The ending chosen at the end of Chapter 6, or {}.
+static func ending(save: Dictionary) -> Dictionary:
+	var id: String = save["story"]["choices"].get("ending", "")
+	for e in Content.story.get("ENDINGS", []):
+		if e["id"] == id:
+			return e
+	return {}

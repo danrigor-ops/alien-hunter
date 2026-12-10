@@ -6,7 +6,7 @@ const BASE_HP := 100
 static func hunter_stats(save: Dictionary) -> Dictionary:
 	var s := {
 		"maxHp": BASE_HP, "attack": 10, "defense": 0, "partDamageMult": 1.0, "revealCloak": false, "revealDecoys": false,
-		"corrosionResist": false, "statusGuard": false, "stunResist": false, "steadfast": false, "burnResist": false,
+		"corrosionResist": false, "statusGuard": false, "stunResist": false, "steadfast": false, "burnResist": false, "pullResist": false,
 		"weaponClass": "mono_blade", "moveSpeedMult": 1.0, "dodgeCostMult": 1.0, "dodgeIframeMs": 0, "skillCostMult": 1.0,
 		"staminaRegenMult": 1.0, "healMult": 1.0,
 		"gear": {},
@@ -27,7 +27,7 @@ static func hunter_stats(save: Dictionary) -> Dictionary:
 		s["defense"] += int(st.get("defense", 0))
 		s["maxHp"] += int(st.get("maxHp", 0))
 		s["partDamageMult"] *= float(st.get("partDamageMult", 1.0))
-		for flag in ["revealCloak", "revealDecoys", "corrosionResist", "statusGuard", "stunResist", "steadfast", "burnResist"]:
+		for flag in ["revealCloak", "revealDecoys", "corrosionResist", "statusGuard", "stunResist", "steadfast", "burnResist", "pullResist"]:
 			s[flag] = s[flag] or bool(st.get(flag, false))
 		if def.has("look"):
 			s["looks"][slot] = def["look"]

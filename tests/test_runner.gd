@@ -73,6 +73,8 @@ func _ready() -> void:
 			want_st["defense"] = int(want_st["defense"]) + 6  # v0.41: Chitin Plate Rig absorbed Hex Gauntlets (+6)
 		var got_st := Stats.hunter_stats(looks[i])
 		got_st.erase("gear")  # port-only field (equipped ids for the layered hunter art)
+		check(got_st["pullResist"] == false, "stats %d: no pull resist from starting gear" % i)
+		got_st.erase("pullResist")  # port-only flag (Chapter 3+ gear)
 		check(same(got_st, want_st), "stats %d: %s" % [i, str(Stats.hunter_stats(looks[i]))])
 	var rich := s0.duplicate(true)
 	rich["credits"] = 99999
@@ -172,6 +174,7 @@ func _extra_checks() -> void:
 	var fz := Hunt.finalize(sz["save"], sz["hunt"])
 	check(fz["sizeRecords"].has("Hexstalker") and fz["pendingRewards"].has("size"), "size record kept on success")
 	_slice3_checks()
+	_ch3_6_checks()
 
 ## Port of the web rules for story, quests, capture, gathering, hazards, modifiers and double threat.
 func _slice3_checks() -> void:
@@ -254,3 +257,125 @@ func _slice3_checks() -> void:
 	xs["research"][ex["species"]] = {"rlXp": 100000, "src": int(ex["src"])}
 	var xd := Research.exchange(xs, ex)
 	check(int(xd["research"][ex["species"]]["src"]) == 0 and int(xd["inventory"].get(ex["itemId"], 0)) == 1, "exchange spends SRC")
+
+## Chapters 3-6: data integrity for every contract, table, recipe and rig, and the story run to an ending.
+func _ch3_6_checks() -> void:
+	var bad := []
+	for c in Content.contracts:
+		if not Content.aliens.has(c["targetAlienId"]):
+			bad.append("%s target" % c["id"])
+		for tid in c["rewardTableIds"]:
+			if not Content.reward_tables_by_id.has(tid):
+				bad.append("%s table %s" % [c["id"], tid])
+		var reg: Dictionary = Content.regions.get(c["zoneId"], {})
+		for site in c["trackSites"] + [c["lairSite"]]:
+			if not reg.get("areas", {}).has(site["area"]) or not reg["areas"][site["area"]]["map"]["points"].has(site["point"]):
+				bad.append("%s site %s/%s" % [c["id"], site["area"], site["point"]])
+	check(bad.is_empty(), "contracts point at real aliens, tables and sites: %s" % str(bad))
+	bad = []
+	for t in Content.reward_tables:
+		for r in t["rolls"]:
+			if not Content.items.has(r["itemId"]):
+				bad.append("%s/%s" % [t["id"], r["itemId"]])
+	for r in Content.recipes:
+		if not Content.items.has(r["outputItemId"]):
+			bad.append("recipe out %s" % r["id"])
+		for m in r["materials"]:
+			if not Content.items.has(m):
+				bad.append("recipe %s needs %s" % [r["id"], m])
+	check(bad.is_empty(), "every reward and recipe item exists: %s" % str(bad))
+	# Every material a recipe needs drops somewhere (or is itself crafted).
+	var drops := {}
+	for gk in Content.gathering.get("GATHER_KINDS", {}).values():
+		drops[gk["itemId"]] = true
+	for t in Content.reward_tables:
+		for r in t["rolls"]:
+			drops[r["itemId"]] = true
+	bad = []
+	for r in Content.recipes:
+		for m in r["materials"]:
+			if not drops.has(m) and not Content.recipes_by_id.has(m) and Content.items[m].get("kind") != "gear":
+				bad.append(m)
+	check(bad.is_empty(), "every recipe material can be obtained: %s" % str(bad))
+	# Kit rigs: every move has a kit entry and every part a sprite and a broken sprite.
+	bad = []
+	var kits := 0
+	for id in Content.aliens:
+		var a: Dictionary = Content.aliens[id]
+		if not a.has("kit"):
+			continue
+		kits += 1
+		var kit: Dictionary = a["kit"]
+		for m in a["moves"]:
+			if not kit["moves"].has(m):
+				bad.append("%s move %s" % [id, m])
+		for p in a["parts"]:
+			if not kit["parts"].has(p["id"]) or not Art.has("%s-%s" % [kit["art"], p["id"]]) or not Art.has("%s-%s-broken" % [kit["art"], p["id"]]):
+				bad.append("%s part %s" % [id, p["id"]])
+			for dm in p["onBreakDisableMoves"]:
+				if not a["moves"].has(dm):
+					bad.append("%s part %s disables unknown %s" % [id, p["id"], dm])
+		for f in ["body-0", "body-1", "body-rage-0", "body-rage-1"]:
+			if not Art.has("%s-%s" % [kit["art"], f]):
+				bad.append("%s %s" % [id, f])
+		var fp := float(a["footprint"]["w"]) * float(a["sizeScale"]) * 1.12
+		if fp + 16 > 192:
+			bad.append("%s too wide for a 3x door" % id)
+	check(kits == 15 and bad.is_empty(), "15 kit aliens (9 species, 6 of the variants) are complete: %d %s" % [kits, str(bad)])
+	for e in Content.exchange.get("EXCHANGE", []):
+		check(Content.items.has(e["itemId"]), "exchange item %s exists" % e["itemId"])
+	# Story: chapters 3-6 are authored, every scene exists, and a full run reaches an ending.
+	var scenes: Dictionary = Content.story["CUTSCENES"]
+	for ch in Story.chapters():
+		check(not ch.has("blocked") and not ch["steps"].is_empty(), "chapter %d authored" % int(ch["n"]))
+		for st in ch["steps"]:
+			check(not st.has("scene") or scenes.has(st["scene"]), "scene %s exists" % st.get("scene", ""))
+			var tr: Dictionary = st["trigger"]
+			for cid in tr.get("contractIds", [tr.get("contractId", "HX-017")]):
+				check(Content.contracts_by_id.has(cid), "story contract %s exists" % cid)
+	var s := Game.default_save()
+	var guard := 0
+	while guard < 80:
+		guard += 1
+		var pos := Story.active_step(s)
+		if pos.is_empty():
+			break
+		var st: Dictionary = pos["step"]
+		var tr: Dictionary = st["trigger"]
+		match tr["kind"]:
+			"talk":
+				s = Story.talk_to(s, tr["npc"])["save"]
+			"clear":
+				s["clears"][tr["contractId"]] = 1
+				s = Story.advance(s)["save"]
+			"clear_any":
+				s["clears"][tr["contractIds"][0]] = 1
+				s = Story.advance(s)["save"]
+			"capture":
+				s["flags"].append("captured:%s" % tr["contractIds"][0])
+				s = Story.advance(s)["save"]
+		if st["id"] == "ch4_briefing":
+			check(s["flags"].has("region.ghost_rail.full_access"), "Chapter 4 opens the full Ghost Rail")
+	check(s["flags"].has("story.chapter_6.completed") and s["flags"].has("story.ch3.alpha_study"), "story runs to the end of Chapter 6")
+	check(Story.ending(s).is_empty(), "no ending until it is chosen")
+	var e := Story.choose(s, "ending", "research")
+	check(Story.ending(e)["id"] == "research" and e["flags"].has("ending.research"), "the ending choice records and grants its flag")
+	check(Story.objective_line(e).contains("CONTROLLED RESEARCH"), "the objective line names the ending")
+	check(Story.choose(e, "ending", "liberation") == e, "the ending is chosen once")
+	var opts: Array = scenes["ch6_finale_done"]["choice"]["options"]
+	check(opts.size() == 3, "three endings")
+	# Postgame: apex replays unlock after their chapter.
+	check(Content.contracts_by_id["BM-025"]["unlockConditions"].has("story.chapter_6.completed"), "Broodmother replay is postgame")
+	# Promotions for the new ranks.
+	for r in [11, 16, 21, 26]:
+		var pr := Rank.promotion_for(r)
+		check(not pr.is_empty() and Content.contracts_by_id.has(pr["contractId"]), "HR%d promotion authored" % r)
+	# Variant power: Alphas hit harder and wind up faster.
+	var va: Dictionary = Content.aliens["gravemolt_alpha"]
+	check(float(va["variantPower"]["damage"]) > 1.0 and float(va["variantPower"]["tele"]) < 1.0 and int(va["maxHp"]) > int(Content.aliens["gravemolt"]["maxHp"]), "Alpha Gravemolt is tougher")
+	check(Content.aliens["sporemother_mutated"]["onHitStatus"][0] == "burn", "Mutated Sporemother burns on hit")
+	# Stats: pull resistance from the new gear.
+	var g := Game.default_save()
+	g["inventory"]["lodestone_greaves"] = 1
+	g["equipped"]["legs"] = "lodestone_greaves"
+	check(Stats.hunter_stats(g)["pullResist"] == true, "Lodestone Greaves resist pulls")

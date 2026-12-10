@@ -1,10 +1,11 @@
 # Alien Hunter: Neon Nexus (Godot 4 port)
 
-Godot 4.5 port of the web build (Phaser v0.36.1) with the same game systems. Version 0.50.0 has every
-system and every contract of the web build: all nine species at the new huge size (each hunt's target is about
-3x the hunter's height on average, sometimes bigger), multi-area hunts, hazards, gathering and free roam,
-capture and traps, mission modifiers, the double threat, Chapters 0 to 2 of the story with side quests,
-the Augment Clinic and the SRC exchange. Armor is 3 slots (helmet, upper body, lower body) plus the weapon.
+Godot 4.5 port of the web build (Phaser v0.36.1) with the same game systems, now past it. Version 0.51.0
+has the whole story, prologue to Chapter 6 with three endings, and all 18 species of the design roster at
+the huge size (each hunt's target is about 3x the hunter's height on average, sometimes bigger; the three
+apex bosses are bigger still and fight in phases), 18 Alpha and Mutated variants, six regions, multi-area
+hunts, hazards, gathering and free roam, capture and traps, mission modifiers, the double threat, side
+quests, the Augment Clinic and the SRC exchange. Armor is 3 slots (helmet, upper body, lower body) plus the weapon.
 All in-game art is code-drawn placeholder art, ready to be swapped for SpriteCook exports. The title key
 art and logo are final.
 
@@ -31,16 +32,24 @@ The first open imports about 700 placeholder images, which takes a minute.
   modifiers, free roam), Bioforge (craft), Augment Clinic, Supply Market (medgels, traps, selling),
   Xenobiology Institute (SRC exchange), Hunter Quarters (locker), and the story cast. Amber markers point
   at the next story step, cyan ones at side quests. Esc in the hub opens the Journal and field research.
-- All 16 contracts: HX-017, RF-002, GW-004, VS-006, MB-011, SM-013, GM-014, IM-015, AC-016, the variants
-  RF-A11, GW-M21, HX-A31, HX-M41, the double threat DT-501, and the story missions ST-101 and ST-201.
+- 41 contracts. Guild hunts for all 18 species (HX-017 to BM-025), 16 variant hunts (Alphas: Rifthound,
+  Hexstalker, Voltshrike, Mirebelcher, Guttermaw, Ironmaw, Gravemolt, Railreaper, Mawdrone, Neurotyrant;
+  Mutated: Glasswraith, Hexstalker, Sporemother, Ashcrawler, Voidmanta, Neurotyrant), the double threat
+  DT-501, and the story missions ST-101, ST-201, ST-301, ST-401, ST-501 and ST-601.
+- Six regions of six areas each: Neon Core, Rust Warrens, The Spill, the Ghost Rail line, Skygrave Port
+  and The Cradle (plus the Ghost Rail training sector).
 - Hunts across a region's areas: exits, sealed shortcuts, a target that follows you through doors or
   flees to the next area. Arc and steam hazards hit you and the target (arc stuns it, steam slows it).
   Gathering nodes fill a field pack you bank at the Guild beacon; a failed hunt loses what is unbanked.
 - Capture: Shock Traps and Gravity Snares (T to lay), 25% health threshold, contain with E.
   Opens with Dr Kade's licence in Chapter 2.
 - Mission modifiers: Storm Grid, Frenzied Target, Lean Supplies, Rush Order (+credits and HRXP).
-- Story: prologue, Chapter 1 (Voltshrike) and Chapter 2 (Guttermaw) with cutscenes, one-time choices,
-  faction standing and 6 side quests. Later chapters wait on their regions and species, as in the web build.
+- Story: prologue and Chapters 1 to 6 (Voltshrike, Guttermaw, Gravemolt, Railreaper, Crown Wyrm-9, and the
+  Neurotyrant, Synapse Colossus and Broodmother) with cutscenes, one-time choices, faction standing and
+  6 side quests. Chapter 6 ends in one of three endings (Containment, Controlled Research, Liberation);
+  every ending keeps the board open for postgame hunts and apex replays. Chapters 3 to 6 text is proposed.
+- Apex bosses (Crown Wyrm-9, Synapse Colossus, Broodmother) fight in three or four phases; each phase
+  adds attacks. Hunter Rank promotions at HR 11, 16, 21 and 26.
 - Results with seeded reward opportunities, Hunter Rank, research for each target, hazards and gathering.
   Save format v17 (web v16 saves upgrade on load).
 - Fixes over the web build: shots stop at walls, and aliens path around walls (A* grid).
@@ -56,6 +65,11 @@ Nothing in the code changes; the game checks these paths at start-up.
   `FRAME_ANIMS` in `scripts/actors/hexstalker.gd` (`idle`, `walk`, `slash_r_windup`, `slash_r`, ... `death`).
   When it exists, the code-drawn rig is hidden. Hit areas are the Hurtbox nodes under the alien's Rig and
   stay as they are; press F3 in a hunt to check they still line up with the new art.
+- **Chapter 3-6 species:** each is a body (`<art>-body-0/1`, `<art>-body-rage-0/1`) plus one sprite per part
+  (`<art>-<part>`, `<art>-<part>-broken`), facing right with the feet at the body's origin. Art prefixes:
+  gv Gravemolt, nw Nullweaver, rr Railreaper, md Mawdrone, vm Voidmanta, cw Crown Wyrm-9, nt Neurotyrant,
+  sc Synapse Colossus, bm Broodmother. Drop same-named PNGs in `res://art/final/`; if a part moves, update
+  its `kit.parts.<id>.at` and the part's `region` in `data/aliens.json`.
 - **Any single image:** put a PNG with the same name in `res://art/final/` (for example
   `art/final/icon-hex_chitin.png`) and it replaces `art/placeholder/<name>.png`.
 - **Sound:** put `res://audio/<name>.wav` or `.ogg` to replace a synthesized effect.
@@ -67,14 +81,18 @@ SpriteCook's Godot character export produces SpriteFrames; rename its animations
   Run it with `cd web && npm install && npm run dev`.
 - `data/` game data as JSON. First generated from the web source by `tools/dump-data.ts`; since v0.41.0
   the JSON here is the source of truth (the web data still has 5 armor slots).
-- `art/placeholder/` code-drawn art baked from the web source by `tools/bake-art.ts`. `art/title/` final title art.
+- `art/placeholder/` code-drawn art baked from the web source by `tools/bake-art.ts`, plus the Chapter 3-6
+  species, icons and weapons drawn by `tools/kit_art.py`. `art/title/` final title art.
+- `tools/ch3_6.py` writes the Chapter 3-6 content (species, items, loot, gear, contracts, story, variants)
+  into `data/`; `tools/build_regions.py` builds Skygrave Port and The Cradle. The nine new species run on one
+  data-driven script, `scripts/actors/kit_alien.gd`, whose moves are listed in each species' `kit`.
 - `scripts/core` content, save, sfx. `scripts/systems` rules (loot, damage, crafting, rank, research, hunt
   settlement). `scripts/actors` hunter and aliens. `scripts/world` hub and hunt scenes. `scripts/ui` screens.
 - `tests/test_runner.tscn` checks the systems against results from the web code (`tests/ts_fixtures.json`).
 
 ## Checks
 ```
-godot --headless res://tests/test_runner.tscn               # 102 rule checks
+godot --headless res://tests/test_runner.tscn               # 470 rule checks
 godot --headless res://scenes/title.tscn -- --bot-test      # autopilot plays HX-017 to the end
 godot res://scenes/title.tscn -- --tour=/tmp/shots          # autopilot tour with screenshots
 ```

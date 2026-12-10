@@ -159,7 +159,8 @@ func _ready() -> void:
 		a.setup(Content.aliens[st[0]], world, overlay, Rng.make(Rng.hash_string("%s|alien%s" % [hunt["huntId"], "2" if st[2] == "second" else ""])))
 		a.set_sight({"revealCloak": stats["revealCloak"], "revealDecoys": stats["revealDecoys"]})
 		if mods.has("frenzy"):
-			a.power = {"speed": float(Content.modifiers["FRENZY_SPEED"]), "damage": float(Content.modifiers["FRENZY_DAMAGE"])}
+			a.power["speed"] = float(a.power["speed"]) * float(Content.modifiers["FRENZY_SPEED"])
+			a.power["damage"] = float(a.power["damage"]) * float(Content.modifiers["FRENZY_DAMAGE"])
 		var q := {"a": a, "slot": st[2], "area": st[1]["area"], "spot": spot, "ended": "", "revealHandled": false, "weakHandled": false}
 		quarries.append(q)
 		_wire(q)
@@ -204,6 +205,8 @@ func _wire(q: Dictionary) -> void:
 	var nm: String = a.def["species"]
 	a.part_broken.connect(func(id): _on_break(a, id))
 	a.enraged_now.connect(func(): hud.banner("%s ENRAGED" % nm.to_upper(), a.def["enrageText"], Pal.MAGENTA))
+	if a is KitAlien:
+		(a as KitAlien).phase_changed.connect(func(n, text): hud.banner("%s // PHASE %d" % [nm.to_upper(), n + 1], text, Pal.MAGENTA))
 	a.retreated.connect(func():
 		objective = "Pursue the %s" % nm
 		hud.banner("TARGET RETREATING", "The %s is breaking off to cover. Follow it." % nm, Pal.AMBER))
@@ -213,6 +216,8 @@ func _wire(q: Dictionary) -> void:
 
 func _make_alien(id: String) -> AlienBase:
 	var def: Dictionary = Content.aliens[id]
+	if def.has("kit"):
+		return KitAlien.new()
 	match Content.species_key(def):
 		"hexstalker": return Hexstalker.new()
 		"rifthound": return Rifthound.new()

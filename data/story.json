@@ -777,6 +777,760 @@
      "text": "Clean. Here is the trick: hit the crest the moment it starts to shimmer. It cannot cloak with a cracked eye."
     }
    ]
+  },
+  "ch3_briefing": {
+   "id": "ch3_briefing",
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Vale pointed us at The Spill and, for once, he was telling the truth. Crane crews are going missing."
+    },
+    {
+     "who": "jax",
+     "text": "Two things are loose out there. Something that rams cranes, and something that walks through fire."
+    },
+    {
+     "who": "mara",
+     "text": "Clear the Ironmaw first. Then the Ashcrawler. I want to know what Helix is feeding in those smelters."
+    }
+   ]
+  },
+  "ch3_ironmaw_done": {
+   "id": "ch3_ironmaw_done",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "The Ironmaw's hide has bolts in it. Not stuck in it. Grown round them, on purpose, like a graft."
+    },
+    {
+     "who": "sera",
+     "text": "Bring me the Ashcrawler too. If it has the same grafts, this is a production line."
+    }
+   ]
+  },
+  "ch3_ashcrawler_done": {
+   "id": "ch3_ashcrawler_done",
+   "lines": [
+    {
+     "who": "jax",
+     "text": "Ashcrawler's down. Its claws have a Helix part number etched into the bone."
+    },
+    {
+     "who": "jax",
+     "text": "Sera will want to see this. Go."
+    }
+   ]
+  },
+  "ch3_kade": {
+   "id": "ch3_kade",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "Synthera. That is the word Helix uses in their filings. Alien tissue grown through machine parts until you cannot tell which is which."
+    },
+    {
+     "who": "sera",
+     "text": "They are not finding these. They are making them. And they are making bigger ones, Alphas, to see how far it goes."
+    },
+    {
+     "who": "sera",
+     "text": "I need an Alpha on my table. The Guild has posted a hunt for Helix's prize Ironmaw: IM-A81. Bring it down."
+    }
+   ]
+  },
+  "ch3_alpha_done": {
+   "id": "ch3_alpha_done",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "Alpha tissue grows twice as fast as the standard line, and it carries the same graft marks. Same lab, newer recipe."
+    },
+    {
+     "who": "sera",
+     "text": "The Spill smelters are the farm. Talk to Nyx. If anyone can read where the product goes, it is her."
+    }
+   ]
+  },
+  "ch3_nyx": {
+   "id": "ch3_nyx",
+   "lines": [
+    {
+     "who": "nyx",
+     "text": "Smelter ledgers. Helix feeds scrap to something in Gravemolt Pit and ships out whatever it grows, by the tonne."
+    },
+    {
+     "who": "nyx",
+     "text": "I can wipe the pit's control system tonight. Or you can hand the ledgers to Strake and let Aegis lock The Spill down."
+    }
+   ],
+   "choice": {
+    "id": "ch3_ledger",
+    "prompt": "WHAT HAPPENS TO THE SMELTER LEDGERS?",
+    "options": [
+     {
+      "id": "circuit",
+      "label": "LET NYX WIPE THE PIT",
+      "standing": {
+       "circuit": 1,
+       "helix": -1
+      },
+      "reply": [
+       {
+        "who": "nyx",
+        "text": "Done before midnight. Whatever is in that pit is about to get very hungry."
+       }
+      ]
+     },
+     {
+      "id": "aegis",
+      "label": "GIVE THEM TO MARSHAL STRAKE",
+      "standing": {
+       "aegis": 1
+      },
+      "reply": [
+       {
+        "who": "nyx",
+        "text": "Strake? Fine. She will lock it down. She will lock you down too, one day."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "ch3_finale_brief": {
+   "id": "ch3_finale_brief",
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Gravemolt Pit. The thing Helix feeds has a name now, and it is pulling the cranes in."
+    },
+    {
+     "who": "nyx",
+     "text": "The pit went dark the moment I wiped it. The Gravemolt is starving and angry.",
+     "if": {
+      "choice": "ch3_ledger",
+      "option": "circuit"
+     }
+    },
+    {
+     "who": "mara",
+     "text": "Strake's troops have sealed the gates. Nobody is going in but you.",
+     "if": {
+      "choice": "ch3_ledger",
+      "option": "aegis"
+     }
+    },
+    {
+     "who": "jax",
+     "text": "It pulls metal. You carry metal. When the ground starts glowing in a ring, run out of the ring."
+    },
+    {
+     "who": "mara",
+     "text": "It is on the board. Bring it down."
+    }
+   ]
+  },
+  "ch3_gravemolt_reveal": {
+   "id": "ch3_gravemolt_reveal",
+   "lines": [
+    {
+     "who": "jax",
+     "text": "Hear that? Every bolt in the pit is humming."
+    },
+    {
+     "who": "sera",
+     "text": "A Gravemolt. Synthera, large, and that crown on its back is a living lodestone."
+    },
+    {
+     "who": "mara",
+     "text": "Then break the crown."
+    }
+   ]
+  },
+  "ch3_finale_done": {
+   "id": "ch3_finale_done",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "The Gravemolt's magnet coil is tuned. Tuned like a receiver. It was listening for something."
+    },
+    {
+     "who": "lucien",
+     "text": "Hunter. You have cost me a smelter, a pit and a very expensive animal."
+    },
+    {
+     "who": "lucien",
+     "text": "The Spill was a supplier. If you want to see what the product was for, take the Ghost Rail all the way down."
+    },
+    {
+     "who": "mara",
+     "text": "The Guild is posting a standing Gravemolt contract. And the Ghost Rail authority has finally answered my letters."
+    }
+   ]
+  },
+  "ch4_briefing": {
+   "id": "ch4_briefing",
+   "lines": [
+    {
+     "who": "mara",
+     "text": "The Ghost Rail authority has given the Guild full access to the line. Not just the training sector. All of it."
+    },
+    {
+     "who": "jax",
+     "text": "I have been down there. The deep line runs past stations that are not on any map."
+    },
+    {
+     "who": "mara",
+     "text": "Crews keep walking into webs that are not there. Find what spins them. The contract is NW-018."
+    }
+   ]
+  },
+  "ch4_nullweaver_done": {
+   "id": "ch4_nullweaver_done",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "The Nullweaver's silk is half here and half somewhere else. The other half weighs something. I cannot tell you what."
+    },
+    {
+     "who": "sera",
+     "text": "Come to the lab. I need to show you something about the Veil."
+    }
+   ]
+  },
+  "ch4_kade": {
+   "id": "ch4_kade",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "Helix ran dimensional experiments on the Ghost Rail twenty years ago. The official story is that they stopped."
+    },
+    {
+     "who": "sera",
+     "text": "They did not stop. The Nullweaver was born on the wrong side of a door they left open."
+    },
+    {
+     "who": "sera",
+     "text": "I need one alive. Capture a Nullweaver, or a Hexstalker if you cannot, and I will find where the door is."
+    }
+   ]
+  },
+  "ch4_capture_done": {
+   "id": "ch4_capture_done",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "It is singing. Not with its mouth. Through the containment field."
+    },
+    {
+     "who": "sera",
+     "text": "Nyx picked it up on her rig and now she will not stop talking about it. Go and see her."
+    }
+   ]
+  },
+  "ch4_listener": {
+   "id": "ch4_listener",
+   "lines": [
+    {
+     "who": "nyx",
+     "text": "That song came through every speaker I own at once. Then it started using words."
+    },
+    {
+     "who": "listener",
+     "text": "We are the Chorus. We were here before the door. Something on the line is holding it open, and it is wearing a train."
+    },
+    {
+     "who": "listener",
+     "text": "Answer us, hunter, and we will tell you where. Or close your ears, and find it yourself."
+    }
+   ],
+   "choice": {
+    "id": "ch4_signal",
+    "prompt": "THE CHORUS IS ASKING. DO YOU ANSWER?",
+    "options": [
+     {
+      "id": "answer",
+      "label": "ANSWER THE LISTENER",
+      "standing": {
+       "chorus": 1
+      },
+      "reply": [
+       {
+        "who": "listener",
+        "text": "The Alien Nest. Under the graveyard. It runs on the rails and shoots down them. We will be listening."
+       }
+      ]
+     },
+     {
+      "id": "jam",
+      "label": "TELL NYX TO JAM IT",
+      "standing": {
+       "guild": 1
+      },
+      "reply": [
+       {
+        "who": "nyx",
+        "text": "Jammed. It took three tries. It did not sound angry. It sounded patient."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "ch4_finale_brief": {
+   "id": "ch4_finale_brief",
+   "lines": [
+    {
+     "who": "mara",
+     "text": "The Railreaper. Something grown through a Ghost Rail train, and it has been running the dead line for weeks."
+    },
+    {
+     "who": "listener",
+     "text": "It is in the nest. It is the door. Break it and the door closes a little.",
+     "if": {
+      "choice": "ch4_signal",
+      "option": "answer"
+     }
+    },
+    {
+     "who": "jax",
+     "text": "Nyx traced the signal to the Alien Nest anyway. Under the graveyard.",
+     "if": {
+      "choice": "ch4_signal",
+      "option": "jam"
+     }
+    },
+    {
+     "who": "jax",
+     "text": "It charges down the rails. Put a wall behind you. It shoots down them too: step off the line when it turns white."
+    },
+    {
+     "who": "mara",
+     "text": "Story mission ST-401. End it."
+    }
+   ]
+  },
+  "ch4_railreaper_reveal": {
+   "id": "ch4_railreaper_reveal",
+   "lines": [
+    {
+     "who": "jax",
+     "text": "There. That is not a train."
+    },
+    {
+     "who": "sera",
+     "text": "Railreaper. Synthera grown through a carriage. The spine is a rail gun and it is charging."
+    },
+    {
+     "who": "mara",
+     "text": "Get off the rails."
+    }
+   ]
+  },
+  "ch4_finale_done": {
+   "id": "ch4_finale_done",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "The Railreaper's reactor has the same tuning as the Gravemolt's coil. They were both listening for the same thing."
+    },
+    {
+     "who": "listener",
+     "text": "The door is narrower. Not closed. Your city sends its cargo upward now. Look to the port in the sky.",
+     "if": {
+      "choice": "ch4_signal",
+      "option": "answer"
+     }
+    },
+    {
+     "who": "lucien",
+     "text": "Impressive. Truly. The Ghost Rail was a museum. The real work moved to Skygrave years ago."
+    },
+    {
+     "who": "mara",
+     "text": "The Guild is posting a Railreaper contract. And I have a permit for Skygrave Port on my desk that I did not ask for."
+    }
+   ]
+  },
+  "ch5_briefing": {
+   "id": "ch5_briefing",
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Skygrave Port. The orbital freight dock. Helix ships everything through it and Aegis inspects nothing."
+    },
+    {
+     "who": "jax",
+     "text": "Something is guarding the freight and something has eaten the gravity in the freight hall."
+    },
+    {
+     "who": "mara",
+     "text": "Hunt both. MD-020, the Mawdrone. VM-021, the Voidmanta. Then we look in the containers."
+    }
+   ]
+  },
+  "ch5_mawdrone_done": {
+   "id": "ch5_mawdrone_done",
+   "lines": [
+    {
+     "who": "jax",
+     "text": "The Mawdrone's drones were tagged to one container. Freighter Nine. Derelict, officially."
+    }
+   ]
+  },
+  "ch5_voidmanta_done": {
+   "id": "ch5_voidmanta_done",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "The Voidmanta was not eating the gravity. It was hiding something heavy from the scales."
+    },
+    {
+     "who": "jax",
+     "text": "Freighter Nine again. Come and find me, I need to tell you something."
+    }
+   ]
+  },
+  "ch5_jax": {
+   "id": "ch5_jax",
+   "lines": [
+    {
+     "who": "jax",
+     "text": "Twenty years ago I was on the crew that found the first Broodkin. A wrecked hauler, outside the city. Cargo of the dead, we called it."
+    },
+    {
+     "who": "jax",
+     "text": "Helix bought the wreck. Said it was all burned. It was not. It is in Freighter Nine, and it is the original line."
+    },
+    {
+     "who": "jax",
+     "text": "Every Broodkin in this city came from what was in that hauler. Take it to Sera."
+    }
+   ]
+  },
+  "ch5_sera": {
+   "id": "ch5_sera",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "The manifest is real. Crown Wyrm-9: recovered lineage. The ninth of something, and it is alive."
+    },
+    {
+     "who": "sera",
+     "text": "This document proves Helix bred every Broodkin in the city from one stolen wreck. What do we do with it?"
+    }
+   ],
+   "choice": {
+    "id": "ch5_manifest",
+    "prompt": "WHO GETS THE FREIGHTER NINE MANIFEST?",
+    "options": [
+     {
+      "id": "publish",
+      "label": "LEAK IT TO THE CITY",
+      "standing": {
+       "circuit": 1,
+       "helix": -1
+      },
+      "reply": [
+       {
+        "who": "sera",
+        "text": "Then the city knows by morning. Helix will come for us. Good."
+       }
+      ]
+     },
+     {
+      "id": "guild",
+      "label": "KEEP IT FOR THE GUILD",
+      "standing": {
+       "guild": 1
+      },
+      "reply": [
+       {
+        "who": "sera",
+        "text": "Voss will use it carefully. Maybe too carefully."
+       }
+      ]
+     },
+     {
+      "id": "aegis",
+      "label": "HAND IT TO AEGIS",
+      "standing": {
+       "aegis": 1
+      },
+      "reply": [
+       {
+        "who": "sera",
+        "text": "Strake will seal the port. Whatever is in Freighter Nine stays in Skygrave with you."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "ch5_finale_brief": {
+   "id": "ch5_finale_brief",
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Freighter Nine's containment ring failed an hour ago. Crown Wyrm-9 is loose in the containment bay."
+    },
+    {
+     "who": "rhea",
+     "text": "Aegis has sealed Skygrave. I am letting you in. I am not promising to let you out.",
+     "if": {
+      "choice": "ch5_manifest",
+      "option": "aegis"
+     }
+    },
+    {
+     "who": "nyx",
+     "text": "The manifest is everywhere. Helix's stock is falling off a cliff. So is Vale's temper.",
+     "if": {
+      "choice": "ch5_manifest",
+      "option": "publish"
+     }
+    },
+    {
+     "who": "jax",
+     "text": "It is an apex. It fights in phases: it gets new tricks at two-thirds and at one-third. Break the crown before the last one."
+    },
+    {
+     "who": "mara",
+     "text": "Story mission ST-501. Bring it down."
+    }
+   ]
+  },
+  "ch5_wyrm_reveal": {
+   "id": "ch5_wyrm_reveal",
+   "lines": [
+    {
+     "who": "jax",
+     "text": "That is it. That is what was in the hauler."
+    },
+    {
+     "who": "sera",
+     "text": "Crown Wyrm-9. Broodkin, apex. The crown is a cortex. It is thinking at us."
+    },
+    {
+     "who": "mara",
+     "text": "Then stop it thinking."
+    }
+   ]
+  },
+  "ch5_finale_done": {
+   "id": "ch5_finale_done",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "The Sovereign Cortex has a socket in it. Machined. Something was meant to plug into it."
+    },
+    {
+     "who": "lucien",
+     "text": "You have destroyed the oldest living thing in this city. I hope you are proud."
+    },
+    {
+     "who": "lucien",
+     "text": "It does not matter now. The Cradle is complete. Come and see what we made with the pieces."
+    },
+    {
+     "who": "mara",
+     "text": "The Guild will post a Crown Wyrm apex replay for certified hunters. And now we go to the Cradle."
+    }
+   ]
+  },
+  "ch6_briefing": {
+   "id": "ch6_briefing",
+   "lines": [
+    {
+     "who": "mara",
+     "text": "The Cradle. Helix's sealed arcology under the old city. Vale has stopped hiding it."
+    },
+    {
+     "who": "sera",
+     "text": "He is building a mind out of three: Broodkin hive, Synthera machine and the Veil. The Neurotyrant first. It runs their network."
+    },
+    {
+     "who": "mara",
+     "text": "NT-023, then the Synapse Colossus, SC-024. Then whatever is left."
+    }
+   ]
+  },
+  "ch6_neurotyrant_done": {
+   "id": "ch6_neurotyrant_done",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "The Neurotyrant was a router. Its thoughts went somewhere else, to something big. The Colossus."
+    }
+   ]
+  },
+  "ch6_colossus_done": {
+   "id": "ch6_colossus_done",
+   "lines": [
+    {
+     "who": "jax",
+     "text": "The machine half is down. That leaves the hive half, and whatever the Chorus is."
+    },
+    {
+     "who": "nyx",
+     "text": "Vale wants to talk. He is on my rig. Come over before I cut him off."
+    }
+   ]
+  },
+  "ch6_vale": {
+   "id": "ch6_vale",
+   "lines": [
+    {
+     "who": "lucien",
+     "text": "Hunter. You have broken two thirds of a god. The last third is the Broodmother. She is the oldest heart in the city."
+    },
+    {
+     "who": "lucien",
+     "text": "With her, the Chorus has a body. Hive, machine, Veil: one mind. No more hunts. No more aliens in the streets. Peace."
+    },
+    {
+     "who": "listener",
+     "text": "He is not wrong about the peace. He is wrong about who keeps it."
+    },
+    {
+     "who": "nyx",
+     "text": "That is enough. Go and see Voss."
+    }
+   ]
+  },
+  "ch6_finale_brief": {
+   "id": "ch6_finale_brief",
+   "lines": [
+    {
+     "who": "mara",
+     "text": "The Broodmother is in the Primordial Chamber. Four phases, Sera thinks, and each one worse."
+    },
+    {
+     "who": "rhea",
+     "text": "Aegis will burn the Cradle when you are done. Or before, if you take too long."
+    },
+    {
+     "who": "jax",
+     "text": "Break the egg chambers early. That stops the brood and the acid. Run out of the pull. Roll through the rings."
+    },
+    {
+     "who": "mara",
+     "text": "Story mission ST-601. And then the city decides what happens to the door."
+    }
+   ]
+  },
+  "ch6_broodmother_reveal": {
+   "id": "ch6_broodmother_reveal",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "The Broodmother. Every Broodkin heart is a copy of hers."
+    },
+    {
+     "who": "listener",
+     "text": "She is singing to us. We are not answering. Not yet."
+    },
+    {
+     "who": "mara",
+     "text": "End it."
+    }
+   ]
+  },
+  "ch6_finale_done": {
+   "id": "ch6_finale_done",
+   "lines": [
+    {
+     "who": "sera",
+     "text": "She is down. The hive half is gone. The Cradle is dark."
+    },
+    {
+     "who": "listener",
+     "text": "The door is still open. Only a hunter has the standing to choose what happens to it now."
+    },
+    {
+     "who": "mara",
+     "text": "The Guild, Aegis and the Institute all want different things. It is your call, hunter."
+    }
+   ],
+   "choice": {
+    "id": "ending",
+    "prompt": "WHAT HAPPENS TO THE VEIL?",
+    "options": [
+     {
+      "id": "containment",
+      "label": "SEAL THE VEIL",
+      "standing": {
+       "aegis": 1
+      },
+      "grants": [
+       "ending.containment"
+      ],
+      "reply": [
+       {
+        "who": "rhea",
+        "text": "Aegis seals the Cradle and every door under it. The Veil closes. It will not open again on my watch."
+       },
+       {
+        "who": "listener",
+        "text": "Goodbye, then. We will remember you."
+       },
+       {
+        "who": "mara",
+        "text": "Aliens are still in the city, and they will keep coming for a generation. The Guild board stays open."
+       }
+      ]
+     },
+     {
+      "id": "research",
+      "label": "PUT IT UNDER GUILD OVERSIGHT",
+      "standing": {
+       "guild": 1
+      },
+      "grants": [
+       "ending.research"
+      ],
+      "reply": [
+       {
+        "who": "sera",
+        "text": "The Guild and the Institute take the Cradle. Every experiment logged, every sample counted, every door watched."
+       },
+       {
+        "who": "listener",
+        "text": "We will talk, then. Slowly."
+       },
+       {
+        "who": "mara",
+        "text": "Controlled research. Hunters on retainer. The board stays open, and now it has a lab behind it."
+       }
+      ]
+     },
+     {
+      "id": "liberation",
+      "label": "TEAR HELIX DOWN",
+      "standing": {
+       "circuit": 1,
+       "helix": -2
+      },
+      "grants": [
+       "ending.liberation"
+      ],
+      "reply": [
+       {
+        "who": "nyx",
+        "text": "Every Helix server, every patent, every shell company: public by dawn. The Dominion is done."
+       },
+       {
+        "who": "lucien",
+        "text": "You think this ends with me. It ends with whoever buys the pieces."
+       },
+       {
+        "who": "mara",
+        "text": "Then we hunt whatever they make next. The board stays open."
+       }
+      ]
+     }
+    ]
+   }
   }
  },
  "CHAPTERS": [
@@ -960,8 +1714,89 @@
    "region": "The Spill",
    "boss": "Gravemolt",
    "summary": "Synthera is grown from tech-augmented organisms. First Alpha investigations.",
-   "steps": [],
-   "blocked": "Needs The Spill region and its three species."
+   "steps": [
+    {
+     "id": "ch3_briefing",
+     "objective": "Report to Commander Mara Voss about The Spill.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "mara"
+     },
+     "scene": "ch3_briefing"
+    },
+    {
+     "id": "ch3_ironmaw",
+     "objective": "Hunt the Ironmaw in the Magnet Crane Field (IM-015).",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "IM-015"
+     },
+     "scene": "ch3_ironmaw_done"
+    },
+    {
+     "id": "ch3_ashcrawler",
+     "objective": "Hunt the Ashcrawler in the Smelter Yard (AC-016).",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "AC-016"
+     },
+     "scene": "ch3_ashcrawler_done"
+    },
+    {
+     "id": "ch3_kade",
+     "objective": "Bring the graft samples to Dr Sera Kade.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "sera"
+     },
+     "scene": "ch3_kade",
+     "grants": [
+      "story.ch3.alpha_study"
+     ]
+    },
+    {
+     "id": "ch3_alpha",
+     "objective": "Hunt an Alpha for Sera: the Alpha Ironmaw (IM-A81) or the Alpha Rifthound (RF-A11).",
+     "trigger": {
+      "kind": "clear_any",
+      "contractIds": [
+       "IM-A81",
+       "RF-A11"
+      ]
+     },
+     "scene": "ch3_alpha_done"
+    },
+    {
+     "id": "ch3_nyx",
+     "objective": "Ask Nyx Calder where The Spill's product goes.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "nyx"
+     },
+     "scene": "ch3_nyx"
+    },
+    {
+     "id": "ch3_voss",
+     "objective": "Report Gravemolt Pit to Commander Mara Voss.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "mara"
+     },
+     "scene": "ch3_finale_brief",
+     "grants": [
+      "story.ch3.finale_open"
+     ]
+    },
+    {
+     "id": "ch3_finale",
+     "objective": "Bring down the Gravemolt in Pit 2 (story mission ST-301).",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "ST-301"
+     },
+     "scene": "ch3_finale_done"
+    }
+   ]
   },
   {
    "n": 4,
@@ -969,8 +1804,80 @@
    "region": "Ghost Rail",
    "boss": "Railreaper",
    "summary": "Dimensional experiments never stopped. Opens the full Ghost Rail line.",
-   "steps": [],
-   "blocked": "Needs the Nullweaver and Railreaper."
+   "steps": [
+    {
+     "id": "ch4_briefing",
+     "objective": "Report to Commander Mara Voss about the Ghost Rail.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "mara"
+     },
+     "scene": "ch4_briefing",
+     "grants": [
+      "region.ghost_rail.full_access"
+     ]
+    },
+    {
+     "id": "ch4_nullweaver",
+     "objective": "Hunt the Nullweaver on the deep line (NW-018).",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "NW-018"
+     },
+     "scene": "ch4_nullweaver_done"
+    },
+    {
+     "id": "ch4_kade",
+     "objective": "See Dr Sera Kade about the Veil.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "sera"
+     },
+     "scene": "ch4_kade"
+    },
+    {
+     "id": "ch4_capture",
+     "objective": "Capture a Ghost Rail alien alive: the Nullweaver (NW-018) or the Hexstalker (HX-017).",
+     "trigger": {
+      "kind": "capture",
+      "contractIds": [
+       "NW-018",
+       "HX-017"
+      ]
+     },
+     "scene": "ch4_capture_done"
+    },
+    {
+     "id": "ch4_listener",
+     "objective": "Find out what Nyx Calder heard.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "nyx"
+     },
+     "scene": "ch4_listener"
+    },
+    {
+     "id": "ch4_voss",
+     "objective": "Report the signal to Commander Mara Voss.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "mara"
+     },
+     "scene": "ch4_finale_brief",
+     "grants": [
+      "story.ch4.finale_open"
+     ]
+    },
+    {
+     "id": "ch4_finale",
+     "objective": "Stop the Railreaper in the Alien Nest (story mission ST-401).",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "ST-401"
+     },
+     "scene": "ch4_finale_done"
+    }
+   ]
   },
   {
    "n": 5,
@@ -978,8 +1885,74 @@
    "region": "Skygrave Port",
    "boss": "Crown Wyrm-9",
    "summary": "The original Broodkin lineage and a classified shipment.",
-   "steps": [],
-   "blocked": "Needs the Skygrave Port region and its three species."
+   "steps": [
+    {
+     "id": "ch5_briefing",
+     "objective": "Report to Commander Mara Voss about Skygrave Port.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "mara"
+     },
+     "scene": "ch5_briefing"
+    },
+    {
+     "id": "ch5_mawdrone",
+     "objective": "Hunt the Mawdrone in the Docking Bays (MD-020).",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "MD-020"
+     },
+     "scene": "ch5_mawdrone_done"
+    },
+    {
+     "id": "ch5_voidmanta",
+     "objective": "Hunt the Voidmanta in the Zero-G Freight Hall (VM-021).",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "VM-021"
+     },
+     "scene": "ch5_voidmanta_done"
+    },
+    {
+     "id": "ch5_jax",
+     "objective": "Hear what Jax Mercer knows about Freighter Nine.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "jax"
+     },
+     "scene": "ch5_jax"
+    },
+    {
+     "id": "ch5_sera",
+     "objective": "Take the Freighter Nine manifest to Dr Sera Kade.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "sera"
+     },
+     "scene": "ch5_sera"
+    },
+    {
+     "id": "ch5_voss",
+     "objective": "Report to Commander Mara Voss.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "mara"
+     },
+     "scene": "ch5_finale_brief",
+     "grants": [
+      "story.ch5.finale_open"
+     ]
+    },
+    {
+     "id": "ch5_finale",
+     "objective": "Bring down Crown Wyrm-9 (story mission ST-501).",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "ST-501"
+     },
+     "scene": "ch5_finale_done"
+    }
+   ]
   },
   {
    "n": 6,
@@ -987,25 +1960,85 @@
    "region": "The Cradle",
    "boss": "Neurotyrant, Synapse Colossus, Broodmother",
    "summary": "An attempt to join hive, machine and Veil into one mind. Three possible endings.",
-   "steps": [],
-   "blocked": "Needs The Cradle region and its three species."
+   "steps": [
+    {
+     "id": "ch6_briefing",
+     "objective": "Report to Commander Mara Voss about the Cradle.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "mara"
+     },
+     "scene": "ch6_briefing"
+    },
+    {
+     "id": "ch6_neurotyrant",
+     "objective": "Hunt the Neurotyrant in the Neural Network (NT-023).",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "NT-023"
+     },
+     "scene": "ch6_neurotyrant_done"
+    },
+    {
+     "id": "ch6_colossus",
+     "objective": "Bring down the Synapse Colossus in the Experiment Chambers (SC-024).",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "SC-024"
+     },
+     "scene": "ch6_colossus_done"
+    },
+    {
+     "id": "ch6_vale",
+     "objective": "Hear Lucien Vale out on Nyx Calder's rig.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "nyx"
+     },
+     "scene": "ch6_vale"
+    },
+    {
+     "id": "ch6_voss",
+     "objective": "Report to Commander Mara Voss.",
+     "trigger": {
+      "kind": "talk",
+      "npc": "mara"
+     },
+     "scene": "ch6_finale_brief",
+     "grants": [
+      "story.ch6.finale_open"
+     ]
+    },
+    {
+     "id": "ch6_finale",
+     "objective": "Bring down the Broodmother (story mission ST-601), then decide what happens to the Veil.",
+     "trigger": {
+      "kind": "clear",
+      "contractId": "ST-601"
+     },
+     "scene": "ch6_finale_done"
+    }
+   ]
   }
  ],
  "ENDINGS": [
   {
    "id": "containment",
    "title": "CONTAINMENT",
-   "summary": "The Veil is sealed."
+   "summary": "The Veil is sealed. Aegis holds the Cradle; the aliens left in the city are hunted down over a generation.",
+   "flag": "ending.containment"
   },
   {
    "id": "research",
    "title": "CONTROLLED RESEARCH",
-   "summary": "The Guild and Institute take oversight."
+   "summary": "The Guild and the Institute take oversight of the Cradle and the Veil. Hunting continues under contract.",
+   "flag": "ending.research"
   },
   {
    "id": "liberation",
    "title": "LIBERATION",
-   "summary": "Helix Dominion is dismantled."
+   "summary": "Helix Dominion is dismantled and its secrets made public. Whoever buys the pieces is next.",
+   "flag": "ending.liberation"
   }
  ],
  "HUB_CAST": [
@@ -1029,11 +2062,13 @@
  "IDLE_LINES": {
   "mara": [
    "Contracts never close here. Hunt it again tomorrow and the Guild still pays.",
-   "The board is to the north-west. Pick something that will not kill you. Then pick something that might."
+   "The board is to the north-west. Pick something that will not kill you. Then pick something that might.",
+   "Every chapter of this city's trouble ends on my board as a contract. Pick one."
   ],
   "jax": [
    "Break what it fights with first. Everything else is decoration.",
-   "Twenty years and I still check my boots for Riftlings."
+   "Twenty years and I still check my boots for Riftlings.",
+   "Apexes get new tricks as they bleed. Watch for the moment it changes."
   ],
   "sera": [
    "Bring me tissue, not stories. Stories do not fit in a centrifuge.",
