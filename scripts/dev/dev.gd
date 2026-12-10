@@ -240,7 +240,7 @@ class HuntBot extends RefCounted:
 			return out
 		var to_a := a.position - h.position
 		# Dodge a telegraphed attack late in its wind-up, away from the alien.
-		if a.ai != "telegraph":
+		if a.ai != "telegraph" and a.get("burrowed") != true:
 			dodged = false
 		if a.ai == "telegraph" and not a.move.is_empty() and not dodged:
 			var T := float(a.move["telegraphMs"]) * (a.enraged_tele_mul if a.enraged else 1.0)
@@ -252,6 +252,15 @@ class HuntBot extends RefCounted:
 				out["moveX"] = away.x
 				out["moveY"] = away.y
 				return out
+		# Burrowed: keep still so it cannot feel you, and roll away from the eruption circle.
+		if a.get("burrowed") == true:
+			var T3 := float(a.move.get("activeMs", 2600))
+			if a.ai_ms > T3 * 0.7 and to_a.length() < 50.0 * a.S and not dodged:
+				dodged = true
+				out["dodge"] = true
+				out["moveX"] = -to_a.normalized().x
+				out["moveY"] = -to_a.normalized().y
+			return out
 		var winding := false
 		if a.ai == "telegraph" and not dodged and not a.move.is_empty():
 			var T2 := float(a.move["telegraphMs"]) * (a.enraged_tele_mul if a.enraged else 1.0)
@@ -342,7 +351,7 @@ class HuntBot extends RefCounted:
 						near = m
 				var off2 := h.position - near
 				return {"in": off2.length() < 40.0 * a.S, "away": off2.normalized() if off2.length() > 1 else side}
-			"beam", "arcBolt", "dive", "roll", "roots":
+			"beam", "arcBolt", "dive", "roll", "roots", "charge":
 				return {"in": to_a.length() < 230.0 * a.S, "away": side}
 			"blink", "decoys", "bloom", "veilStep", "mines":
 				return {"in": false, "away": side}
@@ -350,7 +359,7 @@ class HuntBot extends RefCounted:
 				return {"in": to_a.length() < (250.0 if id == "quillVolley" else 200.0) * a.S, "away": side}
 			"ambush", "cloak":
 				return {"in": false, "away": side}
-		var reach := {"crestPulse": 130.0, "bite": 70.0, "claw": 62.0, "tailSweep": 90.0, "shardRing": 125.0, "lash": 90.0, "peck": 70.0, "rake": 80.0, "overcharge": 115.0, "flop": 60.0, "spray": 115.0, "sweep": 90.0, "burst": 90.0}.get(id, 110.0) as float
+		var reach := {"crestPulse": 130.0, "bite": 70.0, "claw": 62.0, "tailSweep": 90.0, "shardRing": 125.0, "lash": 90.0, "peck": 70.0, "rake": 80.0, "overcharge": 115.0, "flop": 60.0, "spray": 115.0, "sweep": 90.0, "burst": 90.0, "chomp": 85.0, "slam": 80.0, "roar": 140.0}.get(id, 110.0) as float
 		return {"in": to_a.length() < reach * a.S, "away": -to_a.normalized()}
 
 	func _toward(s: HuntScene, from: Vector2, to: Vector2) -> Vector2:

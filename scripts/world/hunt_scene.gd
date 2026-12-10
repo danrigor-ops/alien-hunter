@@ -61,6 +61,8 @@ func _ready() -> void:
 	var tdef: Dictionary = Content.aliens[contract["targetAlienId"]]
 	var size_s := float(tdef.get("sizeScale", 1.0)) * float(hunt.get("size", {}).get("mult", 1.0))
 	arena_k = 2 if size_s >= 1.3 else 1
+	# Doors are 4 tiles wide: wide bodies get a bigger scale so they still fit through.
+	arena_k = clampi(maxi(arena_k, ceili((float(tdef["footprint"]["w"]) * size_s + 16.0) / 64.0)), 1, 3)
 	track_done.resize(contract["trackSites"].size())
 	track_done.fill(false)
 	world = TileWorld.new()
@@ -138,6 +140,7 @@ func _make_alien(id: String) -> AlienBase:
 		"voltshrike": return Voltshrike.new()
 		"mirebelcher": return Mirebelcher.new()
 		"sporemother": return Sporemother.new()
+		"guttermaw": return Guttermaw.new()
 	push_warning("No port yet for %s; using the Hexstalker body" % id)
 	return Hexstalker.new()
 

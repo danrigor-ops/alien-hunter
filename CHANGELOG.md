@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.48.0 (2026-12-10) - Guttermaw
+- Guttermaw ported at the huge size (2.15x base, about 3x the hunter's height): grinder chomp, body slam,
+  stunning bellow, gulp charge, and Burrow Strike that follows a moving hunter fast and a still one slowly.
+  Breaking the jaw opens the gullet. GM-014 playable (the story fight ST-201 comes with the story slice).
+- Wide bodies get a bigger area scale (up to 3x) so they still fit through 4-tile doors.
+
 ## 0.47.0 (2026-12-10) - Sporemother
 - Sporemother ported at the huge size (1.9x base, about 3x the hunter's height): cap bite, tendril sweep,
   root spears that track then lock, spore burst, homing spore mines, veil step. Spore clouds keep you Spored
