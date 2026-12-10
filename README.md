@@ -108,6 +108,12 @@ godot --headless --export-release Android build/android/AlienHunter.apk
   `com.cyberneticgorilla.alienhunter`. Not built yet.
 - `icon.png` is cut from the title key art as a stand-in app icon.
 
+## Options and accessibility
+Options (two columns): screen shake, fewer flashes, reduce motion, large text, vibration (gamepad rumble and
+phone buzz), tips, hitboxes, sound and music volume, and CONTROLS for key and gamepad remapping
+(`scripts/core/bindings.gd`). Prompts and tips name the key, gamepad button or touch button of whatever
+device was used last. Hunts pause when the app loses focus.
+
 ## Music
 An original soundtrack composed in code: `tools/compose.py` writes every cue to `audio/music/*.ogg`
 (numpy + ffmpeg). Eight cues: title, hub, explore (free roam), hunt (tracking), fight, apex (Crown Wyrm-9,
@@ -156,7 +162,7 @@ Brand release checklist (kit v1):
 
 ## Checks
 ```
-godot --headless res://tests/test_runner.tscn               # 509 rule checks
+godot --headless res://tests/test_runner.tscn               # 519 rule checks
 godot --headless -- --bot-test                                   # autopilot plays HX-017 to the end
 godot -- --tour=/tmp/shots                                   # autopilot tour with screenshots
 ```

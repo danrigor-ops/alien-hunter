@@ -145,6 +145,7 @@ func _craft_detail(r: Dictionary) -> void:
 	detail.add_child(UI.place(UI.label("%d" % int(r["credits"]), 20, Pal.LIME if ok_c else Pal.RED), 330, y))
 	y += 28
 	detail.add_child(UI.place(UI.para("Source: %s" % r.get("source", ""), 540, 18, Pal.MUTED), 0, y))
+	_compare(r["outputItemId"], 372)
 	var chk: Dictionary = Crafting.check_recipe(Game.save, r)
 	var label: String = "CRAFT" if chk["ok"] else {"owned": "OWNED", "missing": "MISSING MATERIALS", "credits": "NOT ENOUGH CREDITS"}.get(chk["reason"], "CRAFT")
 	var b := UI.button(label, func(): _craft(r), 220, 36, 12, Pal.AMBER if chk["ok"] else Pal.STEEL)
@@ -177,14 +178,36 @@ func _equip_detail(d: Dictionary) -> void:
 	var cur = Game.save["equipped"].get(d["slot"])
 	if cur != null and not on:
 		detail.add_child(UI.place(UI.label("Now equipped: %s" % Content.item_name(cur), 20, Pal.MUTED), 0, 150))
-	var before: Dictionary = Game.stats()
-	var after: Dictionary = Stats.hunter_stats(Crafting.equip(Game.save, d["id"]))
-	var cmp := "ATK %d > %d   DEF %d > %d   HP %d > %d" % [int(before["attack"]), int(after["attack"]), int(before["defense"]), int(after["defense"]), int(before["maxHp"]), int(after["maxHp"])]
-	detail.add_child(UI.place(UI.label(cmp, 20, Pal.CYAN), 0, 176))
+	_compare(d["id"], 176)
 	var b := UI.button("EQUIPPED" if on else "EQUIP", func(): _equip(d["id"]), 220, 36, 12, Pal.CYAN if not on else Pal.STEEL)
 	b.disabled = on
 	detail.add_child(UI.place(b, 330, 396))
 	_link(b)
+
+## Stat changes if `id` were worn instead of what is in its slot now: green up, red down.
+func _compare(id: String, y: float) -> void:
+	var def: Dictionary = Content.items.get(id, {})
+	if def.get("kind", "") != "gear":
+		return
+	var hyp: Dictionary = Game.save.duplicate(true)
+	hyp["inventory"][id] = maxi(1, int(hyp["inventory"].get(id, 0)))
+	var before: Dictionary = Game.stats()
+	var after: Dictionary = Stats.hunter_stats(Crafting.equip(hyp, id))
+	var x := 0.0
+	detail.add_child(UI.place(UI.label("IF EQUIPPED", 9, Pal.MUTED, true), 0, y - 16))
+	for k in [["attack", "ATK"], ["defense", "DEF"], ["maxHp", "HP"], ["partDamageMult", "PART"]]:
+		var b := float(before.get(k[0], 0))
+		var a := float(after.get(k[0], 0))
+		var diff := a - b
+		var is_mult: bool = k[0] == "partDamageMult"
+		var txt: String = ("%s x%.2f" % [k[1], a]) if is_mult else ("%s %d" % [k[1], int(a)])
+		var col := Pal.MUTED
+		if absf(diff) > 0.001:
+			txt += (" (+%s)" if diff > 0 else " (%s)") % (("%.2f" % diff) if is_mult else str(int(diff)))
+			col = Pal.LIME if diff > 0 else Pal.RED
+		var l := UI.label(txt, 20, col)
+		detail.add_child(UI.place(l, x, y))
+		x += 140
 
 func _equip(id: String) -> void:
 	Game.save = Crafting.equip(Game.save, id)

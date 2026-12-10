@@ -18,6 +18,8 @@ var hunter: Hunter
 ## while it follows the hunter through a door; `ended` is "", "elimination" or "capture".
 var quarries: Array = []
 var camera: Camera2D
+## Camera lean toward an apex boss during its phase-change push-in.
+var phase_lean := Vector2.ZERO
 var arena_k := 1  # map enlargement for huge aliens
 var stage: AreaStage
 var region_id := ""
@@ -149,6 +151,17 @@ func _ready() -> void:
 	hunter.countered.connect(_on_counter)
 	hunter.burned.connect(func(n): FX.damage_number(overlay, hunter.position + Vector2(0, -36), n, Pal.AMBER))
 	hunter.lock_target = _lock_target
+	hunter.aim_assist = func(rng: float):
+		if not Touch.enabled:
+			return null
+		var best = null
+		var bd := rng
+		for r in _live_regions():
+			var d := (Vector2(r["x"], r["y"]) - (hunter.position + Vector2(0, -16))).length()
+			if d < bd:
+				bd = d
+				best = Vector2(r["x"], r["y"])
+		return best
 	var max_s := 1.0
 	for st in sites:
 		var a := _make_alien(st[0])
@@ -197,7 +210,7 @@ func _ready() -> void:
 		hud.banner("%s: %s" % [contract["id"], contract["title"].to_upper()],
 			contract["intro"] + ((" Modifiers: %s." % ", ".join(mod_names)) if not mod_names.is_empty() else ""), Pal.CYAN))
 	get_tree().create_timer(3.6).timeout.connect(func():
-		_tip("move", "Drag your left thumb to move. Walk to the glowing tracks and tap USE to inspect them." if Touch.enabled else "Move with WASD or the arrows. Walk to the glowing tracks and press E to inspect them."))
+		_tip("move", "Drag your left thumb to move. Walk to the glowing tracks and tap USE to inspect them." if Touch.device == "touch" else "Move with %s. Walk to the glowing tracks and press %s to inspect them." % [UI.move_keys(), UI.key_for("interact")]))
 	Dev.on_hunt_ready(self)
 
 ## Banners and objective updates for one target's breaks, retreats and rage.
@@ -207,7 +220,9 @@ func _wire(q: Dictionary) -> void:
 	a.part_broken.connect(func(id): _on_break(a, id))
 	a.enraged_now.connect(func(): hud.banner("%s ENRAGED" % nm.to_upper(), a.def["enrageText"], Pal.MAGENTA))
 	if a is KitAlien:
-		(a as KitAlien).phase_changed.connect(func(n, text): hud.banner("%s // PHASE %d" % [nm.to_upper(), n + 1], text, Pal.MAGENTA))
+		(a as KitAlien).phase_changed.connect(func(n, text):
+			hud.banner("%s // PHASE %d" % [nm.to_upper(), n + 1], text, Pal.MAGENTA)
+			_phase_push(a))
 	a.retreated.connect(func():
 		objective = "Pursue the %s" % nm
 		hud.banner("TARGET RETREATING", "The %s is breaking off to cover. Follow it." % nm, Pal.AMBER))
@@ -349,6 +364,9 @@ func _add_track(i: int, p: Vector2, text: String) -> void:
 	g.create_tween().set_loops().tween_property(g, "modulate:a", 0.15, 0.6).from(0.55)
 	tracks.append({"i": i, "pos": p, "text": text, "done": false, "img": s, "glow": g})
 
+func revealed_any() -> bool:
+	return quarries.any(func(q): return q["a"].revealed)
+
 func medgels_left() -> int:
 	return int(Game.supplies["carried"]) - int(Game.supplies["used"])
 
@@ -476,7 +494,22 @@ func _on_break(a: AlienBase, part_id: String) -> void:
 			names.append(a.def["moves"][m]["name"])
 		sub = "%s %s is gone." % [sub, " and ".join(names)]
 	hud.banner("%s %s" % [p["name"].to_upper(), verb], sub.strip_edges(), Pal.AMBER)
-	hitstop_ms = 120
+	hitstop_ms = 160
+	# The break lands: a ring and burst on the part, a hard shake, rumble, a white flash and a beat
+	# of slow motion (skipped under Reduce Motion / Fewer Flashes and for the autopilot).
+	var pos := a.position + Vector2(0, -a.footprint().y * 0.6)
+	for r in a.regions():
+		if r["id"] == part_id:
+			pos = Vector2(r["x"], r["y"])
+	FX.ring(overlay, pos, Pal.AMBER, 46 * a.S, 650)
+	FX.burst(overlay, pos, Pal.AMBER, 26, 190)
+	Feel.sparks(overlay, pos, Vector2.UP, Color.WHITE, 14, 34.0 * sqrt(a.S))
+	Shake.add(4.2, 0.35)
+	Feel.rumble(0.6, 0.9, 0.3)
+	_flash(Color.WHITE, 0.25)
+	if not Dev.active and not Game.options.get("reduceMotion", false):
+		Engine.time_scale = 0.35
+		get_tree().create_timer(0.3, true, false, true).timeout.connect(func(): Engine.time_scale = 1.0)
 
 # --- Capture ---
 
@@ -679,7 +712,7 @@ func _process(dt: float) -> void:
 		return
 	look.x += (-hunter.fx * 28 - look.x) * 0.04
 	look.y += (-hunter.fy * 18 + 18 - look.y) * 0.04
-	var target := hunter.position - look * 0.5 + Vector2(0, -12)
+	var target := hunter.position - look * 0.5 + Vector2(0, -12) + phase_lean
 	camera.position = camera.position.lerp(target, 0.1)
 	camera.offset = Shake.offset(dt)
 	for q in quarries:
@@ -752,6 +785,7 @@ func _step(dt: float, f: Dictionary) -> void:
 		if hunter.take_hit(dmg, hr.get_center()):
 			FX.damage_number(overlay, hunter.position + Vector2(0, -36), dmg, Pal.RED)
 			Shake.add(2.0, 0.12)
+			Feel.rumble(0.4, 0.5, 0.14)
 			_tip("hazard", "Live cables arc in turn. Cross when the amber warning is gone." if hz["kind"] == "arc" else "Vents blow steam on a cycle. Wait for the amber warning to pass.")
 	# Exits
 	if not ended and hunter.state != "down":
@@ -765,6 +799,7 @@ func _step(dt: float, f: Dictionary) -> void:
 			q["a"].step(dt, hunter, int(stats["defense"]), func(dmg):
 				FX.damage_number(overlay, hunter.position + Vector2(0, -36), hunter.last_damage_taken if hunter.last_damage_taken > 0 else dmg, Pal.RED)
 				Shake.add(2.9, 0.16)
+				Feel.rumble(0.5, 0.7, 0.18)
 				_flash(Color(1, 0.3, 0.2), 0.12))
 	if not ended:
 		_update_trap(dt)
@@ -804,12 +839,12 @@ func _step(dt: float, f: Dictionary) -> void:
 				t["glow"].queue_free()
 		var n: int = hunter.cls["combo"].size()
 		get_tree().create_timer(2.6).timeout.connect(func():
-			_tip("attack", ("Tap ATK to strike, up to %d times for a combo. Tap DGE to roll: you cannot be hit mid-roll." if Touch.enabled else "J or Space to strike, up to %d times for a combo. K or Shift to roll: you cannot be hit mid-roll.") % n))
+			_tip("attack", "%s %s to strike, up to %d times for a combo. %s %s to roll: you cannot be hit mid-roll." % [UI.verb(), UI.key_for("attack"), n, UI.verb(), UI.key_for("dodge")]))
 		get_tree().create_timer(12.0).timeout.connect(func():
-			_tip("skill", ("SKL: %s. Costs stamina." if Touch.enabled else "L or V: %s. Costs stamina.") % hunter.cls["skill"]["name"]))
+			_tip("skill", "%s %s: %s. Costs stamina." % [UI.verb(), UI.key_for("skill"), hunter.cls["skill"]["name"]]))
 		if capture_open and traps_left() > 0:
 			get_tree().create_timer(24.0).timeout.connect(func():
-				_tip("trap", "Capture: tap TRP to lay a trap. Once it is at 25% health or less, hold it in the trap and tap USE beside it." if Touch.enabled else "Capture: press T to lay a trap. Once it is at 25% health or less, hold it in the trap and press E beside it."))
+				_tip("trap", "Capture: %s %s to lay a trap. Once it is at 25%% health or less, hold it in the trap and %s %s beside it." % [UI.verb().to_lower(), UI.key_for("trap"), UI.verb().to_lower(), UI.key_for("interact")]))
 	var fa := alien
 	if fa.revealed and fa.alive and not fa.parked:
 		fight_ms += dt * 1000
@@ -818,7 +853,7 @@ func _step(dt: float, f: Dictionary) -> void:
 		if fight_ms > 16000:
 			_tip("parts", fa.def["partsTip"])
 		if hunter.hp < int(stats["maxHp"]) * 0.5 and medgels_left() > 0:
-			_tip("medgel", "Running low. Tap MED to use a medgel." if Touch.enabled else "Running low. Press Q to use a medgel.")
+			_tip("medgel", "Running low. %s %s to use a medgel." % [UI.verb(), UI.key_for("item")])
 	# Hunter strikes: the swing, shots in flight and cloud ticks.
 	for hb in hunter.hitboxes():
 		for q in in_play():
@@ -835,9 +870,15 @@ func _step(dt: float, f: Dictionary) -> void:
 			var is_part: bool = region["id"] != "body" and not region.get("extra", false)
 			Sfx.play("hitPart" if is_part else "hit")
 			var rp := Vector2(region["x"], region["y"])
-			FX.burst(overlay, (Vector2(hb["x"], hb["y"]) + rp) / 2, Pal.AMBER if is_part else Pal.LIME, 12 if is_part else 8)
-			FX.damage_number(overlay, rp - Vector2(0, region["r"]), out["mainDamage"], Pal.AMBER if is_part else Color.WHITE, float(hb["mult"]) > 1.2)
-			hitstop_ms = maxf(hitstop_ms, 70 if float(hb["mult"]) > 1.2 else 35)
+			var heavy := float(hb["mult"]) > 1.2
+			var wf := Feel.weapon(str(hunter.cls["id"]))
+			var at := (Vector2(hb["x"], hb["y"]) + rp) / 2
+			FX.burst(overlay, at, Pal.AMBER if is_part else Pal.LIME, 12 if is_part else 8)
+			Feel.sparks(overlay, at, Vector2(hunter.fx, hunter.fy), Color.WHITE if heavy else (Pal.AMBER if is_part else Pal.LIME), 9 if heavy else 6, 18.0 if heavy else 12.0)
+			FX.damage_number(overlay, rp - Vector2(0, region["r"]), out["mainDamage"], Pal.AMBER if is_part else Color.WHITE, heavy)
+			hitstop_ms = maxf(hitstop_ms, float(wf["heavy"] if heavy else wf["stop"]))
+			Shake.add(float(wf["shake"]) * (1.7 if heavy else 1.0), 0.1)
+			Feel.rumble(0.25 if heavy else 0.12, float(wf["shake"]) * (0.25 if heavy else 0.12), 0.09 if heavy else 0.05)
 			if out["killed"]:
 				_quarry_down(q, "elimination")
 	_check_flight()
@@ -857,6 +898,21 @@ func _play_cinematic(id: String) -> void:
 	var d := DialoguePanel.new([id], func():
 		cinematic_open = false)
 	hud.root.add_child(d)
+
+## Apex phase change: the camera leans toward the boss and pushes in, holds, then eases back.
+func _phase_push(a: AlienBase) -> void:
+	Shake.add(3.5, 0.5)
+	Feel.rumble(0.5, 0.8, 0.45)
+	_flash(Pal.MAGENTA, 0.35)
+	if Game.options.get("reduceMotion", false) or Dev.active:
+		return
+	var z0 := camera.zoom
+	phase_lean = (a.position + Vector2(0, -a.footprint().y * 0.5) - hunter.position) * 0.45
+	var tw := create_tween()
+	tw.tween_property(camera, "zoom", z0 * 1.22, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.9)
+	tw.tween_property(camera, "zoom", z0, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.parallel().tween_property(self, "phase_lean", Vector2.ZERO, 0.7)
 
 func _flash(c: Color, secs: float) -> void:
 	if Game.options["reduceFlash"]:
@@ -973,6 +1029,12 @@ func _to_results() -> void:
 	tw.tween_callback(func():
 		Game.hunt = {}
 		Game.goto("res://scenes/results.tscn"))
+
+## Leaving the app (phone home button, another tab or window) pauses the hunt.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		if is_inside_tree() and not ended and pause_menu == null and not cinematic_open and not Dev.active and hunter != null:
+			_toggle_pause()
 
 func _toggle_pause() -> void:
 	if pause_menu:

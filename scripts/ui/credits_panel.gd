@@ -57,6 +57,15 @@ func _ready() -> void:
 	lic.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lic.custom_minimum_size.x = 596
 	body.add_child(lic)
+	for fl in [["PRESS START 2P FONT LICENSE", "res://fonts/OFL-PressStart2P.txt"], ["VT323 FONT LICENSE", "res://fonts/OFL-VT323.txt"]]:
+		var f := FileAccess.open(fl[1], FileAccess.READ)
+		if f == null:
+			continue
+		body.add_child(UI.label(fl[0], 9, Pal.CYAN, true))
+		var tx := UI.label(f.get_as_text(), 16, Pal.MUTED)
+		tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tx.custom_minimum_size.x = 596
+		body.add_child(tx)
 	var back := UI.button("BACK", close, 200, 32, 11)
 	back.position = Vector2(230, 444)
 	p.add_child(back)

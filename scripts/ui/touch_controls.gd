@@ -19,6 +19,8 @@ const COLORS := {"cyan": Color("3ef2ff"), "lime": Color("b6ff3a"), "amber": Colo
 	"magenta": Color("ff3ad6"), "violet": Color("a26bff"), "paper": Color("e8e6f0")}
 
 var enabled := false          # a touch has been seen (or the device is a touchscreen)
+## Last input device used: "kb", "pad" or "touch" (prompts name keys for it).
+var device := "kb"
 var visible_now := false
 var mode := ""
 var stick_finger := -1
@@ -36,6 +38,8 @@ func _ready() -> void:
 	canvas.draw.connect(_draw_controls)
 	add_child(canvas)
 	enabled = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+	if enabled:
+		device = "touch"
 
 func _mode() -> String:
 	var s := get_tree().current_scene
@@ -82,6 +86,10 @@ func _set_stick(v: Vector2) -> void:
 		else:
 			Input.action_release(p[0])
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		release_all()
+
 func release_all() -> void:
 	for f in held:
 		_send(held[f], false)
@@ -93,6 +101,11 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch or e is InputEventScreenDrag:
 		if not enabled:
 			enabled = true
+		device = "touch"
+	elif e is InputEventJoypadButton or (e is InputEventJoypadMotion and absf(e.axis_value) > 0.5):
+		device = "pad"
+	elif e is InputEventKey:
+		device = "kb"
 	if mode == "":
 		return
 	if e is InputEventScreenTouch:

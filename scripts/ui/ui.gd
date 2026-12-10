@@ -8,6 +8,13 @@ static var _head: FontFile
 static var _body: FontFile
 static var _theme: Theme
 
+## Body text size with the Large Text option applied (pixel headings keep their size so layouts hold).
+static func text_size(size: int) -> int:
+	var g = Engine.get_main_loop().root.get_node_or_null(^"/root/Game")
+	if g != null and bool(g.options.get("largeText", false)):
+		return int(round(size * 1.2))
+	return size
+
 static func head_font() -> FontFile:
 	if _head == null:
 		_head = load("res://fonts/PressStart2P.woff")
@@ -27,7 +34,7 @@ static func theme() -> Theme:
 		return _theme
 	var t := Theme.new()
 	t.default_font = body_font()
-	t.default_font_size = 22
+	t.default_font_size = text_size(22)
 	for cls in ["Button"]:
 		t.set_font(&"font", cls, head_font())
 		t.set_font_size(&"font_size", cls, 12)
@@ -70,7 +77,7 @@ static func label(text: String, size := 22, color := Pal.PAPER, head := false, o
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_override(&"font", head_font() if head else body_font())
-	l.add_theme_font_size_override(&"font_size", size)
+	l.add_theme_font_size_override(&"font_size", size if head else text_size(size))
 	l.add_theme_color_override(&"font_color", color)
 	if outline > 0:
 		l.add_theme_constant_override(&"outline_size", outline)
@@ -116,10 +123,37 @@ static func panel(x: float, y: float, w: float, h: float, border := Pal.CYAN, al
 	p.size = Vector2(w, h)
 	return p
 
-## The interact key as players see it: "USE" (the touch button) or "E".
-static func use_key() -> String:
+## "Tap" on touch, "Press" otherwise.
+static func verb() -> String:
 	var t = Engine.get_main_loop().root.get_node_or_null(^"/root/Touch")
-	return "USE" if t != null and t.enabled else "E"
+	return "Tap" if t != null and t.device == "touch" else "Press"
+
+## How to move on the device in use.
+static func move_keys() -> String:
+	var t = Engine.get_main_loop().root.get_node_or_null(^"/root/Touch")
+	var dev: String = t.device if t != null else "kb"
+	if dev == "pad":
+		return "the left stick"
+	if dev == "touch":
+		return "your left thumb"
+	return "%s%s%s%s or the arrows" % [Bindings.key_name("move_up"), Bindings.key_name("move_left"), Bindings.key_name("move_down"), Bindings.key_name("move_right")]
+
+## The interact key as players see it.
+static func use_key() -> String:
+	return key_for("interact")
+
+## What to press for `action` on the device in use: the touch button, the gamepad button or the key.
+static func key_for(action: String) -> String:
+	var t = Engine.get_main_loop().root.get_node_or_null(^"/root/Touch")
+	var dev: String = t.device if t != null else "kb"
+	if dev == "touch":
+		for b in t.BTNS:
+			if b[0] == action:
+				return b[4]
+		return "STICK" if action.begins_with("move") else "?"
+	if dev == "pad":
+		return Bindings.pad_name(action)
+	return Bindings.key_name(action)
 
 static func fmt_time(ms: int) -> String:
 	var s := int(ms / 1000)

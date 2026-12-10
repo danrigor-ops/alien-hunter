@@ -10,6 +10,10 @@ var h := 0
 var solid := {}
 var layer: TileMapLayer
 var astar := AStarGrid2D.new()
+## Tiles from each open cell to the nearest blocked one (Chebyshev; 1 = touching a wall).
+var clear_dist := {}
+## AStarGrid2D per clearance radius (in tiles), built on demand for big aliens.
+var _sized := {}
 ## Props that block (for the nav grid), in pixels.
 var blockers: Array[Rect2] = []
 ## Entities y-sort here.
@@ -163,6 +167,98 @@ func _build_nav() -> void:
 				if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h or astar.is_point_solid(n):
 					astar.set_point_weight_scale(c, 4.0)
 					break
+	_rebuild_clearance()
+
+## Multi-source BFS from every blocked cell (and the map edge) so big bodies can plan wide paths.
+func _rebuild_clearance() -> void:
+	clear_dist.clear()
+	_sized.clear()
+	var q: Array[Vector2i] = []
+	for y in h:
+		for x in w:
+			var c := Vector2i(x, y)
+			if astar.is_point_solid(c):
+				clear_dist[c] = 0
+				q.append(c)
+			elif x == 0 or y == 0 or x == w - 1 or y == h - 1:
+				clear_dist[c] = 1
+				q.append(c)
+	var i := 0
+	while i < q.size():
+		var c: Vector2i = q[i]
+		i += 1
+		var nd: int = clear_dist[c] + 1
+		for dy in [-1, 0, 1]:
+			for dx in [-1, 0, 1]:
+				var n := c + Vector2i(dx, dy)
+				if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h or clear_dist.has(n):
+					continue
+				clear_dist[n] = nd
+				q.append(n)
+
+func clearance_at(p: Vector2) -> int:
+	var c := Vector2i(int(floor(p.x / TILE)), int(floor(p.y / TILE)))
+	return int(clear_dist.get(c, 0))
+
+func _grid_for(r: int) -> AStarGrid2D:
+	if r <= 0:
+		return astar
+	if _sized.has(r):
+		return _sized[r]
+	var g := AStarGrid2D.new()
+	g.region = astar.region
+	g.cell_size = astar.cell_size
+	g.offset = astar.offset
+	g.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	g.update()
+	for y in h:
+		for x in w:
+			var c := Vector2i(x, y)
+			if int(clear_dist.get(c, 0)) <= r:
+				g.set_point_solid(c, true)
+			elif int(clear_dist.get(c, 0)) == r + 1:
+				g.set_point_weight_scale(c, 3.0)
+	_sized[r] = g
+	return g
+
+## Like line_clear, but for a body `r` tiles wide on each side of the line.
+func line_clear_sized(a: Vector2, b: Vector2, r: int) -> bool:
+	if r <= 0:
+		return line_clear(a, b)
+	var d := a.distance_to(b)
+	var steps := int(d / (TILE * 0.5)) + 1
+	for i in steps + 1:
+		if clearance_at(a.lerp(b, float(i) / steps)) <= r:
+			return false
+	return true
+
+## Path for a body of clearance `r` tiles (its centre point). Falls back to narrower bodies when the
+## wide one cannot fit, so a target always has some way to move.
+func path_sized(a: Vector2, b: Vector2, r: int) -> PackedVector2Array:
+	var rr := r
+	while rr > 0:
+		var g := _grid_for(rr)
+		var from := _nearest_open_in(g, cell_of(a), rr + 3)
+		var to := _nearest_open_in(g, cell_of(b), rr + 3)
+		if from.x >= 0 and to.x >= 0:
+			var pth := g.get_point_path(from, to, false)
+			if not pth.is_empty():
+				return pth
+		rr -= 1
+	return path(a, b)
+
+func _nearest_open_in(g: AStarGrid2D, c: Vector2i, reach: int) -> Vector2i:
+	if not g.is_point_solid(c):
+		return c
+	for r in range(1, reach + 1):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if absi(dx) != r and absi(dy) != r:
+					continue
+				var n := c + Vector2i(dx, dy)
+				if n.x >= 0 and n.y >= 0 and n.x < w and n.y < h and not g.is_point_solid(n):
+					return n
+	return Vector2i(-1, -1)
 
 ## A solid block (a sealed door) that stays until this map is replaced or the node is freed.
 func add_wall(r: Rect2) -> StaticBody2D:
@@ -178,6 +274,7 @@ func add_wall(r: Rect2) -> StaticBody2D:
 	add_child(body)
 	_map_nodes.append(body)
 	_set_rect_solid(r, true)
+	_rebuild_clearance()
 	return body
 
 func remove_wall(body: StaticBody2D, r: Rect2) -> void:
@@ -185,6 +282,7 @@ func remove_wall(body: StaticBody2D, r: Rect2) -> void:
 	_set_rect_solid(r, false)
 	for c in solid:
 		astar.set_point_solid(c, true)
+	_rebuild_clearance()
 
 func _set_rect_solid(r: Rect2, on: bool) -> void:
 	for y in range(int(r.position.y / TILE), int(ceil(r.end.y / TILE))):

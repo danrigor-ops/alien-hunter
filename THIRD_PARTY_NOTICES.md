@@ -26,7 +26,8 @@ the engine license; the full list is in Godot's COPYRIGHT.txt and from `Engine.g
 ## Fonts
 - Press Start 2P by CodeMan38, SIL Open Font License 1.1 (`fonts/PressStart2P.woff`).
 - VT323 by Peter Hull, SIL Open Font License 1.1 (`fonts/VT323.woff`).
-The OFL text must ship with the fonts: https://openfontlicense.org
+The full license texts ship with the game: `fonts/OFL-PressStart2P.txt` and `fonts/OFL-VT323.txt`
+(also shown on the in-game Credits screen).
 
 ## Studio brand assets
 The Cybernetic Gorilla logo, emblem and splash animation belong to the studio (TCG Brand Kit v1).

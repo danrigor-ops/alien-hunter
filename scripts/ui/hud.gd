@@ -165,7 +165,7 @@ func _process(delta: float) -> void:
 	timer_label.position.y = objective_label.position.y + 6 + objective_label.get_line_count() * 20
 	var sk: Dictionary = h.cls["skill"]
 	var ammo := h.ammo_label()
-	skill_label.text = ("SKL " if Touch.enabled else "[L] ") + "%s  %d STA%s" % [sk["name"].to_upper(), h.skill_cost, ("   " + ammo) if ammo != "" else ""]
+	skill_label.text = "[%s] " % UI.key_for("skill") + "%s  %d STA%s" % [sk["name"].to_upper(), h.skill_cost, ("   " + ammo) if ammo != "" else ""]
 	prompt_label.text = scene.prompt
 	ghost_hp = maxf(float(h.hp) / float(st["maxHp"]), ghost_hp - delta * 0.4)
 	if a:
@@ -202,6 +202,7 @@ func _draw_hud() -> void:
 			if not ps["broken"] and i < 6:
 				Bars.draw_bar(ci, UI.W / 2.0 - 170 + (i % 2) * 180, 48 + int(i / 2) * 26 + 19, 160, 3, float(ps["hp"]) / float(ps["maxHp"]), Pal.AMBER)
 			i += 1
+	_draw_guides(ci, h)
 	# Minimap
 	var w: TileWorld = scene.world
 	var mw := 200.0
@@ -226,3 +227,56 @@ func _draw_hud() -> void:
 		if q["ended"] == "" and not qa.parked and (qa.revealed or scene.signature_locked) and qa.alive:
 			ci.draw_rect(Rect2(mx + qa.position.x * sc - 3, my + qa.position.y * sc - 3, 6, 6), Pal.MAGENTA)
 	ci.draw_rect(Rect2(mx + h.position.x * sc - 2, my + h.position.y * sc - 2, 4, 4), Pal.CYAN)
+
+## Edge arrows: the target when it is off screen (red and pulsing while it winds up an attack), and
+## for a hunter's first few hunts, the next set of tracks.
+func _draw_guides(ci: CanvasItem, h: Hunter) -> void:
+	var xf: Transform2D = scene.get_viewport().get_canvas_transform()
+	var t := Time.get_ticks_msec() / 1000.0
+	for q in scene.in_play():
+		var a: AlienBase = q["a"]
+		if not a.alive or not a.revealed or a.parked:
+			continue
+		var p: Vector2 = xf * (a.position + Vector2(0, -a.footprint().y * 0.5))
+		var winding: bool = a.ai == "telegraph" or a.ai == "active"
+		if Rect2(0, 0, UI.W, UI.H).grow(-10).has_point(p):
+			continue
+		var col := Pal.RED if winding else Pal.MAGENTA
+		if winding:
+			col.a = 0.55 + 0.45 * sin(t * 18.0)
+		_edge_arrow(ci, p, col, 14.0 if winding else 10.0)
+	var clears := 0
+	for id in Game.save["clears"]:
+		clears += int(Game.save["clears"][id])
+	if clears >= 3 or not Game.options.get("tips", true) or scene.revealed_any():
+		return
+	var best = null
+	var bd := INF
+	for tr in scene.tracks:
+		if tr["done"] or not is_instance_valid(tr["img"]):
+			continue
+		var d: float = tr["pos"].distance_to(h.position)
+		if d < bd:
+			bd = d
+			best = tr["pos"]
+	if best == null:
+		return
+	var sp: Vector2 = xf * best
+	if Rect2(0, 0, UI.W, UI.H).grow(-10).has_point(sp):
+		# On screen: a bobbing chevron over the tracks.
+		var y := sp.y - 26 + sin(t * 5.0) * 4
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(sp.x - 7, y - 8), Vector2(sp.x + 7, y - 8), Vector2(sp.x, y)]), Color(Pal.LIME, 0.9))
+	else:
+		_edge_arrow(ci, sp, Color(Pal.LIME, 0.9), 10.0)
+
+func _edge_arrow(ci: CanvasItem, p: Vector2, col: Color, size: float) -> void:
+	var c := Vector2(UI.W / 2.0, UI.H / 2.0)
+	var d := p - c
+	if d.length() < 1:
+		return
+	var m := 26.0
+	var k := minf((UI.W / 2.0 - m) / maxf(absf(d.x), 0.001), (UI.H / 2.0 - m) / maxf(absf(d.y), 0.001))
+	var at := c + d * minf(k, 1.0)
+	var dir := d.normalized()
+	var side := dir.orthogonal()
+	ci.draw_colored_polygon(PackedVector2Array([at + dir * size, at - dir * size * 0.6 + side * size * 0.8, at - dir * size * 0.6 - side * size * 0.8]), col)

@@ -178,6 +178,7 @@ func _extra_checks() -> void:
 	_brand_checks()
 	_music_checks()
 	_touch_checks()
+	_polish_checks()
 
 ## Port of the web rules for story, quests, capture, gathering, hazards, modifiers and double threat.
 func _slice3_checks() -> void:
@@ -437,3 +438,47 @@ func _touch_checks() -> void:
 	for act in ["attack", "dodge", "interact", "item", "skill", "trap", "pause"]:
 		check(tc.BTNS.any(func(b): return b[0] == act) and InputMap.has_action(act), "touch: %s button sends a real action" % act)
 	check(FileAccess.file_exists("res://export_presets.cfg"), "release: export presets exist")
+
+func _polish_checks() -> void:
+	# Key remapping round trip
+	var saved = Game.options.get("bindings", {}).duplicate(true)
+	Bindings.set_key("attack", KEY_F)
+	check(Bindings.key_name("attack") == "F", "remap: attack moved to F")
+	Bindings.set_pad("attack", JOY_BUTTON_Y)
+	check(Bindings.pad_name("attack") == "Y", "remap: attack moved to pad Y")
+	Bindings.reset()
+	check(Bindings.key_name("attack") == "J" and Bindings.pad_name("attack") == "A", "remap: reset restores J / A")
+	Game.options["bindings"] = saved
+	Bindings.apply()
+	# Feel covers every weapon class
+	var all_ok := true
+	for c in ["mono_blade", "twin_razors", "impact_hammer", "mag_lance", "great_sword", "rail_rifle", "bio_caster"]:
+		all_ok = all_ok and Feel.WEAPON.has(c)
+	check(all_ok, "feel: hit-stop and shake tuned for all 7 weapon classes")
+	check(Feel.weapon("impact_hammer")["stop"] > Feel.weapon("twin_razors")["stop"], "feel: heavy weapons stop longer than light ones")
+	# Large text
+	Game.options["largeText"] = true
+	var big := UI.text_size(20)
+	Game.options["largeText"] = false
+	check(big == 24 and UI.text_size(20) == 20, "large text: body text 20 -> 24")
+	# Wide-body pathfinding on a test room: a 3-tile gap in a wall
+	var tw := TileWorld.new()
+	tw.w = 30
+	tw.h = 20
+	tw.astar = AStarGrid2D.new()
+	tw.solid = {}
+	for y in 20:
+		if y < 8 or y > 10:
+			tw.solid[Vector2i(15, y)] = true
+	tw._build_nav()
+	var a := Vector2(4 * 16 + 8, 9 * 16 + 8)
+	var b := Vector2(26 * 16 + 8, 9 * 16 + 8)
+	check(not tw.line_clear_sized(a + Vector2(0, -80), b + Vector2(0, -80), 1), "nav: wide line through a wall is blocked")
+	var pth := tw.path_sized(a, b, 1)
+	check(pth.size() > 2, "nav: wide body finds the gap")
+	var narrowest := 99
+	for p in pth:
+		narrowest = mini(narrowest, tw.clearance_at(p))
+	check(narrowest >= 2, "nav: wide path keeps a tile of clearance (min %d)" % narrowest)
+	tw.free()
+	check(FileAccess.file_exists("res://fonts/OFL-VT323.txt") and FileAccess.file_exists("res://fonts/OFL-PressStart2P.txt"), "licenses: font OFL texts bundled")

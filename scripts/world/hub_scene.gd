@@ -23,6 +23,7 @@ var ui_layer: CanvasLayer
 var ui_root: Control
 var info: Label
 var prompt_label: Label
+var hint_label: Label
 var near := ""
 var panel: Overlay
 var npcs: Array = []
@@ -81,8 +82,10 @@ func _ready() -> void:
 	p.add_child(UI.place(UI.label("NEXUS DISTRICT // HUNTER GUILD", 9, Pal.AMBER, true), 14, 12))
 	info = UI.label("", 22)
 	p.add_child(UI.place(info, 14, 30))
-	var hint := UI.label("Move: left thumb   Interact: USE   Menu: II" if Touch.enabled else "Move: WASD / Arrows   Interact: E   Menu: Esc", 18, Pal.MUTED, false, 4)
-	ui_root.add_child(UI.place(hint, UI.W - 380, 10))
+	hint_label = UI.label(_hint_text(), 18, Pal.MUTED, false, 4)
+	hint_label.size = Vector2(370, 20)
+	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	ui_root.add_child(UI.place(hint_label, UI.W - 380, 10))
 	prompt_label = UI.label("", 12, Color.WHITE, true, 4)
 	prompt_label.size = Vector2(UI.W, 20)
 	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -164,7 +167,11 @@ func _physics_process(dt: float) -> void:
 	if f.get("interact", false) and near != "":
 		open(near)
 
+func _hint_text() -> String:
+	return "Move: %s   Interact: %s   Menu: %s" % [UI.move_keys().replace(" or the arrows", "").replace("your ", "").replace("the ", ""), UI.key_for("interact"), UI.key_for("pause")]
+
 func _process(_dt: float) -> void:
+	hint_label.text = _hint_text()
 	var bob := roundf(sin(Time.get_ticks_msec() / 220.0) * 2)
 	for c in cast:
 		var story := Story.has_story_for(Game.save, c["npc"])

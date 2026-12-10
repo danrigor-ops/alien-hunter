@@ -101,7 +101,7 @@ func _show_line(l: Dictionary) -> void:
 	body.text = ""
 	shown = 0
 	type_ms = 0
-	hint.text = "TAP: NEXT   II: SKIP" if Touch.enabled else "E / SPACE: NEXT   ESC: SKIP"
+	hint.text = "TAP: NEXT   II: SKIP" if Touch.device == "touch" else "%s: NEXT   %s: SKIP" % [UI.key_for("interact"), UI.key_for("pause")]
 
 func _speaker(w: String) -> void:
 	var npc: Dictionary = Content.story["NPCS"].get(w, {})

@@ -3,14 +3,14 @@ extends Node
 ## Saves are JSON in user://, written to a temp file and renamed so a crash never leaves half a save.
 
 const SAVE_VERSION := 17
-const CONTENT_VERSION := "0.54.0-godot"
+const CONTENT_VERSION := "0.55.0-godot"
 const SAVE_PATH := "user://alien_hunter_save.json"
 const OPTIONS_PATH := "user://alien_hunter_options.json"
 const MAX_MEDGELS := 3
-const VERSION_LABEL := "v0.54.0 Godot port"
+const VERSION_LABEL := "v0.55.0 Godot port"
 
 var save: Dictionary = {}
-var options := {"screenShake": true, "showHitboxes": false, "tips": true, "reduceFlash": false, "reduceMotion": false, "volume": 0.7, "music": 0.6}
+var options := {"screenShake": true, "showHitboxes": false, "tips": true, "reduceFlash": false, "reduceMotion": false, "largeText": false, "vibration": true, "volume": 0.7, "music": 0.6}
 ## The hunt in progress, if any.
 var hunt: Dictionary = {}
 ## Medgels brought into the current hunt, and how many were used.
@@ -28,6 +28,7 @@ func _ready() -> void:
 		var o = JSON.parse_string(f.get_as_text())
 		if o is Dictionary:
 			options.merge(o, true)
+	Bindings.apply()
 
 static func default_save() -> Dictionary:
 	var now := int(Time.get_unix_time_from_system() * 1000)

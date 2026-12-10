@@ -87,7 +87,7 @@ func _build_ui() -> void:
 	objective_l = UI.para("", 300, 20, Pal.PAPER)
 	root.add_child(UI.place(objective_l, UI.W - 320, 130))
 	objective_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	root.add_child(UI.place(UI.label(("II" if Touch.enabled else "Esc") + ": leave (unbanked pack is lost)", 16, Pal.MUTED, false, 4), 14, UI.H - 26))
+	root.add_child(UI.place(UI.label(UI.key_for("pause") + ": leave (unbanked pack is lost)", 16, Pal.MUTED, false, 4), 14, UI.H - 26))
 	prompt_l = UI.label("", 12, Color.WHITE, true, 4)
 	prompt_l.size = Vector2(UI.W, 20)
 	prompt_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

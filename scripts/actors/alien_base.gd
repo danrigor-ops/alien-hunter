@@ -63,6 +63,9 @@ var on_hurt: Callable
 var _path := PackedVector2Array()
 var _path_ms := 0.0
 var _path_goal := Vector2.INF
+## Time spent asking to walk without getting anywhere (forces a fresh path).
+var _stuck_ms := 0.0
+var warn_base := 0.5
 
 # Species tuning; defaults suit a mid-sized target.
 var reveal_dist := 80.0
@@ -116,12 +119,15 @@ func setup(d: Dictionary, w: TileWorld, fx_parent: Node, seed_rng: Rng.Mulberry3
 		_add_hurtbox(z["id"], z["region"], Color(Pal.MAGENTA, 0.9))
 	_add_hurtbox("body", d["bodyRegion"], Color(1, 1, 1, 0.9))
 	tele = TeleDraw.new()
+	tele.width_mul = clampf(sqrt(S) * 1.15, 1.0, 2.6)
+	tele.fill_mul = clampf(0.8 + S * 0.25, 1.0, 1.8)
 	world.ground_fx.add_child(tele)
 	warn = UI.label("!", 16, Pal.AMBER, true, 6)
 	warn.visible = false
 	warn.z_index = 70
 	warn.size = Vector2(20, 20)
-	warn.scale = Vector2(0.5, 0.5)
+	warn_base = 0.5 * clampf(sqrt(S), 1.0, 2.0)
+	warn.scale = Vector2(warn_base, warn_base)
 	fx_parent.add_child(warn)
 	rig.scale.x = facing
 	apply_hidden_visual()
@@ -226,6 +232,11 @@ func regions() -> Array:
 			continue
 		out.append({"id": id, "x": hb.global_position.x, "y": hb.global_position.y, "r": hb.radius * S})
 	out.append_array(extra_regions())
+	# Huge bodies can always be struck at the base (legs / underside), so one standing against a top
+	# wall, with its upper hurtboxes inside the wall, never becomes unhittable.
+	if S >= 1.3 and not out.is_empty():
+		var fp := footprint()
+		out.append({"id": "body", "x": position.x, "y": position.y - fp.y * 0.5, "r": maxf(10.0, minf(fp.x, fp.y) * 0.5), "base": true})
 	return out
 
 ## Parts first when overlapping; the nearest centre wins.
@@ -515,20 +526,28 @@ func on_hit_status(h: Hunter) -> void:
 		"spore": h.spore(ms)
 
 ## Heads for `goal` at `spd`: straight when the way is open, else along an A* path.
+## Big bodies plan from their centre with a clearance of half their narrow side, so they go around
+## pillars and out of corners instead of grinding against them.
 func steer_to(goal: Vector2, spd: float) -> Vector2:
-	if world == null or world.line_clear(position + Vector2(0, -4), goal + Vector2(0, -4)):
+	var fp := footprint()
+	var off := Vector2(0, -fp.y / 2.0)
+	var clr := int(floor(minf(fp.x, fp.y) / 2.0 / TileWorld.TILE))
+	var c := position + off
+	if world == null or world.line_clear_sized(c, goal + off, clr):
 		_path = PackedVector2Array()
 		var d := goal - position
 		return d.normalized() * spd if d.length() > 0.5 else Vector2.ZERO
-	if _path.is_empty() or _path_ms <= 0 or _path_goal.distance_to(goal) > 24:
-		_path = world.path(position, goal)
+	var stuck := _stuck_ms > 600
+	if _path.is_empty() or _path_ms <= 0 or _path_goal.distance_to(goal) > 24 or stuck:
+		_path = world.path_sized(c, goal + off, clr)
 		_path_ms = 400
 		_path_goal = goal
-	while _path.size() > 1 and position.distance_to(_path[0]) < 8:
+		_stuck_ms = 0
+	while _path.size() > 1 and c.distance_to(_path[0]) < maxf(8.0, TileWorld.TILE * 0.75):
 		_path.remove_at(0)
 	if _path.is_empty():
 		return (goal - position).normalized() * spd
-	return (_path[0] - position).normalized() * spd
+	return (_path[0] - c).normalized() * spd
 
 func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 	if parked:
@@ -575,7 +594,9 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 			draw_telegraph(mv, k, h)
 			if float(mv["damage"]) > 0:
 				warn.visible = int(ai_ms / 90) % 2 == 0
-				warn.position = warn_at() - Vector2(5, 16)
+				var pop := warn_base * (1.0 + 0.35 * (1.0 - k))
+				warn.scale = Vector2(pop, pop)
+				warn.position = warn_at() - Vector2(10, 32) * pop
 			if ai_ms >= T:
 				warn.visible = false
 				hit_done = false
@@ -628,7 +649,12 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 	tick(ms, h)
 	if ai != "dying" and ai != "dead" and ai != "captured":
 		velocity = m["v"]
+		var before := position
 		move_and_slide()
+		if m["walking"] and velocity.length() > 1.0 and position.distance_to(before) < velocity.length() * dt * 0.25:
+			_stuck_ms += ms
+		else:
+			_stuck_ms = maxf(0.0, _stuck_ms - ms)
 	if m["walking"]:
 		walk_ms += ms
 	if ai != "dying" and ai != "dead" and ai != "captured" and ai != "trapped":

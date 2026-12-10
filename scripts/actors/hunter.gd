@@ -53,6 +53,8 @@ var last_moving := false
 var flash_ms := 0.0
 ## Optional soft lock for ranged aim: returns the nearest target point in the facing cone, or null.
 var lock_target: Callable
+## Touch aim assist (set by the hunt): returns the nearest target point within reach, or null.
+var aim_assist: Callable
 ## Statuses (Rust Warrens and The Spill species use these in later slices).
 var corroded_ms := 0.0
 var spored_ms := 0.0
@@ -230,6 +232,7 @@ func step(dt: float, input: Dictionary, use_item: Callable = Callable()) -> void
 			iframe_ms = DODGE["iframes"] + float(stats["dodgeIframeMs"])
 			_set_state("dodge")
 			Sfx.play("dodge")
+			Feel.rumble(0.18, 0.0, 0.06)
 			if burning_ms > 0:
 				burning_ms = 0
 				FX.burst(fx_layer, position + Vector2(0, -10), Color("#7a8090"), 10, 80)
@@ -361,12 +364,22 @@ func _skill_step() -> Vector2:
 func _in_recover() -> bool:
 	return state_ms > float(cur["windup"]) + float(cur["active"])
 
-func _aim(input: Dictionary, _range: float) -> void:
+func _aim(input: Dictionary, rng: float) -> void:
 	var v := Vector2(input.get("moveX", 0.0), input.get("moveY", 0.0))
 	if v.length() > 0.3:
 		v = v.normalized()
 		fx = v.x
 		fy = v.y
+	# Touch players get a light assist: with the stick idle, or pushed within ~40 degrees of a
+	# target point in reach, the swing turns to it.
+	if aim_assist.is_valid():
+		var t = aim_assist.call(rng + 40.0)
+		if t != null:
+			var d: Vector2 = (t as Vector2) - Vector2(position.x, position.y - 16)
+			if d.length() > 0 and (v.length() <= 0.3 or absf(v.angle_to(d)) < 0.7):
+				d = d.normalized()
+				fx = d.x
+				fy = d.y
 
 func _aim_ranged(input: Dictionary, rng: float) -> void:
 	_aim(input, rng)
