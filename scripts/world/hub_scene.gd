@@ -33,6 +33,7 @@ var talk_name := ""
 var bot: RefCounted  # optional autopilot (Dev)
 
 func _ready() -> void:
+	Music.play("hub")
 	var map: Dictionary = Content.maps["hub"]
 	world = TileWorld.new()
 	add_child(world)

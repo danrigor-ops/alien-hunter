@@ -75,8 +75,17 @@ Nothing in the code changes; the game checks these paths at start-up.
 - **Any single image:** put a PNG with the same name in `res://art/final/` (for example
   `art/final/icon-hex_chitin.png`) and it replaces `art/placeholder/<name>.png`.
 - **Sound:** put `res://audio/<name>.wav` or `.ogg` to replace a synthesized effect.
+- **Music:** put `res://audio/music/<cue>.ogg` (or `.wav`) to replace a track.
 
 SpriteCook's Godot character export produces SpriteFrames; rename its animations to the names above.
+
+## Music
+An original soundtrack composed in code: `tools/compose.py` writes every cue to `audio/music/*.ogg`
+(numpy + ffmpeg). Eight cues: title, hub, explore (free roam), hunt (tracking), fight, apex (Crown Wyrm-9,
+Synapse Colossus, Broodmother), and the win and fail stingers. They share one main theme in A minor
+(the apex track plays it in D minor). Loops wrap their reverb tails so they repeat without a seam.
+`scripts/core/music.gd` (autoload `Music`) crossfades between tracks; Options has a MUSIC volume (0 mutes).
+To replace a track, drop a same-named `.ogg` or `.wav` into `audio/music/`.
 
 ## Studio branding
 Alien Hunter follows The Cybernetic Gorilla brand kit v1. The kit and full-size artwork are kept in
@@ -118,7 +127,7 @@ Brand release checklist (kit v1):
 
 ## Checks
 ```
-godot --headless res://tests/test_runner.tscn               # 480 rule checks
+godot --headless res://tests/test_runner.tscn               # 499 rule checks
 godot --headless -- --bot-test                                   # autopilot plays HX-017 to the end
 godot -- --tour=/tmp/shots                                   # autopilot tour with screenshots
 ```

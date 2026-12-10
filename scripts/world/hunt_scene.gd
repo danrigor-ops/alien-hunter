@@ -108,6 +108,7 @@ func _ready() -> void:
 		return
 	hunt = Game.hunt
 	contract = Content.contracts_by_id[hunt["contractId"]]
+	Music.play("hunt")
 	stats = Game.stats()
 	combat_rng = Rng.make(Rng.hash_string("%s|combat" % hunt["huntId"]))
 	region_id = contract["zoneId"]
@@ -794,6 +795,8 @@ func _step(dt: float, f: Dictionary) -> void:
 			_play_cinematic(cine)
 	if quarries.any(func(q): return q["a"].revealed) and not reveal_handled:
 		reveal_handled = true
+		var apex := quarries.any(func(q): return str(q["a"].def.get("classification", "")) == "apex")
+		Music.play("apex" if apex else "fight", 0.6)
 		track_done.fill(true)
 		for t in tracks:
 			if not t["done"]:
@@ -940,6 +943,7 @@ func _victory() -> void:
 	var used := _used()
 	Game.update(func(s): return Hunt.finalize(Hunt.spend_supplies(Gathering.bank_pack(s, pack), used), hunt))
 	Sfx.play("win")
+	Music.stinger("win")
 	if hunt.get("outcome", "") == "capture":
 		hud.banner("TARGET CAPTURED", "Containment team inbound. The specimen is secured alive.", Pal.CYAN)
 	else:
@@ -959,6 +963,7 @@ func _failure(reason: String) -> void:
 	var used := _used()
 	Game.update(func(s): return Hunt.finalize(Hunt.spend_supplies(s, used), hunt))
 	Sfx.play("fail")
+	Music.stinger("fail")
 	hud.banner("CONTRACT FAILED", reason, Pal.RED)
 	get_tree().create_timer(2.2).timeout.connect(_to_results)
 

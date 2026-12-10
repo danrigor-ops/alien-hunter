@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.53.0 (2026-12-10) - Original soundtrack
+The game has music. Eight original cues composed in code (tools/compose.py) around one main theme in A minor: title (84 bpm), hub (92, laid-back keys), free roam (96, ambient arps and bells), hunt (108, tense ostinato with a sonar ping), fight (140, the theme at full speed) and apex (150, the theme in D minor with choir and toms) for Crown Wyrm-9, the Synapse Colossus and the Broodmother, plus win and fail stingers. Hunts start on the tracking music and switch to the fight music when the target is sighted. New Music autoload crossfades tracks; Options has a separate MUSIC volume (0 mutes it), saved between sessions. Credits updated.
+
 ## 0.52.0 (2026-12-10) - Studio branding: The Cybernetic Gorilla
 Dennis's studio brand kit v1 is in. The game now opens on The Cybernetic Gorilla splash (the approved animation, 2.9 s, skippable with any input, synthesized sting that follows the game volume, a still frame under Reduce Motion or Fewer Flashes). The title shows "A Cybernetic Gorilla Game" with the emblem, and a new Credits screen lists the studio, contributors and license notices (Godot MIT text, OFL fonts). New option: Reduce Motion. The sound volume is now saved between sessions. The brand kit and full-size artwork are in branding/; CREDITS.md and THIRD_PARTY_NOTICES.md added. Credits roles and the copyright holder are placeholders for Dennis to confirm.
 

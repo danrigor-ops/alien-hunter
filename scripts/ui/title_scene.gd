@@ -56,6 +56,7 @@ func _ready() -> void:
 	menu.add_child(cont)
 	menu.add_child(UI.button("OPTIONS", _options, 260, 34, 13))
 	menu.add_child(UI.button("CREDITS", _credits, 260, 34, 13))
+	Music.play("title")
 	Dev.on_title_ready(self)
 
 func _process(dt: float) -> void:

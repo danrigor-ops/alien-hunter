@@ -5,6 +5,7 @@ extends Control
 ## when the hunt ended; leaving this screen moves them into the stash.
 
 func _ready() -> void:
+	Music.play("hub", 2.0)
 	size = Vector2(UI.W, UI.H)
 	theme = UI.theme()
 	var bg := ColorRect.new()

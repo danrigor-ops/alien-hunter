@@ -176,6 +176,7 @@ func _extra_checks() -> void:
 	_slice3_checks()
 	_ch3_6_checks()
 	_brand_checks()
+	_music_checks()
 
 ## Port of the web rules for story, quests, capture, gathering, hazards, modifiers and double threat.
 func _slice3_checks() -> void:
@@ -405,3 +406,15 @@ func _brand_checks() -> void:
 	cp.free()
 	for path in ["res://art/brand/tcg_emblem_48.png", "res://art/brand/tcg_logo_256.png"]:
 		check(ResourceLoader.exists(path), "brand: %s imports" % path)
+
+func _music_checks() -> void:
+	for name in ["title", "hub", "explore", "hunt", "fight", "apex", "win", "fail"]:
+		var st: AudioStream = Music.stream(name)
+		check(st != null and st.get_length() > 3.0, "music: %s loads" % name)
+		if st is AudioStreamOggVorbis:
+			check((st as AudioStreamOggVorbis).loop == (name in Music.LOOPS), "music: %s loop flag" % name)
+	check(Game.options.has("music"), "music: volume option exists")
+	Music.play("hub", 0.01)
+	check(Music.current == "hub", "music: play switches track")
+	Music.play("", 0.01)
+	check(Music.current == "", "music: fade out")

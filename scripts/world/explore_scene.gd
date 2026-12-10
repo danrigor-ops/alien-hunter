@@ -38,6 +38,7 @@ func _ready() -> void:
 	if region_id == "":
 		Game.goto("res://scenes/hub.tscn")
 		return
+	Music.play("explore")
 	# A trip counts as an expedition, so spent nodes move toward respawning.
 	Game.update(func(s): return Gathering.start_expedition(s))
 	Game.field = {}
