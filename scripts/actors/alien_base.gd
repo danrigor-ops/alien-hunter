@@ -15,6 +15,8 @@ const REST_MAX_MS := 20000.0
 const REST_WAKE_DIST := 120.0
 const HIDDEN_ALPHA := 0.08
 const TRAPPABLE_AI := ["pursue", "telegraph", "active", "recover", "stagger", "rest"]
+## States in which it is fighting the hunter, and follows them through an exit.
+const ENGAGED := ["reveal", "pursue", "telegraph", "active", "recover", "stagger", "cloak"]
 
 var def: Dictionary
 var state: Dictionary
@@ -154,6 +156,11 @@ func on_retreat_start() -> void: pass
 func on_park() -> void: pass
 func on_death() -> void: pass
 func damage_scale() -> float: return 1.0
+## Extra hit regions (decoys, pack members), in world space, each with "extra": true. Hitting one
+## calls on_extra_hit and deals no damage to this alien.
+func extra_regions() -> Array: return []
+## Returns the damage dealt to the extra target, for the damage number.
+func on_extra_hit(_region: Dictionary, _base: float) -> int: return 0
 
 static func still() -> Dictionary:
 	return {"v": Vector2.ZERO, "walking": false}
@@ -188,6 +195,7 @@ func regions() -> Array:
 		elif not AlienState.is_zone_exposed(def, state, id):
 			continue
 		out.append({"id": id, "x": hb.global_position.x, "y": hb.global_position.y, "r": hb.radius * S})
+	out.append_array(extra_regions())
 	return out
 
 ## Parts first when overlapping; the nearest centre wins.
@@ -209,6 +217,8 @@ func can_be_hit_by(swing_id: int) -> bool:
 
 func receive_hit(swing_id: int, region: Dictionary, base: float, part_mult: float) -> Dictionary:
 	last_hit_swing = swing_id
+	if region.get("extra", false):
+		return {"mainDamage": on_extra_hit(region, base), "partDamage": 0, "killed": false, "brokePart": ""}
 	var out := AlienState.apply_hit(def, state, region["id"], base * damage_scale(), part_mult)
 	flash_ms = 60
 	if out["brokePart"] != "":
@@ -331,6 +341,12 @@ func _die() -> void:
 
 func park() -> void:
 	parked = true
+	if ai == "telegraph" or ai == "active" or ai == "recover" or ai == "stagger":
+		_set_ai("pursue")
+	if cloaked and ai != "hidden":
+		decloak()
+	lift = 0
+	rig.scale = Vector2(facing, 1)
 	move = {}
 	tele.clear()
 	warn.visible = false
@@ -338,6 +354,16 @@ func park() -> void:
 	visible = false
 	velocity = Vector2.ZERO
 	collision_layer = 0
+
+## Back in play at `p` (the hunter entered its area, or it followed them through a door).
+func unpark(p: Vector2) -> void:
+	parked = false
+	position = p
+	visible = true
+	velocity = Vector2.ZERO
+	_path = PackedVector2Array()
+	if alive:
+		collision_layer = 4
 
 func trap(ms: float) -> bool:
 	if ms <= 0 or not alive or parked or not TRAPPABLE_AI.has(ai):
@@ -492,7 +518,7 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 				_set_ai("rest")
 		"rest":
 			face_to(delta.x)
-			if dist < REST_WAKE_DIST or ai_ms >= REST_MAX_MS:
+			if dist < REST_WAKE_DIST * S or ai_ms >= REST_MAX_MS:
 				Sfx.play("roar")
 				Shake.add(2.4, 0.3)
 				_set_ai("pursue")

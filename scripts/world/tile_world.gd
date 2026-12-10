@@ -16,6 +16,8 @@ var blockers: Array[Rect2] = []
 var entities: Node2D
 var ground_fx: Node2D
 var props_by_id := {}
+## Nodes that belong to the current map (props, walls), freed when another map loads.
+var _map_nodes: Array[Node] = []
 
 static var _tileset: TileSet
 
@@ -43,14 +45,42 @@ static func tileset() -> TileSet:
 	_tileset = ts
 	return ts
 
+## Builds the map. Calling it again swaps in another area: tiles, props and nav are rebuilt, while
+## the entity and ground-fx layers (and the hunter and aliens in them) stay.
 func build(m: Dictionary) -> void:
 	map = m
 	w = int(m["w"])
 	h = int(m["h"])
+	if layer != null:
+		_clear_map()
+		_fill(m)
+		return
 	layer = TileMapLayer.new()
 	layer.tile_set = tileset()
 	layer.z_index = -10
 	add_child(layer)
+	ground_fx = Node2D.new()
+	ground_fx.name = "GroundFx"
+	ground_fx.z_index = -5
+	add_child(ground_fx)
+	entities = Node2D.new()
+	entities.name = "Entities"
+	entities.y_sort_enabled = true
+	add_child(entities)
+	_fill(m)
+
+func _clear_map() -> void:
+	layer.clear()
+	for n in _map_nodes:
+		if is_instance_valid(n):
+			n.queue_free()
+	_map_nodes.clear()
+	props_by_id = {}
+	blockers.clear()
+	solid = {}
+	astar = AStarGrid2D.new()
+
+func _fill(m: Dictionary) -> void:
 	var solids := {}
 	for s in Content.maps["SOLID_TILES"]:
 		solids[int(s)] = true
@@ -61,14 +91,6 @@ func build(m: Dictionary) -> void:
 			layer.set_cell(Vector2i(x, y), 0, Vector2i(t, 0))
 			if solids.has(t):
 				solid[Vector2i(x, y)] = true
-	ground_fx = Node2D.new()
-	ground_fx.name = "GroundFx"
-	ground_fx.z_index = -5
-	add_child(ground_fx)
-	entities = Node2D.new()
-	entities.name = "Entities"
-	entities.y_sort_enabled = true
-	add_child(entities)
 	for p in m.get("props", []):
 		_add_prop(p)
 	_build_nav()
@@ -113,6 +135,7 @@ func _add_prop(p: Dictionary) -> void:
 		node.add_child(body)
 		blockers.append(Rect2(node.position.x - bw / 2.0, node.position.y - bh, bw, bh))
 	entities.add_child(node)
+	_map_nodes.append(node)
 	if p.has("id"):
 		props_by_id[p["id"]] = node
 
@@ -140,6 +163,34 @@ func _build_nav() -> void:
 				if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h or astar.is_point_solid(n):
 					astar.set_point_weight_scale(c, 4.0)
 					break
+
+## A solid block (a sealed door) that stays until this map is replaced or the node is freed.
+func add_wall(r: Rect2) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var cs := CollisionShape2D.new()
+	var rs := RectangleShape2D.new()
+	rs.size = r.size
+	cs.shape = rs
+	cs.position = r.get_center()
+	body.add_child(cs)
+	add_child(body)
+	_map_nodes.append(body)
+	_set_rect_solid(r, true)
+	return body
+
+func remove_wall(body: StaticBody2D, r: Rect2) -> void:
+	body.queue_free()
+	_set_rect_solid(r, false)
+	for c in solid:
+		astar.set_point_solid(c, true)
+
+func _set_rect_solid(r: Rect2, on: bool) -> void:
+	for y in range(int(r.position.y / TILE), int(ceil(r.end.y / TILE))):
+		for x in range(int(r.position.x / TILE), int(ceil(r.end.x / TILE))):
+			if x >= 0 and y >= 0 and x < w and y < h:
+				astar.set_point_solid(Vector2i(x, y), on)
 
 func cell_of(p: Vector2) -> Vector2i:
 	return Vector2i(clampi(int(p.x / TILE), 0, w - 1), clampi(int(p.y / TILE), 0, h - 1))

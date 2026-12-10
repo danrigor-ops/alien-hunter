@@ -15,6 +15,15 @@ var hunter: Hunter
 var alien: AlienBase
 var camera: Camera2D
 var arena_k := 1  # map enlargement for huge aliens
+var stage: AreaStage
+var region_id := ""
+var area_id := ""
+## Where the target is: its area ("" while it follows the hunter through a door) and its spot there.
+var q_area := ""
+var q_spot := Vector2.ZERO
+var track_done: Array = []
+var transit := false
+var near_seal := {}
 var hud: Hud
 var tracks: Array = []
 var tracking := 0
@@ -46,62 +55,57 @@ func _ready() -> void:
 	contract = Content.contracts_by_id[hunt["contractId"]]
 	stats = Game.stats()
 	combat_rng = Rng.make(Rng.hash_string("%s|combat" % hunt["huntId"]))
-	var region: String = contract["zoneId"]
+	region_id = contract["zoneId"]
 	var lair: Dictionary = contract["lairSite"]
-	# Huge aliens get a wider arena: the map is doubled when the target is 1.3x its old size or more.
+	# Huge aliens get a wider arena: every area is doubled when the target is 1.3x its old size or more.
 	var tdef: Dictionary = Content.aliens[contract["targetAlienId"]]
 	var size_s := float(tdef.get("sizeScale", 1.0)) * float(hunt.get("size", {}).get("mult", 1.0))
 	arena_k = 2 if size_s >= 1.3 else 1
-	var map := Content.area_map(region, lair["area"], arena_k)
-	area_name = Content.area_name(region, lair["area"])
+	track_done.resize(contract["trackSites"].size())
+	track_done.fill(false)
 	world = TileWorld.new()
 	add_child(world)
-	world.build(map)
 	overlay = Node2D.new()
 	overlay.z_index = 50
 	world.add_child(overlay)
-	spawn = Vector2(float(map["spawn"]["x"]), float(map["spawn"]["y"]))
+	stage = AreaStage.new()
+	stage.setup(Content.regions[region_id], arena_k, world, overlay)
+	add_child(stage)
+	# Single-area grounds (the training sector) start at the lair; regions start at their entrance.
+	var start_area: String = Content.regions[region_id].get("startArea", lair["area"])
+	world.build(stage.area_map(start_area))
 	hunter = Hunter.new()
-	hunter.position = spawn
 	hunter.setup(stats, world, overlay)
 	world.entities.add_child(hunter)
 	hunter.countered.connect(_on_counter)
 	hunter.burned.connect(func(n): FX.damage_number(overlay, hunter.position + Vector2(0, -36), n, Pal.AMBER))
 	hunter.lock_target = _lock_target
-	var pts: Dictionary = map["points"]
-	var lp: Dictionary = pts[lair["point"]]
 	alien = _make_alien(contract["targetAlienId"])
-	alien.position = Vector2(float(lp["x"]), float(lp["y"]))
+	q_area = lair["area"]
+	var lp: Dictionary = stage.area_map(q_area)["points"][lair["point"]]
+	q_spot = Vector2(float(lp["x"]), float(lp["y"]))
+	alien.position = q_spot
 	world.entities.add_child(alien)
 	alien.size_mult = float(hunt.get("size", {}).get("mult", 1.0))
 	alien.setup(Content.aliens[contract["targetAlienId"]], world, overlay, Rng.make(Rng.hash_string("%s|alien" % hunt["huntId"])))
 	alien.set_sight({"revealCloak": stats["revealCloak"], "revealDecoys": stats["revealDecoys"]})
-	for k in pts:
-		if String(k).begins_with("retreat"):
-			alien.retreat_points.append(Vector2(float(pts[k]["x"]), float(pts[k]["y"])))
 	alien.part_broken.connect(_on_break)
-	alien.enraged_now.connect(func(): hud.banner("ENRAGED", alien.def["enrageText"], Pal.MAGENTA))
+	alien.enraged_now.connect(func(): hud.banner("%s ENRAGED" % alien.def["species"].to_upper(), alien.def["enrageText"], Pal.MAGENTA))
 	alien.retreated.connect(func():
 		objective = "Pursue the %s" % alien.def["species"]
-		hud.banner("TARGET RETREATING", "It is breaking off. Follow it before it recovers.", Pal.AMBER))
-	alien.returned.connect(func(): objective = _goal())
-	for i in contract["trackSites"].size():
-		var site: Dictionary = contract["trackSites"][i]
-		var tp: Dictionary = Content.area_map(region, site["area"], arena_k)["points"][site["point"]]
-		_add_track(i, Vector2(float(tp["x"]), float(tp["y"])), contract["tracks"][i])
-	tracking = int(Research.research_of(Game.save, Content.species_key(alien.def))["intel"])
-	objective = _tracking_objective()
+		hud.banner("TARGET RETREATING", "The %s is breaking off to cover. Follow it." % alien.def["species"], Pal.AMBER))
+	alien.returned.connect(func():
+		objective = _goal()
+		hud.banner("TARGET RE-ENGAGING", "The %s is back, and it is still wounded." % alien.def["species"], Pal.MAGENTA))
 	camera = Camera2D.new()
 	# Pull the camera back for bigger aliens so the whole body and its telegraphs stay on screen.
 	var z := ZOOM / (1.0 + (alien.S - 1.0) * 0.55)
 	camera.zoom = Vector2(z, z)
-	camera.limit_left = 0
-	camera.limit_top = 0
-	camera.limit_right = int(world.pixel_size().x)
-	camera.limit_bottom = int(world.pixel_size().y)
-	camera.position = hunter.position
 	add_child(camera)
+	_load_area(start_area)
 	camera.make_current()
+	tracking = int(Research.research_of(Game.save, Content.species_key(alien.def))["intel"])
+	objective = _tracking_objective()
 	debug_draw = Node2D.new()
 	debug_draw.z_index = 80
 	debug_draw.draw.connect(_draw_debug)
@@ -129,8 +133,101 @@ func _make_alien(id: String) -> AlienBase:
 	var def: Dictionary = Content.aliens[id]
 	match Content.species_key(def):
 		"hexstalker": return Hexstalker.new()
+		"rifthound": return Rifthound.new()
 	push_warning("No port yet for %s; using the Hexstalker body" % id)
 	return Hexstalker.new()
+
+## Builds an area of the region and puts the hunter in it, at an exit's far side or the spawn.
+## Hunt state (target, tracks, timer) carries over.
+func _load_area(id: String, via_exit := "") -> void:
+	for t in tracks:
+		if is_instance_valid(t["img"]):
+			t["img"].queue_free()
+		if is_instance_valid(t["glow"]):
+			t["glow"].queue_free()
+	tracks.clear()
+	var at := stage.load_area(id, via_exit)
+	area_id = id
+	area_name = stage.area_name()
+	hunter.position = at
+	hunter.velocity = Vector2.ZERO
+	spawn = Vector2(float(stage.map["spawn"]["x"]), float(stage.map["spawn"]["y"]))
+	for i in contract["trackSites"].size():
+		var site: Dictionary = contract["trackSites"][i]
+		if site["area"] != id:
+			continue
+		var tp: Dictionary = stage.map["points"][site["point"]]
+		_add_track(i, Vector2(float(tp["x"]), float(tp["y"])), contract["tracks"][i])
+		if track_done[i]:
+			tracks[-1]["done"] = true
+			tracks[-1]["glow"].queue_free()
+			tracks[-1]["img"].modulate.a = 0.5
+	# Targets flee through exits where there are any, otherwise to cover points.
+	alien.retreat_points.clear()
+	var exits := stage.open_exits()
+	if not exits.is_empty():
+		for e in exits:
+			alien.retreat_points.append(AreaStage.entry_of(e))
+	else:
+		for kk in stage.map["points"]:
+			if String(kk).begins_with("retreat"):
+				var rp: Dictionary = stage.map["points"][kk]
+				alien.retreat_points.append(Vector2(float(rp["x"]), float(rp["y"])))
+	if q_area == id:
+		if alien.parked:
+			alien.unpark(q_spot)
+	elif not alien.parked:
+		alien.park()
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = int(world.pixel_size().x)
+	camera.limit_bottom = int(world.pixel_size().y)
+	camera.position = hunter.position
+	camera.reset_smoothing()
+
+## Walks the hunter through an exit. A target that is fighting them follows a moment later.
+func _take_exit(e: Dictionary) -> void:
+	if transit or ended:
+		return
+	transit = true
+	var follows: bool = alien.alive and not alien.parked and AlienBase.ENGAGED.has(alien.ai)
+	var tw := create_tween()
+	tw.tween_property(_fade, "modulate:a", 1.0, 0.2)
+	tw.tween_callback(func():
+		if follows:
+			alien.park()
+			q_area = ""
+		_load_area(e["to"], e["toExit"])
+		transit = false
+		if follows:
+			var dest: String = e["to"]
+			var door := Vector2.ZERO
+			for x in stage.map["exits"]:
+				if x["id"] == e["toExit"]:
+					door = AreaStage.entry_of(x)
+			get_tree().create_timer(1.4).timeout.connect(func():
+				if ended or q_area != "":
+					return
+				q_area = dest
+				q_spot = door
+				if area_id == dest:
+					alien.unpark(q_spot)
+					hud.banner("IT FOLLOWED YOU", "The %s came through after you." % alien.def["species"], Pal.MAGENTA)))
+	tw.tween_property(_fade, "modulate:a", 0.0, 0.26)
+
+## A retreating target that reaches an exit leaves for the next area and rests there.
+func _check_flight() -> void:
+	if alien.parked or alien.ai != "rest":
+		return
+	for e in stage.open_exits():
+		if AreaStage.entry_of(e).distance_to(alien.position) < 30 + alien.footprint().x * 0.5:
+			q_area = e["to"]
+			q_spot = stage.den_of(q_area)
+			alien.park()
+			var dest := stage.area_name(q_area)
+			objective = "Pursue the %s into %s" % [alien.def["species"], dest]
+			hud.banner("TARGET FLED", "It went through to %s. Follow it." % dest, Pal.AMBER)
+			return
 
 func _add_track(i: int, p: Vector2, text: String) -> void:
 	var s := Sprite2D.new()
@@ -169,6 +266,7 @@ func _tip(id: String, msg: String) -> void:
 
 func _inspect(t: Dictionary) -> void:
 	t["done"] = true
+	track_done[t["i"]] = true
 	Hunt.register_clue(hunt, t["i"])
 	tracking = mini(100, tracking + TRACK_VALUE)
 	Sfx.play("inspect")
@@ -180,7 +278,7 @@ func _inspect(t: Dictionary) -> void:
 		hud.banner("TRACKS LOGGED", t["text"], Pal.LIME)
 	else:
 		signature_locked = true
-		objective = _goal() if contract.get("tutorialTracks", false) else "Signature locked. The %s's lair is on your map." % alien.def["species"]
+		objective = _goal() if contract.get("tutorialTracks", false) else "Signature locked. The %s's lair is in %s." % [alien.def["species"], stage.area_name(contract["lairSite"]["area"])]
 		hud.banner("SIGNATURE LOCKED", t["text"], Pal.LIME)
 		if contract.get("tutorialTracks", false):
 			get_tree().create_timer(1.2).timeout.connect(_reveal_alien)
@@ -200,7 +298,7 @@ func _lock_target(rng: float):
 	var face := atan2(hunter.fy, hunter.fx)
 	var best = null
 	var best_a := 0.7
-	if not alien.alive or not alien.revealed:
+	if not alien.alive or not alien.revealed or alien.parked:
 		return null
 	for r in alien.regions():
 		var d := Vector2(r["x"], r["y"]) - (hunter.position + Vector2(0, -16))
@@ -264,14 +362,14 @@ func _process(dt: float) -> void:
 	var target := hunter.position - look * 0.5 + Vector2(0, -12)
 	camera.position = camera.position.lerp(target, 0.1)
 	camera.offset = Shake.offset(dt)
-	alien.set_debug(Game.options["showHitboxes"])
+	alien.set_debug(Game.options["showHitboxes"] and not alien.parked)
 	debug_draw.queue_redraw()
 
 func _step(dt: float, f: Dictionary) -> void:
 	if not ended:
 		elapsed_ms += dt * 1000
 	var input := f
-	if ended:
+	if ended or transit:
 		input = {"moveX": 0.0, "moveY": 0.0}
 	# The alien's body blocks the hunter, except mid-roll (roll through it) or while it is hidden.
 	hunter.collision_mask = 1 | (4 if (not hunter.is_dodging and alien.alive and alien.revealed) else 0)
@@ -281,19 +379,35 @@ func _step(dt: float, f: Dictionary) -> void:
 	for t in tracks:
 		if not t["done"] and t["pos"].distance_to(hunter.position) < 26:
 			near = t
-	prompt = "E: INSPECT TRACKS" if near != null and not ended else ""
-	if f.get("interact", false) and near != null and not ended:
-		_inspect(near)
+	near_seal = {} if near != null else stage.near_seal(hunter.position)
+	if near != null and not ended:
+		prompt = "E: INSPECT TRACKS"
+	elif not near_seal.is_empty():
+		prompt = "E: OPEN SHORTCUT" if near_seal["canOpen"] else "SEALED. OPENS FROM THE OTHER SIDE"
+	else:
+		prompt = ""
+	if f.get("interact", false) and not ended:
+		if near != null:
+			_inspect(near)
+		elif not near_seal.is_empty() and near_seal["canOpen"]:
+			stage.open_seal(near_seal["exit"])
+			alien.retreat_points.append(AreaStage.entry_of(near_seal["exit"]))
+	if not transit and not ended and hunter.state != "down":
+		var ex := stage.exit_at(hunter.position)
+		if not ex.is_empty():
+			_take_exit(ex)
+	_check_flight()
 	alien.step(dt, hunter, int(stats["defense"]), func(dmg):
 		FX.damage_number(overlay, hunter.position + Vector2(0, -36), hunter.last_damage_taken if hunter.last_damage_taken > 0 else dmg, Pal.RED)
 		Shake.add(2.9, 0.16)
 		_flash(Color(1, 0.3, 0.2), 0.12))
-	if alien.revealed and not reveal_handled:
+	if alien.revealed and not reveal_handled and not alien.parked:
 		reveal_handled = true
 		Hunt.register_sighting(hunt)
 		var d := alien.def
 		hud.banner("GIANT TARGET SIGHTED" if hunt.get("size", {}).get("crown", "") == "giant" else "TARGET SIGHTED", "%s // %s // Tier %d // %s" % [d["species"].to_upper(), d["faction"], int(d["tier"]), AlienSize.label(hunt.get("size", {}))], Pal.MAGENTA)
 		objective = _goal()
+		track_done.fill(true)
 		for t in tracks:
 			if not t["done"]:
 				t["done"] = true
@@ -322,7 +436,7 @@ func _step(dt: float, f: Dictionary) -> void:
 		# Spec 01: attack x move x zone x defense factor. The zone is applied, and the hit rounded, by the alien.
 		var base := Combat.physical_raw(float(stats["attack"]), float(hb["mult"]) * (0.92 + combat_rng.next() * 0.16), 1.0, float(alien.def["defense"]))
 		var out := alien.receive_hit(hb["swingId"], region, base, float(stats["partDamageMult"]))
-		var is_part: bool = region["id"] != "body"
+		var is_part: bool = region["id"] != "body" and not region.get("extra", false)
 		Sfx.play("hitPart" if is_part else "hit")
 		var rp := Vector2(region["x"], region["y"])
 		FX.burst(overlay, (Vector2(hb["x"], hb["y"]) + rp) / 2, Pal.AMBER if is_part else Pal.LIME, 12 if is_part else 8)
@@ -416,5 +530,7 @@ func _draw_debug() -> void:
 	if not hb.is_empty():
 		debug_draw.draw_arc(Vector2(hb["x"], hb["y"]), hb["r"], 0, TAU, 24, Pal.CYAN, 1)
 	debug_draw.draw_rect(Rect2(hunter.position + Vector2(-6, -7), Vector2(12, 8)), Pal.LIME, false, 1)
+	if alien.parked:
+		return
 	var fp := alien.footprint()
 	debug_draw.draw_rect(Rect2(alien.position + Vector2(-fp.x / 2, -fp.y), fp), Pal.RED, false, 1)

@@ -3,6 +3,7 @@ extends Node
 ##   --tour=<dir>   play title > hub > board > a bot hunt > results > forge, saving screenshots
 ##   --bot-test     headless: a bot plays HX-017 to the end; exit code 0 if the hunt settled
 ##   --seconds=<n>  give up after n seconds of real time (default 600)
+##   --contract=<id> the contract the bot plays (default HX-017)
 
 var tour_dir := ""
 var bot_test := false
@@ -12,6 +13,7 @@ var hunt_scene: HuntScene
 var t0 := 0
 var limit := 600.0
 var hunts_done := 0
+var contract_id := "HX-017"
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
@@ -19,6 +21,8 @@ func _ready() -> void:
 			tour_dir = a.substr(7)
 		elif a == "--bot-test":
 			bot_test = true
+		elif a.begins_with("--contract="):
+			contract_id = a.substr(11)
 		elif a.begins_with("--seconds="):
 			limit = float(a.substr(10))
 	active = tour_dir != "" or bot_test
@@ -79,6 +83,11 @@ func _kit_out() -> void:
 			continue
 		s = Crafting.craft(s, r)["save"]
 		s = Crafting.equip(s, r["outputItemId"])
+	if contract_id != "HX-017":
+		s["flags"].append("tutorial.hexstalker.completed")
+		s["clears"]["HX-017"] = 1
+		if not s["unlockedContractIds"].has(contract_id):
+			s["unlockedContractIds"].append(contract_id)
 	Game.save = s
 	Game.write_save()
 	print("DEV: bot kit ", Game.save["equipped"])
@@ -109,7 +118,7 @@ func on_hub_ready(h: HubScene) -> void:
 	await wait(0.6)
 	await shot("04-board")
 	var bp: BoardPanel = h.panel
-	bp._deploy(Content.contracts_by_id["HX-017"])
+	bp._deploy(Content.contracts_by_id[contract_id])
 
 func on_hunt_ready(s: HuntScene) -> void:
 	if not active:
@@ -124,6 +133,10 @@ func _watch_hunt(s: HuntScene) -> void:
 	var a := s.alien
 	if a == null:
 		return
+	if s.area_id != "" and s.area_id != Content.regions[s.region_id].get("startArea", s.area_id) and not s.transit:
+		_once("06b-next-area", 1.0)
+	if a.alive and a.get("pups") != null and not (a.get("pups") as Array).is_empty():
+		_once("09b-pack", 1.2)
 	if s.tracks.size() > 0 and s.tracks[0]["done"] and not a.revealed:
 		_once("06-tracks", 0.4)
 	if a.revealed and a.ai == "telegraph" and a.ai_ms > 300:
@@ -158,7 +171,7 @@ func on_results_ready(r: ResultsScene) -> void:
 		r._back()
 		await wait(0.5)
 		var inv: Dictionary = Game.save["inventory"]
-		var ok: bool = pr["success"] and Game.save["pendingRewards"]["claimed"] and int(inv.get("hex_chitin", 0)) > 0
+		var ok: bool = pr["success"] and Game.save["pendingRewards"]["claimed"] and not pr["result"]["items"].is_empty()
 		print("DEV: BOT TEST ", "PASSED" if ok else "FAILED (hunt did not succeed)")
 		get_tree().quit(0 if ok else 1)
 		return
@@ -173,6 +186,8 @@ class HuntBot extends RefCounted:
 	var n := 0
 	var stuck_ms := 0
 	var no_progress := 0
+	var detour := Vector2.INF
+	var detour_side := 1.0
 	var last_d := INF
 	func frame(s: HuntScene, f: Dictionary) -> Dictionary:
 		var h := s.hunter
@@ -184,7 +199,25 @@ class HuntBot extends RefCounted:
 		n += 1
 		if n % 900 == 0 and OS.get_cmdline_user_args().has("--bot-log"):
 			print("BOT t=%ds hs=%s st=%d regs=%s hp=%d ai=%s revealed=%s alienhp=%d dist=%d hpos=%s apos=%s" % [n / 60, h.state, int(h.stamina), str(a.regions().map(func(r): return [r["id"], int(r["x"]), int(r["y"])])), h.hp, a.ai, a.revealed, int(a.state["hp"]), (a.position - h.position).length(), h.position, a.position])
-		if s.ended or h.state == "down":
+		if n % 900 == 0 and OS.get_cmdline_user_args().has("--bot-log"):
+			print("BOT area=%s target-area=%s" % [s.area_id, s.q_area])
+		if s.ended or h.state == "down" or s.transit:
+			return out
+		# Another area: walk to the exit on the way to the next undone track (before it is found) or to it.
+		var want_area := s.q_area
+		if not a.revealed:
+			for i in s.track_done.size():
+				if not s.track_done[i]:
+					want_area = s.contract["trackSites"][i]["area"]
+					break
+		if want_area == "":
+			return out
+		if want_area != s.area_id:
+			var e := s.stage.route(s.area_id, want_area)
+			if not e.is_empty():
+				var v1 := _toward(s, h.position, AreaStage.rect_of(e).get_center())
+				out["moveX"] = v1.x
+				out["moveY"] = v1.y
 			return out
 		if not a.revealed:
 			for t in s.tracks:
@@ -211,12 +244,10 @@ class HuntBot extends RefCounted:
 			dodged = false
 		if a.ai == "telegraph" and not a.move.is_empty() and not dodged:
 			var T := float(a.move["telegraphMs"]) * (a.enraged_tele_mul if a.enraged else 1.0)
-			var reach := (130.0 if a.move["id"] == "crestPulse" else (200.0 if a.move["id"] == "lunge" else 110.0)) * a.S
-			if to_a.length() < reach and a.ai_ms > T - 200:
+			var th := _threat(a, h)
+			if th["in"] and a.ai_ms > T - 200:
 				dodged = true
-				var away := -to_a.normalized()
-				if a.move["id"] == "lunge":
-					away = Vector2(-to_a.normalized().y, to_a.normalized().x)
+				var away: Vector2 = th["away"]
 				out["dodge"] = true
 				out["moveX"] = away.x
 				out["moveY"] = away.y
@@ -252,6 +283,10 @@ class HuntBot extends RefCounted:
 		var goal := Vector2(rp.x + sx * 18, rp.y + 16)
 		if s.world.is_solid_at(goal):
 			goal = Vector2(rp.x - sx * 18, rp.y + 16)
+		# Low parts on a big body: that spot is inside its footprint, so stand just in front of it.
+		var fp := a.footprint()
+		if Rect2(a.position.x - fp.x / 2 - 8, a.position.y - fp.y - 2, fp.x + 16, fp.y + 12).has_point(goal):
+			goal = Vector2(clampf(rp.x, a.position.x - fp.x / 2 + 6, a.position.x + fp.x / 2 - 6), a.position.y + 11)
 		var d := goal - h.position
 		if d.length() > 6:
 			if d.length() < last_d - 0.3:
@@ -262,7 +297,14 @@ class HuntBot extends RefCounted:
 			if no_progress > 150:
 				no_progress = 0
 				stuck_ms = 300
-			var v := _toward(s, h.position, goal)
+				# Blocked (a pillar, its body): side-step well clear before trying again.
+				detour_side = -detour_side
+				detour = h.position + Vector2(detour_side * (fp.x * 0.6 + 60), 30 if h.position.y < a.position.y else -30)
+				if s.world.is_solid_at(detour):
+					detour = h.position + Vector2(-detour_side * (fp.x * 0.6 + 60), 0)
+			if detour != Vector2.INF and (stuck_ms <= 150 or detour.distance_to(h.position) < 10):
+				detour = Vector2.INF
+			var v := _toward(s, h.position, goal if detour == Vector2.INF else detour)
 			out["moveX"] = v.x
 			out["moveY"] = v.y
 			attack_cd -= 1
@@ -283,8 +325,31 @@ class HuntBot extends RefCounted:
 			out["attack"] = true
 		return out
 
+	## Whether the telegraphed move will reach the hunter, and which way to roll.
+	func _threat(a: AlienBase, h: Hunter) -> Dictionary:
+		var to_a := a.position - h.position
+		var id: String = a.move["id"]
+		var side := Vector2(-to_a.normalized().y, to_a.normalized().x)
+		match id:
+			"pounce":
+				var lt: Vector2 = a.get("leap_to")
+				var off := h.position - lt
+				return {"in": off.length() < 44.0 * a.S, "away": off.normalized() if off.length() > 1 else side}
+			"quillVolley", "lunge":
+				return {"in": to_a.length() < (250.0 if id == "quillVolley" else 200.0) * a.S, "away": side}
+			"ambush", "cloak":
+				return {"in": false, "away": side}
+		var reach := {"crestPulse": 130.0, "bite": 70.0, "claw": 62.0, "tailSweep": 90.0}.get(id, 110.0) as float
+		return {"in": to_a.length() < reach * a.S, "away": -to_a.normalized()}
+
 	func _toward(s: HuntScene, from: Vector2, to: Vector2) -> Vector2:
-		if s.world.line_clear(from, to):
+		# Clear only if the whole body (12x8 above the feet) fits along the line, not just its centre.
+		var clear := true
+		for o in [Vector2(-7, -8), Vector2(7, -8), Vector2(-7, 2), Vector2(7, 2)]:
+			if not s.world.line_clear(from + o, to + o):
+				clear = false
+				break
+		if clear:
 			return (to - from).normalized()
 		var p := s.world.path(from, to)
 		if p.size() > 1:

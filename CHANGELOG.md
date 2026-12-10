@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.43.0 (2026-12-10) - Rifthound and multi-area hunts
+- Hunts now span the whole region: you start at the entrance and walk area to area through lit exits
+  (each labelled with where it leads). Tracks sit in their own areas, the lair in another. Sealed
+  shortcuts block until opened from the right side, and stay open (saved as flags).
+- A target fighting you follows you through a door a moment later. A wounded target that retreats
+  flees through the nearest exit and rests in the next area's den until you find it.
+- This also fixes the Hexstalker variants (HX-A31, HX-M41), whose tracks and lair are in different areas.
+- Rifthound ported at the huge size (3x base, so about 3x the hunter's height on average): bite, claw
+  rake, marked-circle pounce, quill volley, shadow ambush when enraged, and the Riftling pack it calls in.
+  Alpha keeps Double Pounce and the five-quill storm.
+- New part on both Rifthounds: Barbed Tail. It sweeps the tail at a hunter standing behind it; severing
+  it ends the sweep and drops the tail on the floor (own loot: Rift Sinew, 20% Rift Fang).
+- Board: RF-002 and RF-A11 are playable, plus HX-A31 and HX-M41. Double threat and story missions come later.
+- Not yet ported in the areas: hazard zones, gathering nodes and free roam (next slices).
+
 ## 0.42.0 (2026-12-09) - Huge aliens
 - Every main alien now averages 3x the hunter's height. Each hunt rolls a size around that average:
   most land at 2.7x to 3.3x, about 1 in 25 is a runt (about 2.5x) and 1 in 20 a giant (3.7x to 4x).

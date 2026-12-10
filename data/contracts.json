@@ -110,6 +110,7 @@
     "rf_jaw_break",
     "rf_quills_break",
     "rf_haunch_break",
+    "rf_tail_sever",
     "rf_no_downs"
    ],
    "briefing": "Stall owners in the Rainmarket hear claws on the awnings every night, and couriers have stopped coming back. A Rifthound has split off from its pack and claimed the streets east of the market. It leaps from above and spits quills. Break its haunches and it stays on the ground.",
@@ -848,6 +849,7 @@
     "rf_jaw_break",
     "rf_quills_break",
     "rf_haunch_break",
+    "rf_tail_sever",
     "gw_prism_break",
     "gw_fins_break",
     "gw_shroud_sever",
@@ -924,6 +926,7 @@
     "rf_jaw_break",
     "rf_quills_break",
     "rf_haunch_break",
+    "rf_tail_sever",
     "rfa_no_downs"
    ],
    "briefing": "The Rifthounds of Neon Core answer to something bigger. Couriers describe a hound twice the size of the others, leaping roof to roof without landing twice in the same place. Bring down the pack leader and the streets go quiet.",

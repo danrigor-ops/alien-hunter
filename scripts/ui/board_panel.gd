@@ -4,7 +4,7 @@ extends Overlay
 ## record and drop odds, check the loadout, deploy.
 
 ## Species whose hunts run in this build. Later slices add the rest.
-const PORTED := ["hexstalker"]
+const PORTED := ["hexstalker", "rifthound"]
 
 var detail: Control
 var contracts: Array = []
@@ -41,7 +41,7 @@ func _ready() -> void:
 
 func _ported(c: Dictionary) -> bool:
 	var def: Dictionary = Content.aliens.get(c["targetAlienId"], {})
-	return PORTED.has(def.get("id", "")) and not c.has("second") and not c.get("story", false)
+	return PORTED.has(Content.species_key(def)) and not c.has("second") and not c.get("story", false)
 
 func _status(c: Dictionary) -> String:
 	if Hunt.storymission_done(Game.save, c):

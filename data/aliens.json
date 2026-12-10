@@ -250,6 +250,22 @@
       "y": -12,
       "r": 11
      }
+    },
+    {
+     "id": "tail",
+     "name": "Barbed Tail",
+     "maxHp": 140,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "tailSweep"
+     ],
+     "rewardTableId": "rf_tail_sever",
+     "region": {
+      "x": -42,
+      "y": -22,
+      "r": 9
+     }
     }
    ],
    "weakZones": [],
@@ -263,7 +279,7 @@
     "h": 12
    },
    "keepDistance": 34,
-   "partsTip": "Jaw at the front, quills along its back, haunches behind. Breaking the haunches stops its leaps.",
+   "partsTip": "Jaw at the front, quills along its back, haunches and a barbed tail behind. Breaking the haunches stops its leaps; cutting the tail stops its sweep at anyone behind it.",
    "enrageText": "It howls for its pack. Two Riftlings join the hunt.",
    "pack": {
     "name": "Riftling",
@@ -312,9 +328,17 @@
      "telegraphMs": 350,
      "activeMs": 1600,
      "recoverMs": 200
+    },
+    "tailSweep": {
+     "id": "tailSweep",
+     "name": "Tail Sweep",
+     "damage": 12,
+     "telegraphMs": 520,
+     "activeMs": 220,
+     "recoverMs": 520
     }
    },
-   "sizeScale": 1.0
+   "sizeScale": 3.0
   },
   "glasswraith": {
    "id": "glasswraith",
@@ -1437,6 +1461,22 @@
       "y": -12,
       "r": 11
      }
+    },
+    {
+     "id": "tail",
+     "name": "Barbed Tail",
+     "maxHp": 182,
+     "breakKind": "partSever",
+     "mainHpMultiplier": 0.9,
+     "onBreakDisableMoves": [
+      "tailSweep"
+     ],
+     "rewardTableId": "rf_tail_sever",
+     "region": {
+      "x": -42,
+      "y": -22,
+      "r": 9
+     }
     }
    ],
    "weakZones": [],
@@ -1450,7 +1490,7 @@
     "h": 12
    },
    "keepDistance": 34,
-   "partsTip": "Same anatomy as a Rifthound, tougher. Breaking the haunches still ends its leaps.",
+   "partsTip": "Same anatomy as a Rifthound, tougher. Breaking the haunches still ends its leaps; cut the tail to stop its rear sweep.",
    "enrageText": "The pack leader howls. Three Riftlings answer.",
    "pack": {
     "name": "Riftling",
@@ -1499,6 +1539,14 @@
      "telegraphMs": 350,
      "activeMs": 1600,
      "recoverMs": 200
+    },
+    "tailSweep": {
+     "id": "tailSweep",
+     "name": "Tail Sweep",
+     "damage": 14,
+     "telegraphMs": 520,
+     "activeMs": 220,
+     "recoverMs": 520
     }
    },
    "baseId": "rifthound",
@@ -1510,7 +1558,7 @@
     "Double Pounce: after it lands it can leap again at once. Keep rolling after the first landing.",
     "Quill Storm: its volley fires five quills in a wider fan."
    ],
-   "sizeScale": 1.0
+   "sizeScale": 3.0
   },
   "hexstalker_alpha": {
    "id": "hexstalker_alpha",

@@ -302,6 +302,27 @@
    ]
   },
   {
+   "id": "rf_tail_sever",
+   "opportunity": "partSever:tail",
+   "label": "Barbed tail severed",
+   "credits": 90,
+   "rolls": [
+    {
+     "itemId": "rift_sinew",
+     "chance": 1,
+     "quantityMin": 1,
+     "quantityMax": 1
+    },
+    {
+     "itemId": "rift_fang",
+     "chance": 0.2,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
    "id": "rf_no_downs",
    "opportunity": "optional:noDowns",
    "label": "No incapacitations",
