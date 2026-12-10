@@ -254,6 +254,9 @@ func gather(n: Dictionary) -> Dictionary:
 	Sfx.play("inspect")
 	FX.burst(overlay, n["pos"] + Vector2(0, -6), col, 10, 90)
 	FX.float_text(overlay, n["pos"] + Vector2(0, -24), "+%d %s" % [r["qty"], Content.item_name(r["itemId"]).to_upper()], col)
+	var toasts := get_node_or_null(^"/root/Toasts")
+	if toasts:
+		toasts.item(r["itemId"], int(r["qty"]))
 	return r
 
 ## Banks the field pack into the stash and returns what was banked.

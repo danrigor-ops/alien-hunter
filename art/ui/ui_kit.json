@@ -162,6 +162,150 @@
    ],
    "margin": 12,
    "tint": false
+  },
+  "row": {
+   "element": "cyan_button_dim",
+   "size": [
+    107,
+    40
+   ],
+   "margin": 12,
+   "tint": false
+  },
+  "row_sel": {
+   "element": "cyan_button_idle",
+   "size": [
+    103,
+    40
+   ],
+   "margin": 12,
+   "tint": false
+  },
+  "tab": {
+   "element": "blue_tab_idle_a",
+   "size": [
+    91,
+    34
+   ],
+   "margin": 14,
+   "tint": false
+  },
+  "tab_active": {
+   "element": "blue_tab_active",
+   "size": [
+    104,
+    34
+   ],
+   "margin": 14,
+   "tint": false
+  },
+  "chip": {
+   "element": "cyan_button_dim",
+   "size": [
+    48,
+    18
+   ],
+   "margin": 5,
+   "tint": false
+  },
+  "chip_hot": {
+   "element": "pink_button_idle",
+   "size": [
+    45,
+    18
+   ],
+   "margin": 5,
+   "tint": false
+  },
+  "frame_item": {
+   "element": "cyan_square_frame",
+   "size": [
+    64,
+    64
+   ],
+   "margin": 16,
+   "tint": false
+  },
+  "frame_rare": {
+   "element": "pink_square_frame",
+   "size": [
+    64,
+    64
+   ],
+   "margin": 16,
+   "tint": false
+  },
+  "frame_gold": {
+   "element": "orange_square_frame",
+   "size": [
+    64,
+    64
+   ],
+   "margin": 16,
+   "tint": false
+  },
+  "medal_target": {
+   "element": "pink_medallion",
+   "size": [
+    43,
+    44
+   ],
+   "margin": 22,
+   "tint": false
+  },
+  "medal_credit": {
+   "element": "orange_medallion",
+   "size": [
+    29,
+    30
+   ],
+   "margin": 15,
+   "tint": false
+  },
+  "check_on": {
+   "element": "cyan_checkbox_checked",
+   "size": [
+    22,
+    22
+   ],
+   "margin": 7,
+   "tint": false
+  },
+  "check_off": {
+   "element": "cyan_checkbox_empty",
+   "size": [
+    21,
+    22
+   ],
+   "margin": 7,
+   "tint": false
+  },
+  "slider": {
+   "element": "cyan_slider_handle",
+   "size": [
+    106,
+    18
+   ],
+   "margin": 5,
+   "tint": false
+  },
+  "toast_kit": {
+   "element": "orange_message_panel",
+   "size": [
+    202,
+    60
+   ],
+   "margin": 18,
+   "tint": false
+  },
+  "dialog": {
+   "element": "cyan_message_panel",
+   "size": [
+    187,
+    60
+   ],
+   "margin": 18,
+   "tint": false
   }
  }
 }

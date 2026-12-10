@@ -30,6 +30,22 @@ PARTS = {
     "bar_track":      ("blue_meter_track", 20, None, 0.3, False, None),
     "toast":          ("orange_message_panel", 64, None, 0.3, False, None),
     "slot":           ("cyan_square_frame", 40, None, 0.3, False, None),
+    "row":            ("cyan_button_dim", 40, None, 0.3, False, None),
+    "row_sel":        ("cyan_button_idle", 40, None, 0.3, False, None),
+    "tab":            ("blue_tab_idle_a", 34, None, 0.42, False, None),
+    "tab_active":     ("blue_tab_active", 34, None, 0.42, False, None),
+    "chip":           ("cyan_button_dim", 18, None, 0.3, False, None),
+    "chip_hot":       ("pink_button_idle", 18, None, 0.3, False, None),
+    "frame_item":     ("cyan_square_frame", 64, None, 0.25, False, None),
+    "frame_rare":     ("pink_square_frame", 64, None, 0.25, False, None),
+    "frame_gold":     ("orange_square_frame", 64, None, 0.25, False, None),
+    "medal_target":   ("pink_medallion", 44, None, 0.5, False, None),
+    "medal_credit":   ("orange_medallion", 30, None, 0.5, False, None),
+    "check_on":       ("cyan_checkbox_checked", 22, None, 0.3, False, None),
+    "check_off":      ("cyan_checkbox_empty", 22, None, 0.3, False, None),
+    "slider":         ("cyan_slider_handle", 18, None, 0.3, False, None),
+    "toast_kit":      ("orange_message_panel", 60, None, 0.3, False, None),
+    "dialog":         ("cyan_message_panel", 60, None, 0.3, False, None),
 }
 
 

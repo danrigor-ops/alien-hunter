@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.58.0 (2026-12-10) - Concept look: Forge, HUD, Options
+- Dennis set the UI kit concept (docs/ui-reference.jpg) as the reference look for the game.
+- Forge rebuilt to the concept: FORGE / EQUIP / AUGMENT tabs, category sidebar (all, weapons, helmets, upper, lower, supplies), rows with icon, name and rarity, item header in a rarity frame, stat table with green / red change arrows, materials rows with have/need, CRAFT and EQUIP side by side, credits with medallion.
+- Hunt HUD to the concept: portrait frame with HP / ST bars and numbers, target panel with medallion, health % and part chips, minimap titled with the area, item slots bottom centre (weapon ammo, medgels, traps).
+- ITEM ACQUIRED toast for gathering and kit-style achievement toast.
+- Options: checkboxes and SFX / MUSIC volume sliders (left / right adjusts).
+
 ## 0.57.0 (2026-12-10) - SpriteCook UI kit
 - Interface art from Dennis's SpriteCook UI kit "Alien Hunter: Neon Nexus UI" (kit a3dd3179): every panel, button and HUD bar frame now uses its 9-slice parts (art/ui/, imported by tools/ui_kit_import.py, drawn by UIKit). Non-cyan panels keep the navy fill with the glowing edge tinted per accent; amber, magenta, lime and red buttons use the kit's own colour sets. Code-drawn fallback stays if art/ui is missing.
 - Credits: Interface art, Dennis Yong, made with SpriteCook.

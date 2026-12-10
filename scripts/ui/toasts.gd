@@ -12,13 +12,19 @@ func achievement(id: String) -> void:
 	var a := Achievements.by_id(id)
 	if a.is_empty():
 		return
-	_queue.append(a)
+	_queue.append({"title": "ACHIEVEMENT", "name": a["name"], "icon": ""})
+	if not _busy:
+		_next()
+
+## "ITEM ACQUIRED" banner with the item's icon (gathering), as in the UI concept.
+func item(id: String, qty: int) -> void:
+	_queue.append({"title": "ITEM ACQUIRED", "name": "%s x%d" % [Content.item_name(id), qty], "icon": id})
 	if not _busy:
 		_next()
 
 ## An older save catching up on many at once gets one banner.
 func summary(n: int) -> void:
-	_queue.append({"name": "%d unlocked. See the Journal." % n})
+	_queue.append({"title": "ACHIEVEMENTS", "name": "%d unlocked. See the Journal." % n, "icon": ""})
 	if not _busy:
 		_next()
 
@@ -28,14 +34,37 @@ func _next() -> void:
 		return
 	_busy = true
 	var a: Dictionary = _queue.pop_front()
-	var p := UI.panel(0, 0, 300, 58, Pal.AMBER)
+	var p: Control
+	if UIKit.has("toast_kit"):
+		p = Panel.new()
+		p.add_theme_stylebox_override(&"panel", UIKit.box("toast_kit"))
+		p.size = Vector2(250, 56)
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	else:
+		p = UI.panel(0, 0, 250, 56, Pal.AMBER)
 	p.theme = UI.theme()
-	p.add_child(UI.place(UI.label("ACHIEVEMENT", 8, Pal.AMBER, true), 12, 9))
-	p.add_child(UI.place(UI.label(str(a["name"]), 20, Pal.PAPER), 12, 22))
+	if str(a.get("icon", "")) != "":
+		p.add_child(UI.place(Art.icon_rect(a["icon"], 24), 17, 16))
+	else:
+		var star := Control.new()
+		star.size = Vector2(24, 24)
+		star.draw.connect(func():
+			var pts := PackedVector2Array()
+			for k in 10:
+				var rr := 11.0 if k % 2 == 0 else 5.0
+				var an := -PI / 2 + k * PI / 5
+				pts.append(Vector2(12, 12) + Vector2(cos(an), sin(an)) * rr)
+			star.draw_colored_polygon(pts, Pal.AMBER))
+		p.add_child(UI.place(star, 14, 16))
+	p.add_child(UI.place(UI.label(str(a.get("title", "ACHIEVEMENT")), 8, Pal.AMBER, true), 62, 11))
+	var nl := UI.label(str(a["name"]), 18, Pal.PAPER)
+	nl.clip_text = true
+	nl.size.x = 184
+	p.add_child(UI.place(nl, 62, 24))
 	add_child(p)
 	var x0 := float(UI.W) + 8.0
-	var x1 := float(UI.W) - 312.0
-	p.position = Vector2(x0, 12)
+	var x1 := float(UI.W) - 264.0
+	p.position = Vector2(x0, 150)
 	Sfx.play("ui")
 	var t := create_tween()
 	if Game.options.get("reduceMotion", false):

@@ -31,29 +31,12 @@ func _ready() -> void:
 		dsync.call()
 		Sfx.play("ui"))
 	right.add_child(dif)
-	var snd := UI.button("", func(): pass, 300, 32, 11)
-	var sync := func(): snd.text = "SOUND: %d" % Rng.jsround(Sfx.volume * 10)
-	sync.call()
-	snd.pressed.connect(func():
-		Sfx.volume = fmod(Sfx.volume + 0.1, 1.05)
-		if Sfx.volume > 1.0:
-			Sfx.volume = 0.0
-		Game.options["volume"] = Sfx.volume
-		Game.save_options()
-		sync.call()
-		Sfx.play("ui"))
-	right.add_child(snd)
-	var mus := UI.button("", func(): pass, 300, 32, 11)
-	var msync := func(): mus.text = "MUSIC: %d" % Rng.jsround(Music.volume() * 10)
-	msync.call()
-	mus.pressed.connect(func():
-		var v := fmod(Music.volume() + 0.1, 1.05)
-		Game.options["music"] = 0.0 if v > 1.0 else v
-		Game.save_options()
-		Music.refresh_volume()
-		msync.call()
-		Sfx.play("ui"))
-	right.add_child(mus)
+	_slider("SFX VOLUME", func(): return Sfx.volume, func(v: float):
+		Sfx.volume = v
+		Game.options["volume"] = v)
+	_slider("MUSIC VOLUME", func(): return Music.volume(), func(v: float):
+		Game.options["music"] = v
+		Music.refresh_volume())
 	right.add_child(UI.button("CONTROLS", func():
 		Sfx.play("ui")
 		add_child(ControlsPanel.new()), 300, 32, 11))
@@ -70,9 +53,47 @@ func _col(p: Control, x: float) -> VBoxContainer:
 	p.add_child(c)
 	return c
 
+## A volume row with a kit slider: press to step up (wraps), left / right to adjust.
+func _slider(label: String, get_v: Callable, set_v: Callable) -> void:
+	var b := UI.button(label, func(): pass, 300, 32, 9)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var bar := Control.new()
+	bar.size = Vector2(120, 32)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.draw.connect(func():
+		var v: float = get_v.call()
+		Bars.draw_bar(bar, 6, 12, 104, 8, v, Pal.CYAN)
+		bar.draw_circle(Vector2(6 + 104 * v, 16), 7, Pal.INK)
+		bar.draw_circle(Vector2(6 + 104 * v, 16), 6, Pal.CYAN)
+		bar.draw_circle(Vector2(6 + 104 * v, 16), 3, Color.WHITE))
+	b.add_child(UI.place(bar, 172, 0))
+	var apply := func(v: float):
+		set_v.call(clampf(snappedf(v, 0.1), 0.0, 1.0))
+		Game.save_options()
+		bar.queue_redraw()
+		Sfx.play("ui")
+	b.pressed.connect(func():
+		var v: float = get_v.call() + 0.1
+		apply.call(0.0 if v > 1.05 else v))
+	b.gui_input.connect(func(e: InputEvent):
+		if e.is_action_pressed("ui_left") or e.is_action_pressed("ui_right"):
+			apply.call(float(get_v.call()) + (0.1 if e.is_action_pressed("ui_right") else -0.1))
+			b.accept_event())
+	box.add_child(b)
+
 func _toggle(label: String, key: String) -> void:
-	var b := UI.button("", func(): pass, 300, 32, 11)
-	var sync := func(): b.text = "%s: %s" % [label, "ON" if Game.options[key] else "OFF"]
+	var b := UI.button(label, func(): pass, 300, 32, 9)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var chk := TextureRect.new()
+	chk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(UI.place(chk, 268, 5))
+	var on_t: Texture2D = load("res://art/ui/check_on.png") if UIKit.has("check_on") else null
+	var off_t: Texture2D = load("res://art/ui/check_off.png") if UIKit.has("check_off") else null
+	var sync := func():
+		if on_t:
+			chk.texture = on_t if Game.options[key] else off_t
+		else:
+			b.text = "%s: %s" % [label, "ON" if Game.options[key] else "OFF"]
 	sync.call()
 	b.pressed.connect(func():
 		Game.options[key] = not Game.options[key]
