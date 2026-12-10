@@ -1289,7 +1289,7 @@
      "recoverMs": 650
     }
    },
-   "sizeScale": 1.0
+   "sizeScale": 2.1
   },
   "ashcrawler": {
    "id": "ashcrawler",
@@ -1360,6 +1360,22 @@
       "y": -10,
       "r": 10
      }
+    },
+    {
+     "id": "claws",
+     "name": "Ember Claws",
+     "maxHp": 170,
+     "breakKind": "partBreak",
+     "mainHpMultiplier": 1.0,
+     "onBreakDisableMoves": [
+      "claw"
+     ],
+     "rewardTableId": "ac_claws_break",
+     "region": {
+      "x": 26,
+      "y": -4,
+      "r": 8
+     }
     }
    ],
    "weakZones": [
@@ -1429,7 +1445,7 @@
      "recoverMs": 600
     }
    },
-   "sizeScale": 1.0
+   "sizeScale": 3.2
   },
   "rifthound_alpha": {
    "id": "rifthound_alpha",

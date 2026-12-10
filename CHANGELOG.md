@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.49.0 (2026-12-10) - Ironmaw and Ashcrawler
+- Ironmaw is now huge (sizeScale 2.1). The Siege Shell halves body hits until broken, a charge into a wall dazes it for 1.8 s, and Shell Roll homes in. IM-015 is playable.
+- Ashcrawler is now huge (sizeScale 3.2). Ember Claw and Cinder Spit set the hunter Burning, Ember Dash leaves a burning trail, Ash Veil teleports it to the hunter's flank and Slag Lash spins the tail. New part: Ember Claws (breaking them ends the claw swipe, reward table ac_claws_break). AC-016 is playable.
+- Every single-target Guild contract from the web build is now playable in Godot.
+
 ## 0.48.0 (2026-12-10) - Guttermaw
 - Guttermaw ported at the huge size (2.15x base, about 3x the hunter's height): grinder chomp, body slam,
   stunning bellow, gulp charge, and Burrow Strike that follows a moving hunter fast and a still one slowly.

@@ -1295,6 +1295,27 @@
    ]
   },
   {
+   "id": "ac_claws_break",
+   "opportunity": "partBreak:claws",
+   "label": "Ember claws broken",
+   "credits": 100,
+   "rolls": [
+    {
+     "itemId": "ash_scale",
+     "chance": 1,
+     "quantityMin": 2,
+     "quantityMax": 2
+    },
+    {
+     "itemId": "ember_heart",
+     "chance": 0.1,
+     "quantityMin": 1,
+     "quantityMax": 1,
+     "bonus": true
+    }
+   ]
+  },
+  {
    "id": "ac_tail_sever",
    "opportunity": "partSever:tail",
    "label": "Slag tail severed",

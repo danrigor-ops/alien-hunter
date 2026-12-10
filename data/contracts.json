@@ -755,6 +755,7 @@
     "ac_capture",
     "ac_glands_break",
     "ac_vents_break",
+    "ac_claws_break",
     "ac_tail_sever",
     "ac_no_downs"
    ],
