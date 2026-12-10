@@ -177,8 +177,11 @@ func _draw_hud() -> void:
 	var st: Dictionary = scene.stats
 	var ci := canvas
 	# Vitals panel
-	ci.draw_rect(Rect2(14, 10, 286, 92), Color(Pal.INK, 0.82))
-	ci.draw_rect(Rect2(15, 11, 284, 90), Color(Pal.CYAN, 0.55), false, 2)
+	if UIKit.has("panel"):
+		UIKit.draw_panel(ci, Rect2(8, 6, 298, 100), Pal.CYAN)
+	else:
+		ci.draw_rect(Rect2(14, 10, 286, 92), Color(Pal.INK, 0.82))
+		ci.draw_rect(Rect2(15, 11, 284, 90), Color(Pal.CYAN, 0.55), false, 2)
 	for c in [Vector2(14, 10), Vector2(290, 10), Vector2(14, 92), Vector2(290, 92)]:
 		ci.draw_rect(Rect2(c, Vector2(10, 10)), Color(Pal.CYAN, 0.0))
 	if _portrait == null:
@@ -209,9 +212,13 @@ func _draw_hud() -> void:
 	var mh := mw * w.h / w.w
 	var mx := UI.W - 14 - mw
 	var my := 12.0
-	ci.draw_rect(Rect2(mx - 4, my - 4, mw + 8, mh + 8), Color(Pal.INK, 0.85))
+	if UIKit.has("panel"):
+		UIKit.draw_panel(ci, Rect2(mx - 12, my - 10, mw + 24, mh + 20), Pal.CYAN)
+	else:
+		ci.draw_rect(Rect2(mx - 4, my - 4, mw + 8, mh + 8), Color(Pal.INK, 0.85))
 	ci.draw_texture_rect(minimap, Rect2(mx, my, mw, mh), false, Color(1, 1, 1, 0.9))
-	ci.draw_rect(Rect2(mx - 4, my - 4, mw + 8, mh + 8), Color(Pal.CYAN_DIM, 0.8), false, 2)
+	if not UIKit.has("panel"):
+		ci.draw_rect(Rect2(mx - 4, my - 4, mw + 8, mh + 8), Color(Pal.CYAN_DIM, 0.8), false, 2)
 	var sc := mw / (w.w * TileWorld.TILE)
 	for t in scene.tracks:
 		if not t["done"]:

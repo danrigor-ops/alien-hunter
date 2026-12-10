@@ -13,6 +13,7 @@ const LINES := [
 	["Programming", "Claude (Anthropic), directed by Dennis Yong"],
 	["Title key art and logo", "Dennis Yong"],
 	["Hunter design", "Dennis Yong, made with SpriteCook (in progress)"],
+	["Interface art", "Dennis Yong, made with SpriteCook"],
 	["In-game art", "Code-drawn placeholders, to be replaced"],
 	["Sound effects", "Synthesized placeholder effects"],
 	["Music", "Original soundtrack composed in code (tools/compose.py) by Claude (Anthropic) for Dennis Yong"],

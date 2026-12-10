@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.57.0 (2026-12-10) - SpriteCook UI kit
+- Interface art from Dennis's SpriteCook UI kit "Alien Hunter: Neon Nexus UI" (kit a3dd3179): every panel, button and HUD bar frame now uses its 9-slice parts (art/ui/, imported by tools/ui_kit_import.py, drawn by UIKit). Non-cyan panels keep the navy fill with the glowing edge tinted per accent; amber, magenta, lime and red buttons use the kit's own colour sets. Code-drawn fallback stays if art/ui is missing.
+- Credits: Interface art, Dennis Yong, made with SpriteCook.
+
 ## 0.56.0 (2026-12-10) - Balance, difficulty and achievements
 - Balance pass on Chapters 3-6 (tools/balance_pass.py, re-applied by tools/ch3_6.py): Alpha Ironmaw HP 3510 -> 3150 and damage x1.15 -> x1.03; Alpha Railreaper HP 4860 -> 4400 and damage x1.15 -> x1.02; apex weapons cost 12000 / 14000 / 15000 credits instead of 30000 / 35000 / 38000; Mawdrone and Neurotyrant completion pay +700. All proposals for playtest.
 - Difficulty (Options > DIFFICULTY): Easy (HP x0.8, damage x0.65, slower wind-ups), Normal, Hard (HP x1.25, damage x1.35, faster wind-ups, +20% credits as its own results line). Set when a hunt starts. Drops never change.

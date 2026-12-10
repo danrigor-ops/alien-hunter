@@ -7,6 +7,7 @@ Game design and direction: Dennis Yong
 Programming: Claude (Anthropic), directed by Dennis Yong
 Title key art and logo: Dennis Yong
 Hunter design: Dennis Yong, made with SpriteCook (in progress)
+Interface art: Dennis Yong, made with SpriteCook (UI kit "Alien Hunter: Neon Nexus UI")
 In-game art: code-drawn placeholders, to be replaced
 Sound effects: synthesized placeholder effects (including the studio sting)
 Music: original soundtrack composed in code (tools/compose.py) by Claude (Anthropic) for Dennis Yong

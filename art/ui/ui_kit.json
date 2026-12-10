@@ -1,0 +1,167 @@
+{
+ "source": "SpriteCook UI kit a3dd3179-a960-4d09-b189-edd460bf213c",
+ "parts": {
+  "panel": {
+   "element": "large_empty_panel",
+   "size": [
+    251,
+    255
+   ],
+   "margin": 24,
+   "tint": false
+  },
+  "panel_tint": {
+   "element": "large_empty_panel",
+   "size": [
+    251,
+    255
+   ],
+   "margin": 24,
+   "tint": true
+  },
+  "panel_fill": {
+   "element": "large_empty_panel",
+   "size": [
+    251,
+    255
+   ],
+   "margin": 24,
+   "tint": true
+  },
+  "btn_normal": {
+   "element": "cyan_button_idle",
+   "size": [
+    82,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_hover": {
+   "element": "cyan_button_bright",
+   "size": [
+    105,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_pressed": {
+   "element": "cyan_button_glow",
+   "size": [
+    85,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_disabled": {
+   "element": "cyan_button_disabled",
+   "size": [
+    86,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_amber": {
+   "element": "orange_button_dim",
+   "size": [
+    104,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_amber_hi": {
+   "element": "orange_button_bright_a",
+   "size": [
+    104,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_magenta": {
+   "element": "magenta_button_dim_a",
+   "size": [
+    104,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_magenta_hi": {
+   "element": "magenta_button_bright_a",
+   "size": [
+    104,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_lime": {
+   "element": "green_button_idle",
+   "size": [
+    81,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_lime_hi": {
+   "element": "green_button_glow",
+   "size": [
+    85,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_red": {
+   "element": "pink_button_idle",
+   "size": [
+    81,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "btn_red_hi": {
+   "element": "pink_button_dim",
+   "size": [
+    84,
+    32
+   ],
+   "margin": 10,
+   "tint": false
+  },
+  "bar_track": {
+   "element": "blue_meter_track",
+   "size": [
+    107,
+    20
+   ],
+   "margin": 6,
+   "tint": false
+  },
+  "toast": {
+   "element": "orange_message_panel",
+   "size": [
+    216,
+    64
+   ],
+   "margin": 19,
+   "tint": false
+  },
+  "slot": {
+   "element": "cyan_square_frame",
+   "size": [
+    40,
+    40
+   ],
+   "margin": 12,
+   "tint": false
+  }
+ }
+}

@@ -10,6 +10,11 @@ func _ready() -> void:
 
 func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, size)
+	if UIKit.has("panel"):
+		# SpriteCook kit panel; fill_alpha fades the whole panel a little for see-through HUD boxes.
+		self_modulate.a = clampf(fill_alpha + 0.08, 0.0, 1.0)
+		UIKit.draw_panel(self, r, border)
+		return
 	draw_rect(r, Color(Pal.INK, fill_alpha))
 	draw_rect(Rect2(1, 1, size.x - 2, size.y - 2), Color(border, 0.55), false, 2.0)
 	var c := 10.0

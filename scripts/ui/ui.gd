@@ -43,11 +43,18 @@ static func theme() -> Theme:
 		t.set_color(&"font_focus_color", cls, Color.WHITE)
 		t.set_color(&"font_pressed_color", cls, Pal.CYAN)
 		t.set_color(&"font_disabled_color", cls, Pal.STEEL_LIGHT)
-		t.set_stylebox(&"normal", cls, box(Pal.INK, Pal.CYAN_DIM, 2))
-		t.set_stylebox(&"hover", cls, box(Pal.INDIGO, Pal.CYAN, 2))
-		t.set_stylebox(&"focus", cls, box(Color(0, 0, 0, 0), Pal.CYAN, 2))
-		t.set_stylebox(&"pressed", cls, box(Pal.INDIGO_LIGHT, Pal.CYAN, 2))
-		t.set_stylebox(&"disabled", cls, box(Pal.INK, Pal.STEEL, 2))
+		if UIKit.has("btn_normal"):
+			var ks := UIKit.button_styles(Pal.CYAN)
+			for k in ks:
+				t.set_stylebox(k, cls, ks[k])
+			t.set_color(&"font_pressed_color", cls, Pal.INK)
+			t.set_color(&"font_disabled_color", cls, Pal.INK)
+		else:
+			t.set_stylebox(&"normal", cls, box(Pal.INK, Pal.CYAN_DIM, 2))
+			t.set_stylebox(&"hover", cls, box(Pal.INDIGO, Pal.CYAN, 2))
+			t.set_stylebox(&"focus", cls, box(Color(0, 0, 0, 0), Pal.CYAN, 2))
+			t.set_stylebox(&"pressed", cls, box(Pal.INDIGO_LIGHT, Pal.CYAN, 2))
+			t.set_stylebox(&"disabled", cls, box(Pal.INK, Pal.STEEL, 2))
 	t.set_color(&"font_color", "Label", Pal.PAPER)
 	t.set_color(&"font_outline_color", "Label", Pal.INK)
 	t.set_stylebox(&"panel", "PanelContainer", box(Color(Pal.INK, 0.92), Pal.CYAN_DIM, 2))
@@ -107,7 +114,11 @@ static func button(text: String, cb: Callable, w := 200.0, h := 34.0, size := 12
 	b.custom_minimum_size = Vector2(w, h)
 	b.size = Vector2(w, h)
 	b.add_theme_font_size_override(&"font_size", size)
-	if accent != Pal.CYAN:
+	if accent != Pal.CYAN and UIKit.has("btn_normal"):
+		var ks := UIKit.button_styles(accent)
+		for k in ks:
+			b.add_theme_stylebox_override(k, ks[k])
+	elif accent != Pal.CYAN:
 		b.add_theme_stylebox_override(&"normal", box(Pal.INK, accent.darkened(0.35), 2))
 		b.add_theme_stylebox_override(&"hover", box(Pal.INDIGO, accent, 2))
 		b.add_theme_stylebox_override(&"focus", box(Color(0, 0, 0, 0), accent, 2))
