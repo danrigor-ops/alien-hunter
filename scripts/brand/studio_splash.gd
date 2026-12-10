@@ -92,7 +92,7 @@ func _process(dt: float) -> void:
 	left_ms += times[idx]
 	view.texture = frames[idx]
 
-func _unhandled_input(e: InputEvent) -> void:
+func _input(e: InputEvent) -> void:
 	if leaving:
 		return
 	if (e is InputEventKey or e is InputEventJoypadButton or e is InputEventMouseButton or e is InputEventScreenTouch) and e.is_pressed() and not e.is_echo():

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.54.0 (2026-12-10) - Touch controls and release builds
+Phones: on-screen touch controls appear after the first touch (or on any touchscreen) in the hub, free roam and hunts: a floating move stick on the left, ATK, DGE, USE, MED, SKL, TRP and pause buttons on the right, sending the same actions as keyboard and gamepad. They hide when a menu or dialogue is open; prompts and tips switch to touch wording; the screen locks to landscape. Taps and clicks now skip the splash, open the title menu and advance dialogue (before, only keys and buttons did). Release: export presets for Web (single-threaded, installable, offline), Windows, Linux, macOS and Android; app icon from the title key art. The Linux build cleared HX-017 on autopilot and the Web build was played by tap in a browser (title, new game, hub). Android needs the SDK and a keystore, not built yet.
+
 ## 0.53.0 (2026-12-10) - Original soundtrack
 The game has music. Eight original cues composed in code (tools/compose.py) around one main theme in A minor: title (84 bpm), hub (92, laid-back keys), free roam (96, ambient arps and bells), hunt (108, tense ostinato with a sonar ping), fight (140, the theme at full speed) and apex (150, the theme in D minor with choir and toms) for Crown Wyrm-9, the Synapse Colossus and the Broodmother, plus win and fail stingers. Hunts start on the tracking music and switch to the fight music when the target is sighted. New Music autoload crossfades tracks; Options has a separate MUSIC volume (0 mutes it), saved between sessions. Credits updated.
 

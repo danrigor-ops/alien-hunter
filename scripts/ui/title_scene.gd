@@ -4,6 +4,7 @@ extends Control
 
 const MENU_X := 230.0
 var started := false
+var shown_at := 0
 var press: Label
 var menu: VBoxContainer
 var drops := []
@@ -74,7 +75,11 @@ func _draw_rain() -> void:
 	for d in drops:
 		rain.draw_line(Vector2(d.x, d.y), Vector2(d.x + 3 * d.z, d.y - 12 * d.z), Color(0.6, 0.7, 1.0, 0.15 + 0.15 * d.z), 1)
 
-func _unhandled_input(e: InputEvent) -> void:
+func _input(e: InputEvent) -> void:
+	# The tap that opened the menu also arrives as a mouse click: don't let it press a button.
+	if started and Time.get_ticks_msec() - shown_at < 300 and (e is InputEventMouseButton or e is InputEventScreenTouch):
+		get_viewport().set_input_as_handled()
+		return
 	if not started and (e is InputEventKey or e is InputEventJoypadButton or e is InputEventMouseButton or e is InputEventScreenTouch) and e.is_pressed():
 		get_viewport().set_input_as_handled()
 		show_menu()
@@ -83,6 +88,7 @@ func show_menu() -> void:
 	if started:
 		return
 	started = true
+	shown_at = Time.get_ticks_msec()
 	Sfx.play("ui")
 	press.visible = false
 	menu.visible = true

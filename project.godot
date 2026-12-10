@@ -7,9 +7,10 @@ config_version=5
 
 config/name="Alien Hunter: Neon Nexus"
 config/description="Pixel-art cyberpunk alien-hunting action RPG (Godot port)."
-config/version="0.53.0"
+config/version="0.54.0"
 run/main_scene="res://scenes/studio_splash.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+config/icon="res://icon.png"
 boot_splash/bg_color=Color(0.0902, 0.1059, 0.1255, 1)
 boot_splash/show_image=false
 
@@ -19,6 +20,7 @@ Content="*res://scripts/core/content.gd"
 Game="*res://scripts/core/game.gd"
 Sfx="*res://scripts/core/sfx.gd"
 Music="*res://scripts/core/music.gd"
+Touch="*res://scripts/ui/touch_controls.gd"
 Dev="*res://scripts/dev/dev.gd"
 
 [display]
@@ -29,6 +31,7 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
+window/handheld/orientation=4
 
 [input]
 
@@ -91,6 +94,7 @@ common/physics_ticks_per_second=60
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.027, 0.024, 0.102, 1)
 2d/snap/snap_2d_transforms_to_pixel=false
 

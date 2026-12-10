@@ -79,6 +79,31 @@ Nothing in the code changes; the game checks these paths at start-up.
 
 SpriteCook's Godot character export produces SpriteFrames; rename its animations to the names above.
 
+## Phones and touch
+On a touchscreen (or after the first touch) the game shows on-screen controls in the hub, free roam and
+hunts: a floating move stick on the left half of the screen, and ATK, DGE, USE, MED, SKL, TRP and II (pause)
+buttons on the right. They send the same input actions as the keyboard and gamepad
+(`scripts/ui/touch_controls.gd`, autoload `Touch`). They hide while a menu or dialogue is open, and prompts
+and tips switch to touch wording. Menus take taps as clicks; lists drag-scroll. The screen locks to landscape.
+
+## Release builds
+`export_presets.cfg` has five presets: Web, Windows, Linux, macOS and Android. Install the Godot 4.5.1
+export templates (Editor > Manage Export Templates), then:
+```
+godot --headless --export-release Web build/web/index.html
+godot --headless --export-release Windows build/windows/AlienHunter.exe
+godot --headless --export-release Linux build/linux/AlienHunter.x86_64
+godot --headless --export-release macOS build/macos/AlienHunter.zip
+godot --headless --export-release Android build/android/AlienHunter.apk
+```
+- Web is single-threaded, so it runs on any static host (itch.io, GitHub Pages) with no special headers, and
+  can be installed to a phone home screen as an app that works offline.
+- Windows and Linux are one file each (the game data is embedded). macOS is unsigned (ad-hoc), so the first
+  launch needs right-click > Open.
+- Android needs the Android SDK and a Java JDK set in Editor Settings, plus a release keystore. Package id
+  `com.cyberneticgorilla.alienhunter`. Not built yet.
+- `icon.png` is cut from the title key art as a stand-in app icon.
+
 ## Music
 An original soundtrack composed in code: `tools/compose.py` writes every cue to `audio/music/*.ogg`
 (numpy + ffmpeg). Eight cues: title, hub, explore (free roam), hunt (tracking), fight, apex (Crown Wyrm-9,
@@ -127,7 +152,7 @@ Brand release checklist (kit v1):
 
 ## Checks
 ```
-godot --headless res://tests/test_runner.tscn               # 499 rule checks
+godot --headless res://tests/test_runner.tscn               # 509 rule checks
 godot --headless -- --bot-test                                   # autopilot plays HX-017 to the end
 godot -- --tour=/tmp/shots                                   # autopilot tour with screenshots
 ```

@@ -8,6 +8,7 @@ func _init() -> void:
 	size = Vector2(UI.W, UI.H)
 	theme = UI.theme()
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_to_group(&"modal")
 	var shade := ColorRect.new()
 	shade.color = Color(0.01, 0.0, 0.05, 0.55)
 	shade.size = size

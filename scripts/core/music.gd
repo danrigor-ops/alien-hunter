@@ -60,10 +60,10 @@ func play(name: String, fade := 1.2) -> void:
 		_tw.kill()
 	var old := _a if _a.playing else null
 	var nxt := _b if old == _a else _a
-	_tw = create_tween().set_parallel(true)
 	if old:
+		_tw = create_tween()
 		_tw.tween_property(old, "volume_db", -80.0, fade)
-		_tw.chain().tween_callback(old.stop)
+		_tw.tween_callback(old.stop)
 	if name == "":
 		return
 	var s := stream(name)

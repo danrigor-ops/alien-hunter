@@ -4,6 +4,7 @@ class_name PauseMenu
 static func make(scene) -> Control:
 	var root := Control.new()
 	root.process_mode = Node.PROCESS_MODE_ALWAYS
+	root.add_to_group(&"modal")
 	root.size = Vector2(UI.W, UI.H)
 	root.theme = UI.theme()
 	var shade := ColorRect.new()

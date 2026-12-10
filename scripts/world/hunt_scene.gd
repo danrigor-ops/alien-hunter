@@ -197,7 +197,7 @@ func _ready() -> void:
 		hud.banner("%s: %s" % [contract["id"], contract["title"].to_upper()],
 			contract["intro"] + ((" Modifiers: %s." % ", ".join(mod_names)) if not mod_names.is_empty() else ""), Pal.CYAN))
 	get_tree().create_timer(3.6).timeout.connect(func():
-		_tip("move", "Move with WASD or the arrows. Walk to the glowing tracks and press E to inspect them."))
+		_tip("move", "Drag your left thumb to move. Walk to the glowing tracks and tap USE to inspect them." if Touch.enabled else "Move with WASD or the arrows. Walk to the glowing tracks and press E to inspect them."))
 	Dev.on_hunt_ready(self)
 
 ## Banners and objective updates for one target's breaks, retreats and rage.
@@ -691,15 +691,15 @@ func _prompt_text(near) -> String:
 		return "CONTAINING %d%%  STAY CLOSE" % int(contain_ms / float(Content.capture["CONTAIN_MS"]) * 100)
 	var held := _containable()
 	if not held.is_empty():
-		return "E: CONTAIN THE %s" % held["a"].def["species"].to_upper()
+		return UI.use_key() + ": CONTAIN THE %s" % held["a"].def["species"].to_upper()
 	if near != null:
-		return "E: INSPECT TRACKS"
+		return UI.use_key() + ": INSPECT TRACKS"
 	if not near_node.is_empty():
-		return "E: GATHER %s" % Content.gathering["GATHER_KINDS"][near_node["kind"]]["label"]
+		return UI.use_key() + ": GATHER %s" % Content.gathering["GATHER_KINDS"][near_node["kind"]]["label"]
 	if not near_seal.is_empty():
-		return "E: OPEN SHORTCUT" if near_seal["canOpen"] else "SEALED. OPENS FROM THE OTHER SIDE"
+		return UI.use_key() + ": OPEN SHORTCUT" if near_seal["canOpen"] else "SEALED. OPENS FROM THE OTHER SIDE"
 	if near_beacon and Gathering.pack_count(Game.field) > 0:
-		return "E: BANK YOUR PACK"
+		return UI.use_key() + ": BANK YOUR PACK"
 	return ""
 
 func _step(dt: float, f: Dictionary) -> void:
@@ -804,12 +804,12 @@ func _step(dt: float, f: Dictionary) -> void:
 				t["glow"].queue_free()
 		var n: int = hunter.cls["combo"].size()
 		get_tree().create_timer(2.6).timeout.connect(func():
-			_tip("attack", "J or Space to strike, up to %d times for a combo. K or Shift to roll: you cannot be hit mid-roll." % n))
+			_tip("attack", ("Tap ATK to strike, up to %d times for a combo. Tap DGE to roll: you cannot be hit mid-roll." if Touch.enabled else "J or Space to strike, up to %d times for a combo. K or Shift to roll: you cannot be hit mid-roll.") % n))
 		get_tree().create_timer(12.0).timeout.connect(func():
-			_tip("skill", "L or V: %s. Costs stamina." % hunter.cls["skill"]["name"]))
+			_tip("skill", ("SKL: %s. Costs stamina." if Touch.enabled else "L or V: %s. Costs stamina.") % hunter.cls["skill"]["name"]))
 		if capture_open and traps_left() > 0:
 			get_tree().create_timer(24.0).timeout.connect(func():
-				_tip("trap", "Capture: press T to lay a trap. Once it is at 25% health or less, hold it in the trap and press E beside it."))
+				_tip("trap", "Capture: tap TRP to lay a trap. Once it is at 25% health or less, hold it in the trap and tap USE beside it." if Touch.enabled else "Capture: press T to lay a trap. Once it is at 25% health or less, hold it in the trap and press E beside it."))
 	var fa := alien
 	if fa.revealed and fa.alive and not fa.parked:
 		fight_ms += dt * 1000
@@ -818,7 +818,7 @@ func _step(dt: float, f: Dictionary) -> void:
 		if fight_ms > 16000:
 			_tip("parts", fa.def["partsTip"])
 		if hunter.hp < int(stats["maxHp"]) * 0.5 and medgels_left() > 0:
-			_tip("medgel", "Running low. Press Q to use a medgel.")
+			_tip("medgel", "Running low. Tap MED to use a medgel." if Touch.enabled else "Running low. Press Q to use a medgel.")
 	# Hunter strikes: the swing, shots in flight and cloud ticks.
 	for hb in hunter.hitboxes():
 		for q in in_play():

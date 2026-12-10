@@ -177,6 +177,7 @@ func _extra_checks() -> void:
 	_ch3_6_checks()
 	_brand_checks()
 	_music_checks()
+	_touch_checks()
 
 ## Port of the web rules for story, quests, capture, gathering, hazards, modifiers and double threat.
 func _slice3_checks() -> void:
@@ -418,3 +419,21 @@ func _music_checks() -> void:
 	check(Music.current == "hub", "music: play switches track")
 	Music.play("", 0.01)
 	check(Music.current == "", "music: fade out")
+
+func _touch_checks() -> void:
+	var tc = get_node_or_null(^"/root/Touch")
+	check(tc != null, "touch: controls autoload exists")
+	if tc == null:
+		return
+	var ok := true
+	for i in tc.BTNS.size():
+		var a: Array = tc.BTNS[i]
+		var ca: Vector2 = tc.btn_center(a)
+		ok = ok and ca.x - float(a[3]) >= 0 and ca.x + float(a[3]) <= UI.W and ca.y - float(a[3]) >= 0 and ca.y + float(a[3]) <= UI.H
+		for j in range(i + 1, tc.BTNS.size()):
+			var b: Array = tc.BTNS[j]
+			ok = ok and ca.distance_to(tc.btn_center(b)) >= float(a[3]) + float(b[3])
+	check(ok, "touch: buttons fit on screen and do not overlap")
+	for act in ["attack", "dodge", "interact", "item", "skill", "trap", "pause"]:
+		check(tc.BTNS.any(func(b): return b[0] == act) and InputMap.has_action(act), "touch: %s button sends a real action" % act)
+	check(FileAccess.file_exists("res://export_presets.cfg"), "release: export presets exist")

@@ -165,7 +165,7 @@ func _process(delta: float) -> void:
 	timer_label.position.y = objective_label.position.y + 6 + objective_label.get_line_count() * 20
 	var sk: Dictionary = h.cls["skill"]
 	var ammo := h.ammo_label()
-	skill_label.text = "[L] %s  %d STA%s" % [sk["name"].to_upper(), h.skill_cost, ("   " + ammo) if ammo != "" else ""]
+	skill_label.text = ("SKL " if Touch.enabled else "[L] ") + "%s  %d STA%s" % [sk["name"].to_upper(), h.skill_cost, ("   " + ammo) if ammo != "" else ""]
 	prompt_label.text = scene.prompt
 	ghost_hp = maxf(float(h.hp) / float(st["maxHp"]), ghost_hp - delta * 0.4)
 	if a:

@@ -116,6 +116,11 @@ static func panel(x: float, y: float, w: float, h: float, border := Pal.CYAN, al
 	p.size = Vector2(w, h)
 	return p
 
+## The interact key as players see it: "USE" (the touch button) or "E".
+static func use_key() -> String:
+	var t = Engine.get_main_loop().root.get_node_or_null(^"/root/Touch")
+	return "USE" if t != null and t.enabled else "E"
+
 static func fmt_time(ms: int) -> String:
 	var s := int(ms / 1000)
 	return "%d:%02d" % [s / 60, s % 60]

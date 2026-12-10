@@ -81,7 +81,7 @@ func _ready() -> void:
 	p.add_child(UI.place(UI.label("NEXUS DISTRICT // HUNTER GUILD", 9, Pal.AMBER, true), 14, 12))
 	info = UI.label("", 22)
 	p.add_child(UI.place(info, 14, 30))
-	var hint := UI.label("Move: WASD / Arrows   Interact: E   Menu: Esc", 18, Pal.MUTED, false, 4)
+	var hint := UI.label("Move: left thumb   Interact: USE   Menu: II" if Touch.enabled else "Move: WASD / Arrows   Interact: E   Menu: Esc", 18, Pal.MUTED, false, 4)
 	ui_root.add_child(UI.place(hint, UI.W - 380, 10))
 	prompt_label = UI.label("", 12, Color.WHITE, true, 4)
 	prompt_label.size = Vector2(UI.W, 20)
@@ -156,10 +156,10 @@ func _physics_process(dt: float) -> void:
 			best = d
 			near = c["npc"]
 	if near != "" and STATIONS.has(near):
-		prompt_label.text = "E: %s" % STATIONS[near][0]
+		prompt_label.text = "%s: %s" % [UI.use_key(), STATIONS[near][0]]
 	elif near != "":
-		prompt_label.text = "E: TALK: %s" % Content.story["NPCS"][near]["name"]
-	elif talk != "" or prompt_label.text.begins_with("E:"):
+		prompt_label.text = "%s: TALK: %s" % [UI.use_key(), Content.story["NPCS"][near]["name"]]
+	elif talk != "" or prompt_label.text.begins_with(UI.use_key() + ":"):
 		prompt_label.text = talk
 	if f.get("interact", false) and near != "":
 		open(near)

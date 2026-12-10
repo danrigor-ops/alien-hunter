@@ -87,7 +87,7 @@ func _build_ui() -> void:
 	objective_l = UI.para("", 300, 20, Pal.PAPER)
 	root.add_child(UI.place(objective_l, UI.W - 320, 130))
 	objective_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	root.add_child(UI.place(UI.label("Esc: leave (unbanked pack is lost)", 16, Pal.MUTED, false, 4), 14, UI.H - 26))
+	root.add_child(UI.place(UI.label(("II" if Touch.enabled else "Esc") + ": leave (unbanked pack is lost)", 16, Pal.MUTED, false, 4), 14, UI.H - 26))
 	prompt_l = UI.label("", 12, Color.WHITE, true, 4)
 	prompt_l.size = Vector2(UI.W, 20)
 	prompt_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -208,11 +208,11 @@ func _physics_process(dt: float) -> void:
 		if hunter.take_hit(dmg, AreaStage._hz_rect(hz).get_center()):
 			FX.damage_number(overlay, hunter.position + Vector2(0, -36), dmg, Pal.RED)
 	if not near_node.is_empty():
-		prompt_l.text = "E: GATHER %s" % Content.gathering["GATHER_KINDS"][near_node["kind"]]["label"]
+		prompt_l.text = UI.use_key() + ": GATHER %s" % Content.gathering["GATHER_KINDS"][near_node["kind"]]["label"]
 	elif not near_seal.is_empty():
-		prompt_l.text = "E: OPEN SHORTCUT" if near_seal["canOpen"] else "SEALED. OPENS FROM THE OTHER SIDE"
+		prompt_l.text = UI.use_key() + ": OPEN SHORTCUT" if near_seal["canOpen"] else "SEALED. OPENS FROM THE OTHER SIDE"
 	elif near_beacon:
-		prompt_l.text = "E: BANK AND EXTRACT" if Gathering.pack_count(Game.field) > 0 else "E: EXTRACT TO THE HUB"
+		prompt_l.text = UI.use_key() + ": BANK AND EXTRACT" if Gathering.pack_count(Game.field) > 0 else UI.use_key() + ": EXTRACT TO THE HUB"
 	else:
 		prompt_l.text = ""
 	if not f.get("interact", false):

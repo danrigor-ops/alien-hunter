@@ -101,7 +101,7 @@ func _show_line(l: Dictionary) -> void:
 	body.text = ""
 	shown = 0
 	type_ms = 0
-	hint.text = "E / SPACE: NEXT   ESC: SKIP"
+	hint.text = "TAP: NEXT   II: SKIP" if Touch.enabled else "E / SPACE: NEXT   ESC: SKIP"
 
 func _speaker(w: String) -> void:
 	var npc: Dictionary = Content.story["NPCS"].get(w, {})
@@ -221,6 +221,14 @@ func _finish() -> void:
 
 func close() -> void:
 	skip_all()
+
+## Click or tap anywhere advances (the panel's own controls would swallow it before _unhandled_input).
+## Choice buttons still take their own clicks.
+func _input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not e.is_echo():
+		if not (in_choice and choice_box.get_child_count() > 0):
+			get_viewport().set_input_as_handled()
+			_advance()
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("ui_cancel") or e.is_action_pressed("pause"):

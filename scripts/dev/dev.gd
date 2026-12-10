@@ -26,6 +26,8 @@ func _ready() -> void:
 			contract_id = a.substr(11)
 		elif a.begins_with("--mods="):
 			BoardPanel.chosen_mods[""] = a.substr(7).split(",")
+		elif a == "--touch":
+			Touch.enabled = true
 		elif a == "--capture":
 			capture_test = true
 		elif a.begins_with("--seconds="):
