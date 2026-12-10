@@ -47,6 +47,7 @@ func _ready() -> void:
 	hunter.setup(Game.stats(), world, overlay)
 	hunter.combat_enabled = false
 	world.entities.add_child(hunter)
+	Mood.attach(self, hunter)
 	var pts: Dictionary = map["points"]
 	_npc("npcA", pts["npcA"], "Dex: Ghost Rail eats rookies. Read the tracks before you swing.")
 	_npc("npcB", pts["npcB"], "Ivo: Break the crest and it can't vanish on you. Trust me.")

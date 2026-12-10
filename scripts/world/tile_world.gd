@@ -22,6 +22,8 @@ var ground_fx: Node2D
 var props_by_id := {}
 ## Nodes that belong to the current map (props, walls), freed when another map loads.
 var _map_nodes: Array[Node] = []
+## [position, colour] of each glowing prop, for puddle reflections.
+var _glows: Array = []
 
 static var _tileset: TileSet
 
@@ -62,6 +64,7 @@ func build(m: Dictionary) -> void:
 	layer = TileMapLayer.new()
 	layer.tile_set = tileset()
 	layer.z_index = -10
+	layer.modulate = Mood.NIGHT
 	add_child(layer)
 	ground_fx = Node2D.new()
 	ground_fx.name = "GroundFx"
@@ -95,9 +98,11 @@ func _fill(m: Dictionary) -> void:
 			layer.set_cell(Vector2i(x, y), 0, Vector2i(t, 0))
 			if solids.has(t):
 				solid[Vector2i(x, y)] = true
+	_glows = []
 	for p in m.get("props", []):
 		_add_prop(p)
 	_build_nav()
+	_map_nodes.append_array(Mood.puddles(self, ground_fx, _glows))
 
 func _add_prop(p: Dictionary) -> void:
 	var key: String = p["key"]
@@ -110,12 +115,18 @@ func _add_prop(p: Dictionary) -> void:
 		s.texture = t
 		s.centered = false
 		s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
+		s.modulate = Mood.NIGHT.lightened(0.15)
 		node.add_child(s)
 	if p.has("glow"):
 		var g := Art.glow_sprite(Color(p["glow"]), 1.4, 0.35)
 		g.position = Vector2(0, -(t.get_height() if t else 16) * 0.6)
 		g.z_index = 1
 		node.add_child(g)
+		# Coloured light spill on the ground around it (Mood).
+		var lt := Mood.light(Color(p["glow"]), 2.6, 1.25)
+		lt.position = Vector2(0, -4)
+		node.add_child(lt)
+		_glows.append([node.position, Color(p["glow"])])
 	if p.has("label"):
 		var l := UI.label(p["label"], 8, Color(p.get("glow", "#ffffff")), true)
 		l.position = Vector2(-60, -(t.get_height() if t else 16) * 0.5 - 6)

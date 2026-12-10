@@ -195,6 +195,7 @@ func _ready() -> void:
 	debug_draw.draw.connect(_draw_debug)
 	world.add_child(debug_draw)
 	add_child(Rain.new())
+	Mood.attach(self, hunter)
 	hud = Hud.new(self)
 	add_child(hud)
 	_fade = ColorRect.new()

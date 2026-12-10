@@ -63,6 +63,7 @@ func _ready() -> void:
 	add_child(camera)
 	camera.make_current()
 	add_child(Rain.new())
+	Mood.attach(self, hunter)
 	_build_ui()
 	_load_area(start)
 	create_tween().tween_property(_fade, "modulate:a", 0.0, 0.5)

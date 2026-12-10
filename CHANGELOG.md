@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.59.0 (2026-12-10) - Night lighting pass
+- Mood (scripts/fx/mood.gd): floor tiles and prop bodies dimmed to night (hunter, aliens and telegraphs stay full bright), coloured light spill from every glowing prop (PointLight2D), a faint light on the hunter, puddles that catch the nearest neon colour with ripples (still with Fewer Flashes), and a screen vignette. Hub, hunts and free roam.
+- First SpriteCook world-art test batch generated (Nexus District street tileset x2, 6 props) for Dennis to review.
+
 ## 0.58.0 (2026-12-10) - Concept look: Forge, HUD, Options
 - Dennis set the UI kit concept (docs/ui-reference.jpg) as the reference look for the game.
 - Forge rebuilt to the concept: FORGE / EQUIP / AUGMENT tabs, category sidebar (all, weapons, helmets, upper, lower, supplies), rows with icon, name and rarity, item header in a rarity frame, stat table with green / red change arrows, materials rows with have/need, CRAFT and EQUIP side by side, credits with medallion.
