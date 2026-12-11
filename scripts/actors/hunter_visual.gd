@@ -28,8 +28,11 @@ var cls_id := "mono_blade"
 var final_art := false
 ## Isometric final art: front (faces screen down-right) and back (faces up-right) sets, mirrored for left.
 var iso_art := false
-## Classes whose attacks use the sword-in-hand art (blade_windup_<dir>, blade_<dir>) when it exists.
-const BLADE_ART_CLASSES := ["mono_blade"]
+## Weapon-class attack motions drawn with an empty gripping hand (<motion>_windup_<dir>, <motion>_<dir>).
+## The equipped weapon stays its own sprite, placed each frame at the grip from art/hunter/grips.json.
+const CLASS_MOTION := {"mono_blade": "slash"}
+const GRIPS_CFG := "res://art/hunter/grips.json"
+static var _grips = null
 var _h: Hunter
 ## Facing used for drawing: the hunter's flat facing, or its on-screen direction in the iso view.
 var vfx: float:
@@ -215,12 +218,14 @@ func refresh(h: Hunter) -> void:
 		"down":
 			logical = "down"
 	var flip := (dir == "side" or logical == "down") and vfx < 0
-	var art_blade := false
 	if iso_art:
 		var side := "back" if vfy < -0.05 else "front"
-		var blade := "blade_windup" if logical == "attack_windup" else "blade"
-		art_blade = logical.begins_with("attack") and cls_id in BLADE_ART_CLASSES and body.sprite_frames.has_animation("%s_%s" % [blade, side])
-		_play(blade if art_blade else logical, side)
+		var motion := str(CLASS_MOTION.get(cls_id, ""))
+		if motion != "" and logical.begins_with("attack"):
+			var m := motion + ("_windup" if logical == "attack_windup" else "")
+			if body.sprite_frames.has_animation("%s_%s" % [m, side]):
+				logical = m
+		_play(logical, side)
 		flip = body.flip_h if absf(vfx) < 0.05 else vfx < 0
 	else:
 		_play(logical, "side" if logical == "down" else dir)
@@ -237,8 +242,7 @@ func refresh(h: Hunter) -> void:
 			lay.set_frame_and_progress(body.frame, body.frame_progress)
 	_update_weapon(h, dir)
 	# The sword is part of the art during an art slash: hide the code-drawn one.
-	if art_blade:
-		weapon.visible = false
+	_apply_grip()
 	trail.queue_redraw()
 
 func _skill_lead(h: Hunter) -> float:
@@ -334,6 +338,34 @@ func _update_weapon(h: Hunter, dir: String) -> void:
 	else:
 		_wset(Vector2(-3 if flip else 3, -14), PI - 0.6 if flip else 0.6, 1)
 		w.flip_v = flip
+
+## Grip points per animation frame: [x, y, angle_deg, z] in sheet-frame pixels (art faces screen right).
+static func grips() -> Dictionary:
+	if _grips == null:
+		_grips = {}
+		if FileAccess.file_exists(GRIPS_CFG):
+			var d = JSON.parse_string(FileAccess.get_file_as_string(GRIPS_CFG))
+			if d is Dictionary:
+				_grips = d
+	return _grips
+
+## When the body plays an animation with grip points, the weapon sits in the hand at that frame's point.
+func _apply_grip() -> void:
+	var g = grips().get(str(body.animation))
+	if not (g is Array) or g.is_empty() or not weapon.visible:
+		return
+	var f: Array = g[mini(body.frame, g.size() - 1)]
+	var tex := body.sprite_frames.get_frame_texture(body.animation, body.frame)
+	var sz := tex.get_size()
+	var p := (Vector2(f[0], f[1]) - sz / 2.0) + body.offset
+	var a := deg_to_rad(float(f[2]))
+	if body.flip_h:
+		p.x = -p.x
+		a = PI - a
+	weapon.position = p * body.scale
+	weapon.rotation = a
+	weapon.flip_v = body.flip_h
+	weapon.z_index = int(f[3]) if f.size() > 3 else 1
 
 func _wset(p: Vector2, rot: float, z: int) -> void:
 	weapon.position = p
