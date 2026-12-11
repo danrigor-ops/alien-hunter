@@ -74,11 +74,23 @@ func _part(key: String, at: Vector2, pivot: Vector2) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = Art.tex(key)
 	s.centered = false
-	s.offset = -pivot
+	# Code-drawn final pieces (tools/draw_hexstalker.py) are 2x detail: show them at half size.
+	var k := _tex_k(s.texture)
+	s.set_meta("tex_inv", 1.0 / k)
+	s.scale = Vector2.ONE / k
+	s.offset = -pivot * k
 	s.position = at
-	s.set_meta("pivot_frac", pivot / Vector2(s.texture.get_size()))
+	s.set_meta("pivot_frac", pivot * k / Vector2(s.texture.get_size()))
 	rig.add_child(s)
 	return s
+
+## Detail factor of a rig texture: art/final pieces are drawn at 2x the placeholder layout.
+static func _tex_k(t: Texture2D) -> float:
+	return 2.0 if t != null and t.resource_path.begins_with("res://art/final/") else 1.0
+
+## Scale that shows a rig piece at layout size (1 for placeholders, 0.5 for 2x art).
+func _ts(n: Node) -> float:
+	return float(n.get_meta("tex_inv", 1.0))
 
 ## Swaps a rig texture, keeping the pivot at the same fraction of its size (as Phaser's origin did).
 func _swap(s: Sprite2D, key: String) -> void:
@@ -127,7 +139,7 @@ func show_part_broken(id: String) -> void:
 		"legs":
 			# Placeholder: cracked plates over the hind legs, a dust burst, and it drops low (topple).
 			var cracked := _part("hx-plating-broken", Vector2(-30, -6), Vector2(15, 12))
-			cracked.scale = Vector2(0.8, 0.6)
+			cracked.scale = Vector2(0.8, 0.6) * _ts(cracked)
 			var at := position + Vector2(-30 * facing, -8) * S
 			FX.burst(fx_layer, at, Color("#7fb8bc"), 22, 150)
 			FX.ring(fx_layer, position, Pal.AMBER, 30 * S, 600)
@@ -137,7 +149,7 @@ func show_part_broken(id: String) -> void:
 			tw.tween_interval(2.0)
 			tw.tween_property(rig, "rotation", 0.0, 0.35)
 			_react("stagger")
-	crest.scale = Vector2.ONE
+	crest.scale = _ts(crest) * Vector2.ONE
 
 ## The severed scythe spins off and lands on the floor, where it stays.
 func _drop_scythe(at: Vector2, far: bool) -> void:
@@ -145,7 +157,7 @@ func _drop_scythe(at: Vector2, far: bool) -> void:
 	s.texture = Art.tex("hx-blade-severed-far" if far else "hx-blade-severed")
 	s.position = at
 	s.flip_h = facing < 0
-	s.scale = Vector2(S, S)
+	s.scale = Vector2(S, S) / _tex_k(s.texture)
 	world.entities.add_child(s)
 	var drop := Vector2(at.x + 30 * S * facing, position.y + (8 if far else 14) * S)
 	var tw := s.create_tween().set_parallel(true)
@@ -162,11 +174,11 @@ func on_enraged() -> void:
 	cloak_cooldown = 1500
 	if not state["parts"]["crest"]["broken"]:
 		_swap(crest, "hx-crest-rage")
-	crest.scale = Vector2.ONE
+	crest.scale = _ts(crest) * Vector2.ONE
 	_react("pulse")
 
 func on_retreat_start() -> void:
-	crest.scale = Vector2.ONE
+	crest.scale = _ts(crest) * Vector2.ONE
 
 func on_death() -> void:
 	glow.visible = false
@@ -265,7 +277,7 @@ func draw_telegraph(mv: Dictionary, k: float, _h: Hunter) -> void:
 			var p := position + u * d
 			tele.add(["polyline", PackedVector2Array([p + n * 0.6 - u * 6 * S, p, p - n * 0.6 - u * 6 * S]), Color(Pal.AMBER, 0.8), 2.0])
 	elif id == "crestPulse":
-		crest.scale = Vector2.ONE * (1 + 0.25 * k)
+		crest.scale = _ts(crest) * Vector2.ONE * (1 + 0.25 * k)
 		tele.clear()
 		for i in range(0, 24, 2):
 			var a0 := float(i) / 24 * TAU + ai_ms / 400.0
@@ -275,7 +287,7 @@ func draw_telegraph(mv: Dictionary, k: float, _h: Hunter) -> void:
 	elif id == "cloak":
 		rig.modulate.a = 1 - k * (1 - CLOAK_ALPHA)
 	elif id == "surge":
-		crest.scale = Vector2.ONE * (1 + 0.3 * k)
+		crest.scale = _ts(crest) * Vector2.ONE * (1 + 0.3 * k)
 		tele.clear()
 		for i in 3:
 			var r := fmod(ai_ms / 6 + i * 22, 66) + 10
@@ -296,7 +308,7 @@ func on_active_start(mv: Dictionary, h: Hunter) -> void:
 		Sfx.play("roar")
 	if id == "surge":
 		Sfx.play("pulse")
-		crest.scale = Vector2.ONE
+		crest.scale = _ts(crest) * Vector2.ONE
 		surge_cd = 5000 if enraged else 7000
 		for i in 3:
 			rings.append({"c": position, "delay": i * SURGE_GAP_MS, "r": 0.0, "hit": false})
@@ -359,7 +371,7 @@ func active_step(mv: Dictionary, k: float, h: Hunter, _ms: float) -> Dictionary:
 	return still()
 
 func on_active_end(_mv: Dictionary) -> void:
-	crest.scale = Vector2.ONE
+	crest.scale = _ts(crest) * Vector2.ONE
 
 func _draw_slash_arc(mv: Dictionary, k: float) -> void:
 	var w := _wedge(mv["id"])

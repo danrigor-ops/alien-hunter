@@ -30,7 +30,8 @@ var final_art := false
 var iso_art := false
 ## Weapon-class attack motions drawn with an empty gripping hand (<motion>_windup_<dir>, <motion>_<dir>).
 ## The equipped weapon stays its own sprite, placed each frame at the grip from art/hunter/grips.json.
-const CLASS_MOTION := {"mono_blade": "slash"}
+const CLASS_MOTION := {"mono_blade": "slash", "twin_razors": "slash", "great_sword": "smash", "impact_hammer": "smash",
+	"mag_lance": "attack", "rail_rifle": "aim", "bio_caster": "aim"}
 const GRIPS_CFG := "res://art/hunter/grips.json"
 static var _grips = null
 var _h: Hunter
@@ -231,6 +232,7 @@ func refresh(h: Hunter) -> void:
 			if body.sprite_frames.has_animation("%s_%s" % [m, side]):
 				logical = m
 		_play(logical, side)
+		_time_attack(h, logical)
 		flip = body.flip_h if absf(vfx) < 0.05 else vfx < 0
 	else:
 		_play(logical, "side" if logical == "down" else dir)
@@ -249,6 +251,28 @@ func refresh(h: Hunter) -> void:
 	# The sword is part of the art during an art slash: hide the code-drawn one.
 	_apply_grip()
 	trail.queue_redraw()
+
+## Attack frames follow the attack's own timing (windup, then active + recover), so the swing in
+## the art lands when the hit does, whatever the class's speed.
+func _time_attack(h: Hunter, logical: String) -> void:
+	if h.state != "attack" and h.state != "skill":
+		return
+	var wu: float
+	var rest: float
+	if h.state == "attack":
+		wu = float(h.cur["windup"])
+		rest = float(h.cur["active"]) + float(h.cur["recover"])
+	else:
+		wu = minf(_skill_lead(h), 900.0)
+		rest = 450.0
+	var k: float
+	if logical.ends_with("_windup") or logical == "attack_windup":
+		k = h.state_ms / maxf(1.0, wu)
+	else:
+		k = (h.state_ms - wu) / maxf(1.0, rest)
+	var n := body.sprite_frames.get_frame_count(body.animation)
+	body.pause()
+	body.frame = clampi(int(clampf(k, 0.0, 0.999) * n), 0, n - 1)
 
 func _skill_lead(h: Hunter) -> float:
 	var sk: Dictionary = h.cls["skill"]

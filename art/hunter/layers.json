@@ -1,10 +1,11 @@
 {
- "footY": 102,
+ "footY": 100,
  "scale": 0.4842,
- "headBottom": 0.3108,
- "upperBottom": 0.6275,
+ "headBottom": 0.27,
+ "upperBottom": 0.56,
  "frameSize": [
-  102,
-  102
- ]
+  104,
+  104
+ ],
+ "codeDrawn": true
 }

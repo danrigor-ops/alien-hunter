@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.66.0 (2026-12-11) - Code-drawn hunter and Hexstalker
+SpriteCook hunter sheets replaced by a code-drawn hunter (tools/draw_hunter.py): helmet with glowing visor, long coat with purple lining, cyan trims, neon rim light; front/back views; idle, walk, run, roll, hurt, down, heal and per-class attack motions (slash, smash, thrust, aim) with the weapon gripped every frame. Attack frames follow the attack's timing. Hexstalker rig redrawn in code (tools/draw_hexstalker.py) as dark biomech chitin with violet/magenta glowing seams at 2x detail.
+
 ## 0.65.2 (2026-12-11) - Smoother movement
 Hunter drawn between physics ticks (smooth on 120/144 Hz screens), frame-rate independent camera follow, run cycle timed to his speed while moving (the walk cycle's feet slid).
 
