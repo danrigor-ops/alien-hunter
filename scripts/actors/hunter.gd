@@ -77,6 +77,10 @@ func setup(s: Dictionary, w: TileWorld, fx_parent: Node) -> void:
 	add_child(cs)
 	visual = HunterVisual.new()
 	add_child(visual)
+	# Physics interpolation (on for the hunter only; the root turns it off for everything else):
+	# he moves at 60 Hz ticks but draws smoothly at any refresh rate. The visual is posed per frame.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	visual.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	set_stats(s)
 	hp = int(stats["maxHp"])
 
@@ -180,7 +184,25 @@ func hitbox() -> Dictionary:
 
 ## One fixed step. `input` has moveX, moveY, attack, dodge, item, skill. `use_item` returns true
 ## if a medgel may be used now.
+## Position at the start of the last physics step, for drawing between ticks (see drawn_position).
+var _prev_pos := Vector2.INF
+var _prev_tick := -10
+
+## Where the hunter is drawn this frame: between the last two physics positions (2D has no
+## get_global_transform_interpolated, so the camera uses this).
+func drawn_position() -> Vector2:
+	if _prev_pos == Vector2.INF or Engine.get_physics_frames() - _prev_tick > 1:
+		return position  # not stepped last tick (paused, cinematic): it stands where it is
+	return _prev_pos.lerp(position, Engine.get_physics_interpolation_fraction())
+
+## After a teleport (spawn, area change): no interpolation from the old spot.
+func snap_drawn() -> void:
+	_prev_pos = position
+	reset_physics_interpolation()
+
 func step(dt: float, input: Dictionary, use_item: Callable = Callable()) -> void:
+	_prev_pos = position
+	_prev_tick = Engine.get_physics_frames()
 	var ms := dt * 1000.0
 	_now += ms
 	if stunned_ms > 0:

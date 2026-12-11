@@ -220,6 +220,11 @@ func refresh(h: Hunter) -> void:
 	var flip := (dir == "side" or logical == "down") and vfx < 0
 	if iso_art:
 		var side := "back" if vfy < -0.05 else "front"
+		# The hunter covers ground at a jog: the walk cycle's stride is too short and its feet slide,
+		# so moving plays the run cycle, timed to his actual speed.
+		if logical == "walk" and body.sprite_frames.has_animation("run_%s" % side):
+			logical = "run"
+		body.speed_scale = h.speed / Hunter.SPEED if logical == "run" else 1.0
 		var motion := str(CLASS_MOTION.get(cls_id, ""))
 		if motion != "" and logical.begins_with("attack"):
 			var m := motion + ("_windup" if logical == "attack_windup" else "")

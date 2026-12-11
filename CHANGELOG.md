@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.65.2 (2026-12-11) - Smoother movement
+Hunter drawn between physics ticks (smooth on 120/144 Hz screens), frame-rate independent camera follow, run cycle timed to his speed while moving (the walk cycle's feet slid).
+
 ## 0.65.1 (2026-12-11) - Even isometric movement
 WASD/stick moves at the same on-screen speed in every direction (screen up/down was half as fast as left/right); rolls cover the same screen distance too.
 

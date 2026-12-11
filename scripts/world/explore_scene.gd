@@ -131,6 +131,7 @@ func _banner(t: String, s: String, c: Color) -> void:
 
 func _load_area(id: String, via := "") -> void:
 	hunter.position = stage.load_area(id, via)
+	hunter.snap_drawn()
 	hunter.velocity = Vector2.ZERO
 	camera.limit_right = int(world.pixel_size().x)
 	camera.limit_bottom = int(world.pixel_size().y)
@@ -239,14 +240,15 @@ func _physics_process(dt: float) -> void:
 func _process(dt: float) -> void:
 	if hunter == null:
 		return
-	look.x += (-hunter.fx * 28 - look.x) * 0.04
-	look.y += (-hunter.fy * 18 + 18 - look.y) * 0.04
-	var target := hunter.position - look * 0.5 + Vector2(0, -12)
+	var lw := Iso.follow(0.04, dt)
+	look.x += (-hunter.fx * 28 - look.x) * lw
+	look.y += (-hunter.fy * 18 + 18 - look.y) * lw
+	var target := Iso.drawn_flat(world, hunter) - look * 0.5 + Vector2(0, -12)
 	if Iso.active:
 		target = world.to_global(target)
 		Iso.sort(world.entities)
 		Iso.fade_occluders(world, hunter)
-	camera.position = camera.position.lerp(target, 0.1)
+	camera.position = camera.position.lerp(target, Iso.follow(0.1, dt))
 	camera.offset = Shake.offset(dt)
 	top.text = "%s // %s\nHP %d/%d   PACK %d" % [Content.regions[region_id]["name"].to_upper(), stage.area_name().to_upper(), hunter.hp, int(stats["maxHp"]), Gathering.pack_count(Game.field)]
 	mapc.queue_redraw()

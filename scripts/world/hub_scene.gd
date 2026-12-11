@@ -47,6 +47,7 @@ func _ready() -> void:
 	world.add_child(overlay)
 	hunter = Hunter.new()
 	hunter.position = Vector2(float(map["spawn"]["x"]), float(map["spawn"]["y"]) + 20)
+	hunter.snap_drawn()
 	hunter.setup(Game.stats(), world, overlay)
 	hunter.combat_enabled = false
 	world.entities.add_child(hunter)
@@ -219,7 +220,7 @@ func _physics_process(dt: float) -> void:
 func _hint_text() -> String:
 	return "Move: %s   Interact: %s   Menu: %s" % [UI.move_keys().replace(" or the arrows", "").replace("your ", "").replace("the ", ""), UI.key_for("interact"), UI.key_for("pause")]
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
 	hint_label.text = _hint_text()
 	var bob := roundf(sin(Time.get_ticks_msec() / 220.0) * 2)
 	for c in cast:
@@ -232,9 +233,9 @@ func _process(_dt: float) -> void:
 		_lift(hunter, hunter.visual)
 		hunter.visual.transform = Transform2D(Iso.UPRIGHT.x, Iso.UPRIGHT.y, hunter.visual.position)
 		Iso.sort(world.entities)
-		camera.position = camera.position.lerp(world.to_global(hunter.position) + Vector2(0, -20), 0.12)
+		camera.position = camera.position.lerp(world.to_global(Iso.drawn_flat(world, hunter)) + Vector2(0, -20), Iso.follow(0.12, dt))
 	else:
-		camera.position = camera.position.lerp(hunter.position + Vector2(0, -12), 0.12)
+		camera.position = camera.position.lerp(Iso.drawn_flat(world, hunter) + Vector2(0, -12), Iso.follow(0.12, dt))
 	var st: Dictionary = Game.save
 	info.text = "CREDITS %d   MEDGELS %d\nHR %d   %d HRXP" % [int(st["credits"]), int(st["inventory"].get("medgel", 0)), int(st["progression"]["hunterRank"]), int(st["progression"]["hrXp"])]
 

@@ -35,6 +35,14 @@ static func screen_dir_to_flat(v: Vector2) -> Vector2:
 		return v
 	return UPRIGHT.basis_xform(v.limit_length(1.0))
 
+## A node's flat position as drawn this frame (physics interpolation on), for smooth camera follow.
+static func drawn_flat(_world: Node2D, n: Node2D) -> Vector2:
+	return n.drawn_position() if n.has_method("drawn_position") else n.position
+
+## Frame-rate independent follow weight: the same feel at 60, 120 or 144 Hz as `per60` at 60 Hz.
+static func follow(per60: float, dt: float) -> float:
+	return 1.0 - pow(1.0 - per60, dt * 60.0)
+
 ## Flat facing to the screen facing, for picking sprite directions.
 static func flat_dir_to_screen(v: Vector2) -> Vector2:
 	if v.length_squared() < 0.0001:

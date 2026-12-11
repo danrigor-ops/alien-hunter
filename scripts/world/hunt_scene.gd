@@ -268,6 +268,7 @@ func _load_area(id: String, via_exit := "") -> void:
 	area_id = id
 	area_name = stage.area_name()
 	hunter.position = at
+	hunter.snap_drawn()
 	hunter.velocity = Vector2.ZERO
 	spawn = Vector2(float(stage.map["spawn"]["x"]), float(stage.map["spawn"]["y"]))
 	for i in contract["trackSites"].size():
@@ -721,14 +722,15 @@ func _physics_process(dt: float) -> void:
 func _process(dt: float) -> void:
 	if hunter == null:
 		return
-	look.x += (-hunter.fx * 28 - look.x) * 0.04
-	look.y += (-hunter.fy * 18 + 18 - look.y) * 0.04
-	var target := hunter.position - look * 0.5 + Vector2(0, -12) + phase_lean
+	var lw := Iso.follow(0.04, dt)
+	look.x += (-hunter.fx * 28 - look.x) * lw
+	look.y += (-hunter.fy * 18 + 18 - look.y) * lw
+	var target := Iso.drawn_flat(world, hunter) - look * 0.5 + Vector2(0, -12) + phase_lean
 	if Iso.active:
 		target = world.to_global(target)
 		Iso.sort(world.entities)
 		Iso.fade_occluders(world, hunter)
-	camera.position = camera.position.lerp(target, 0.1)
+	camera.position = camera.position.lerp(target, Iso.follow(0.1, dt))
 	camera.offset = Shake.offset(dt)
 	for q in quarries:
 		q["a"].set_debug(Game.options["showHitboxes"] and not q["a"].parked)

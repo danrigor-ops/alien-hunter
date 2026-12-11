@@ -3,11 +3,11 @@ extends Node
 ## Saves are JSON in user://, written to a temp file and renamed so a crash never leaves half a save.
 
 const SAVE_VERSION := 17
-const CONTENT_VERSION := "0.65.1-godot"
+const CONTENT_VERSION := "0.65.2-godot"
 const SAVE_PATH := "user://alien_hunter_save.json"
 const OPTIONS_PATH := "user://alien_hunter_options.json"
 const MAX_MEDGELS := 3
-const VERSION_LABEL := "v0.65.1 Godot port"
+const VERSION_LABEL := "v0.65.2 Godot port"
 
 var save: Dictionary = {}
 var options := {"screenShake": true, "showHitboxes": false, "tips": true, "reduceFlash": false, "reduceMotion": false, "largeText": false, "vibration": true, "difficulty": "normal", "volume": 0.7, "music": 0.6}
@@ -22,6 +22,8 @@ var field_result := {"banked": {}, "lost": {}}
 var explore: Dictionary = {}
 
 func _ready() -> void:
+	# Only nodes that opt in (the hunter) are physics-interpolated; most things move per frame.
+	get_tree().root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	save = load_save()
 	var f := FileAccess.open(OPTIONS_PATH, FileAccess.READ)
 	if f:
