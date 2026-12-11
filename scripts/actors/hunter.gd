@@ -229,6 +229,9 @@ func step(dt: float, input: Dictionary, use_item: Callable = Callable()) -> void
 			dodge_dir = Vector2(mx / len, my / len) if len > 0 else Vector2(fx, fy)
 			fx = dodge_dir.x
 			fy = dodge_dir.y
+			# Iso keys send a flat move sized for equal on-screen speed: roll the same screen distance too.
+			if Iso.active and len > 0:
+				dodge_dir = Vector2(mx, my)
 			iframe_ms = DODGE["iframes"] + float(stats["dodgeIframeMs"])
 			_set_state("dodge")
 			Sfx.play("dodge")

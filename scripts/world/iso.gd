@@ -26,11 +26,14 @@ static func to_screen(p: Vector2) -> Vector2:
 static func rel(v: Vector2) -> Vector2:
 	return BASIS.basis_xform(v) if active else v
 
-## Screen direction (from the stick or keys) to the flat direction that moves that way on screen.
+## Screen direction (from the stick or keys) to the flat move that goes that way on screen at the
+## same on-screen speed in every direction. (Normalising in flat space made screen up/down half as
+## fast as left/right, which felt broken on WASD: Dennis, 2026-12-11.) Flat length runs 0.71
+## (screen left/right) to 1.41 (screen up/down).
 static func screen_dir_to_flat(v: Vector2) -> Vector2:
 	if v.length_squared() < 0.0001:
 		return v
-	return (UPRIGHT.basis_xform(v)).normalized() * minf(1.0, v.length())
+	return UPRIGHT.basis_xform(v.limit_length(1.0))
 
 ## Flat facing to the screen facing, for picking sprite directions.
 static func flat_dir_to_screen(v: Vector2) -> Vector2:

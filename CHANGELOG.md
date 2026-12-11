@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.65.1 (2026-12-11) - Even isometric movement
+WASD/stick moves at the same on-screen speed in every direction (screen up/down was half as fast as left/right); rolls cover the same screen distance too.
+
 ## 0.65.0 (2026-12-11) - Weapon held in hand (Mono Blade trial)
 Empty-hand slash motions (front/back) for the Mono Blade; the equipped weapon stays its own sprite and follows per-frame grip points (art/hunter/grips.json).
 
