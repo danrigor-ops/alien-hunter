@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.61.0 (2026-12-11) - Isometric hub prototype
+- Nexus District now draws in an isometric view (Dennis picked the isometric look from his concepts). Gameplay still runs on the flat grid: collision, pathing, ranges and saves are unchanged; only drawing changed (scripts/world/iso.gd).
+- Walls are raised blocks (tall back buildings with neon strips, low front railings), the guild plaza is a sunken square with drop faces, shop signs sit on the building fronts. All code placeholders until SpriteCook isometric art.
+- Movement keys follow the screen (up moves up the screen). Hunts and free roam are still top-down.
+
 ## 0.60.0 (2026-12-11) - Nexus District world art (SpriteCook batch 1)
 - Hub floor is now the SpriteCook neon street tileset, drawn with a dual-grid autotile skin over the old tiles (collision and pathing unchanged). The guild plaza is a sunken square with cyan trim.
 - New hub props: 5 street lamps, vending machine, 2 neon signs, 4 planters, 2 holo terminals, 2 crate stacks, all lit by the v0.59 light spill.

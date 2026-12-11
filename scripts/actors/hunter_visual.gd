@@ -27,6 +27,15 @@ var looks: Dictionary
 var cls_id := "mono_blade"
 var final_art := false
 var _h: Hunter
+## Facing used for drawing: the hunter's flat facing, or its on-screen direction in the iso view.
+var vfx: float:
+	get: return _vface().x
+var vfy: float:
+	get: return _vface().y
+
+func _vface() -> Vector2:
+	var f := Vector2(_h.fx, _h.fy) if _h != null else Vector2(0, 1)
+	return Iso.flat_dir_to_screen(f) if Iso.active else f
 static var _frame_cache := {}
 
 func _ready() -> void:
@@ -181,6 +190,8 @@ func _play(logical: String, dir: String) -> void:
 func refresh(h: Hunter) -> void:
 	_h = h
 	var dir := h.dir4()
+	if Iso.active:
+		dir = "side" if absf(vfy) <= absf(vfx) + 0.05 else ("up" if vfy < 0 else "down")
 	var logical := "idle"
 	match h.state:
 		"normal":
@@ -198,7 +209,7 @@ func refresh(h: Hunter) -> void:
 		"down":
 			logical = "down"
 	_play(logical, "side" if logical == "down" else dir)
-	var flip := (dir == "side" or logical == "down") and h.fx < 0
+	var flip := (dir == "side" or logical == "down") and vfx < 0
 	var blink := h.iframe_ms > 0 and h.state != "dodge" and int(h.state_ms / 60) % 2 == 1
 	var tint := Color(1, 1, 1, 0.4 if blink else 1.0)
 	if h.flash_ms > 0:
@@ -225,14 +236,14 @@ func _skill_lead(h: Hunter) -> float:
 
 func _update_weapon(h: Hunter, dir: String) -> void:
 	var w := weapon
-	var face := atan2(h.fy, h.fx)
-	var flip := dir == "side" and h.fx < 0
+	var face := atan2(vfy, vfx)
+	var flip := dir == "side" and vfx < 0
 	w.visible = h.state != "down" and h.state != "heal"
 	w.flip_v = false
 	var twin := cls_id == "twin_razors"
 	offhand.visible = twin and w.visible
 	if twin:
-		var side := Vector2(-h.fy * 7, h.fx * 7)
+		var side := Vector2(-vfy * 7, vfx * 7)
 		if h.state == "attack" or h.state == "skill":
 			var k := minf(1.0, h.state_ms / (float(h.cur["windup"]) + float(h.cur["active"]))) if h.state == "attack" else 0.5
 			offhand.position = Vector2(-side.x, -16 - side.y)
@@ -240,44 +251,44 @@ func _update_weapon(h: Hunter, dir: String) -> void:
 		else:
 			offhand.position = Vector2(-side.x * 0.8, -14 - side.y * 0.5)
 			offhand.rotation = face + PI / 2 + 0.3
-		offhand.z_index = -1 if h.fy < -0.3 else 1
+		offhand.z_index = -1 if vfy < -0.3 else 1
 	var t := h.state_ms
 	if h.state == "skill":
 		var sk: Dictionary = h.cls["skill"]
 		match sk["kind"]:
 			"snipe":
-				_wset(Vector2(h.fx * 4, -16 + h.fy * 3), face, 1)
-				w.flip_v = h.fx < 0
+				_wset(Vector2(vfx * 4, -16 + vfy * 3), face, 1)
+				w.flip_v = vfx < 0
 			"cloud":
-				_wset(Vector2(h.fx * 3, -20), face - 0.6 * (-1.0 if h.fx < 0 else 1.0), 1)
-				w.flip_v = h.fx < 0
+				_wset(Vector2(vfx * 3, -20), face - 0.6 * (-1.0 if vfx < 0 else 1.0), 1)
+				w.flip_v = vfx < 0
 			"charge":
-				var back := -1.0 if h.fx < 0 else 1.0
+				var back := -1.0 if vfx < 0 else 1.0
 				if t < float(sk["chargeMs"]):
-					_wset(Vector2(-h.fx * 3, -18), face + PI * 0.85 * back, -1)
+					_wset(Vector2(-vfx * 3, -18), face + PI * 0.85 * back, -1)
 				else:
 					var k := minf(1.0, (t - float(sk["chargeMs"])) / float(sk["activeMs"]))
-					_wset(Vector2(h.fx * 3, -16 + h.fy * 2), face - 1.8 * back + 3.6 * back * k, 1)
+					_wset(Vector2(vfx * 3, -16 + vfy * 2), face - 1.8 * back + 3.6 * back * k, 1)
 			"slam":
 				if t < float(sk["windupMs"]):
-					_wset(Vector2(h.fx * 2, -18), face - 2.2 * (t / float(sk["windupMs"])) * (-1.0 if h.fx < 0 else 1.0), 1)
+					_wset(Vector2(vfx * 2, -18), face - 2.2 * (t / float(sk["windupMs"])) * (-1.0 if vfx < 0 else 1.0), 1)
 				else:
-					_wset(Vector2(h.fx * 4, -12 + h.fy * 3), face + 0.5 * (-1.0 if h.fx < 0 else 1.0), 1)
+					_wset(Vector2(vfx * 4, -12 + vfy * 3), face + 0.5 * (-1.0 if vfx < 0 else 1.0), 1)
 			"guardThrust":
 				if t < float(sk["guardMs"]):
-					_wset(Vector2(h.fx * 6, -16 + h.fy * 4), face + PI / 2, 2)
+					_wset(Vector2(vfx * 6, -16 + vfy * 4), face + PI / 2, 2)
 				else:
 					var ext := (t - float(sk["guardMs"])) / float(sk["thrustMs"]) if t < float(sk["guardMs"]) + float(sk["thrustMs"]) else 1.0
-					_wset(Vector2(h.fx * (4 + 10 * ext), -16 + h.fy * (3 + 8 * ext)), face, 1)
+					_wset(Vector2(vfx * (4 + 10 * ext), -16 + vfy * (3 + 8 * ext)), face, 1)
 			"counter":
-				_wset(Vector2(h.fx * 6, -16 + h.fy * 4), face + PI / 2, 2)
+				_wset(Vector2(vfx * 6, -16 + vfy * 4), face + PI / 2, 2)
 			_:
-				_wset(Vector2(h.fx * 4, -16 + h.fy * 3), face, 1)
+				_wset(Vector2(vfx * 4, -16 + vfy * 3), face, 1)
 		return
 	if h.state == "attack" and h.cls["swing"] == "shot":
 		var kick := -3.0 if h.fired and t < float(h.cur["windup"]) + 90 else 0.0
-		_wset(Vector2(h.fx * (5 + kick), -16 + h.fy * (4 + kick)), face, -1 if h.fy < -0.3 else 1)
-		w.flip_v = h.fx < 0
+		_wset(Vector2(vfx * (5 + kick), -16 + vfy * (4 + kick)), face, -1 if vfy < -0.3 else 1)
+		w.flip_v = vfx < 0
 		return
 	if h.state == "attack" and h.cls["swing"] == "thrust":
 		var st := h.cur
@@ -285,7 +296,7 @@ func _update_weapon(h: Hunter, dir: String) -> void:
 		var ac := float(st["active"])
 		var ext := -0.3 * (t / wu) if t < wu else ((t - wu) / ac if t < wu + ac else 1.0 - minf(1.0, (t - wu - ac) / float(st["recover"])))
 		var reach := 4 + (float(st["reach"]) - 12) * ext
-		_wset(Vector2(h.fx * reach, -16 + h.fy * reach * 0.8), face, -1 if h.fy < -0.3 else 1)
+		_wset(Vector2(vfx * reach, -16 + vfy * reach * 0.8), face, -1 if vfy < -0.3 else 1)
 		return
 	if h.state == "attack":
 		var st := h.cur
@@ -296,7 +307,7 @@ func _update_weapon(h: Hunter, dir: String) -> void:
 		var half := float(h.cls["arcHalf"])
 		var a0 := face - half * sweep
 		var a1 := face + half * sweep
-		_wset(Vector2(h.fx * 3, -16 + h.fy * 2), a0 + (a1 - a0) * clampf(k, 0, 1), -1 if h.fy < -0.3 else 1)
+		_wset(Vector2(vfx * 3, -16 + vfy * 2), a0 + (a1 - a0) * clampf(k, 0, 1), -1 if vfy < -0.3 else 1)
 		return
 	# Resting pose: blade held low at the hand.
 	if dir == "down":
@@ -320,7 +331,7 @@ func _draw_trail() -> void:
 	var ci := trail
 	var o := h.global_position
 	var t := h.state_ms
-	var face := atan2(h.fy, h.fx)
+	var face := atan2(vfy, vfx)
 	var wcol := Color(Hunter.WEAPON_COLOR.get(looks.get("weapon", "salvage"), "#ffffff"))
 	var c16 := Vector2(0, -16)
 	if h.state == "skill":
@@ -329,13 +340,13 @@ func _draw_trail() -> void:
 			"snipe":
 				if t < float(sk["chargeMs"]):
 					var k := t / float(sk["chargeMs"])
-					ci.draw_line(c16 + Vector2(h.fx, h.fy) * 14, c16 + Vector2(h.fx, h.fy) * float(sk["range"]) * 0.5, Color(Color.WHITE if k > 0.95 else Pal.RED, 0.3 + 0.6 * k), 1)
+					ci.draw_line(c16 + Vector2(vfx, vfy) * 14, c16 + Vector2(vfx, vfy) * float(sk["range"]) * 0.5, Color(Color.WHITE if k > 0.95 else Pal.RED, 0.3 + 0.6 * k), 1)
 			"cloud":
 				if t < float(sk["castMs"]):
 					var k := t / float(sk["castMs"])
-					ci.draw_circle(Vector2(h.fx * 10, -22), 3 + 5 * k, Color(Pal.LIME, 0.2 + 0.4 * k))
+					ci.draw_circle(Vector2(vfx * 10, -22), 3 + 5 * k, Color(Pal.LIME, 0.2 + 0.4 * k))
 			"charge":
-				var back := -1.0 if h.fx < 0 else 1.0
+				var back := -1.0 if vfx < 0 else 1.0
 				if t < float(sk["chargeMs"]):
 					var k := t / float(sk["chargeMs"])
 					ci.draw_arc(Vector2(0, -18), 6 + 10 * k, 0, TAU, 24, Color(Color.WHITE if k > 0.95 else Pal.AMBER, 0.4 + 0.5 * k), 2)
@@ -348,7 +359,7 @@ func _draw_trail() -> void:
 			"slam":
 				if t >= float(sk["windupMs"]):
 					var k := minf(1.0, (t - float(sk["windupMs"])) / (float(sk["activeMs"]) + 150))
-					var c := Vector2(h.fx * float(sk["offset"]), -4 + h.fy * float(sk["offset"]) * 0.7)
+					var c := Vector2(vfx * float(sk["offset"]), -4 + vfy * float(sk["offset"]) * 0.7)
 					var r := float(sk["r"])
 					FX.ellipse(ci, c, r * (0.4 + 0.6 * k), r * 0.55 * (0.4 + 0.6 * k), Color(Pal.AMBER, 0.9 * (1 - k)), 3)
 					FX.ellipse(ci, c, r * 0.8 * (0.4 + 0.6 * k), r * 0.45 * (0.4 + 0.6 * k), Color(1, 1, 1, 0.8 * (1 - k)), 1)
@@ -357,17 +368,17 @@ func _draw_trail() -> void:
 					ci.draw_arc(c16, 18, face - float(sk["guardArc"]), face + float(sk["guardArc"]), 16, Color(Pal.CYAN, 0.8), 3)
 				elif t < float(sk["guardMs"]) + float(sk["thrustMs"]) + 80:
 					var tip := float(sk["reach"]) + float(sk["r"])
-					ci.draw_line(c16, c16 + Vector2(h.fx, h.fy) * tip, Color(Pal.CYAN if h.thrust_boost else Pal.AMBER, 0.8), 4 if h.thrust_boost else 3)
+					ci.draw_line(c16, c16 + Vector2(vfx, vfy) * tip, Color(Pal.CYAN if h.thrust_boost else Pal.AMBER, 0.8), 4 if h.thrust_boost else 3)
 			"counter":
 				var open := h.countering
-				ci.draw_arc(Vector2(h.fx * 8, -16 + h.fy * 6), 12 + (sin(t / 40.0) * 2 if open else 0.0), 0, TAU, 24, Color(Pal.CYAN if open else Color("#5a6078"), 0.9 if open else 0.4), 2)
+				ci.draw_arc(Vector2(vfx * 8, -16 + vfy * 6), 12 + (sin(t / 40.0) * 2 if open else 0.0), 0, TAU, 24, Color(Pal.CYAN if open else Color("#5a6078"), 0.9 if open else 0.4), 2)
 			"rush":
-				ci.draw_line(c16 - Vector2(h.fx, h.fy) * 26, c16 + Vector2(h.fx, h.fy) * 10, Color(wcol, 0.7), 3)
+				ci.draw_line(c16 - Vector2(vfx, vfy) * 26, c16 + Vector2(vfx, vfy) * 10, Color(wcol, 0.7), 3)
 	elif h.state == "attack" and h.cls["swing"] == "thrust":
 		var st := h.cur
 		if t >= float(st["windup"]) and t <= float(st["windup"]) + float(st["active"]) + 70:
 			var tip := float(st["reach"]) + float(st["r"])
-			ci.draw_line(c16 + Vector2(h.fx, h.fy) * 10, c16 + Vector2(h.fx, h.fy) * tip, Color(wcol, 0.75), 4 if float(st["mult"]) > 2 else 2)
+			ci.draw_line(c16 + Vector2(vfx, vfy) * 10, c16 + Vector2(vfx, vfy) * tip, Color(wcol, 0.75), 4 if float(st["mult"]) > 2 else 2)
 	elif h.state == "attack" and h.cls["swing"] == "arc":
 		var st := h.cur
 		var wu := float(st["windup"])

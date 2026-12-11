@@ -173,6 +173,52 @@ func _apply_skin(m: Dictionary) -> void:
 				alt = int(absf(sin(x * 12.9898 + y * 78.233) * 43758.5453)) % 2
 			skin_layer.set_cell(Vector2i(x, y), 0, Vector2i(f % 4, f / 4), alt)
 
+## Isometric view: every solid cell becomes a raised block in the entity layer. Back edges (north,
+## west) are tall buildings; front edges (south, east) are low railings so they don't hide the hunter.
+func iso_blocks() -> void:
+	for c in solid:
+		var cell: Vector2i = c
+		var b := IsoBlock.new()
+		b.transform = Transform2D(Iso.UPRIGHT.x, Iso.UPRIGHT.y, Vector2(cell.x * TILE + TILE / 2.0, cell.y * TILE + TILE / 2.0))
+		var front := cell.y >= h - 2 or cell.x >= w - 2
+		b.height = 10.0 if front else 44.0
+		b.face_s = not solid.has(cell + Vector2i(0, 1))
+		b.face_e = not solid.has(cell + Vector2i(1, 0))
+		if front:
+			b.top = Color("#232a4a")
+			b.strip = 0.0
+		elif b.face_s or b.face_e:
+			b.strip = 0.72 if (cell.x + cell.y) % 6 < 4 else 0.0
+			b.strip_col = Pal.CYAN if (cell.x / 6) % 2 == 0 else Pal.MAGENTA
+		entities.add_child(b)
+		_map_nodes.append(b)
+	# Sunken areas: cells listed in skin.sunken sit lower; the floor around them shows a drop face.
+	var low := {}
+	for t in map.get("skin", {}).get("sunken", []):
+		low[int(t)] = true
+	if not low.is_empty():
+		var is_low := func(c: Vector2i) -> bool:
+			return c.x >= 0 and c.y >= 0 and c.x < w and c.y < h and low.has(int(map["tiles"][c.y][c.x]))
+		for y in h:
+			for x in w:
+				var c := Vector2i(x, y)
+				if is_low.call(c) or solid.has(c):
+					continue
+				var edges := []
+				if is_low.call(c + Vector2i(0, 1)): edges.append("s")
+				if is_low.call(c + Vector2i(1, 0)): edges.append("e")
+				if edges.is_empty():
+					continue
+				var st := IsoBlock.Step.new()
+				st.edges = edges
+				st.transform = Transform2D(Iso.UPRIGHT.x, Iso.UPRIGHT.y, Vector2(x * TILE + TILE / 2.0, y * TILE + TILE / 2.0))
+				ground_fx.add_child(st)
+				_map_nodes.append(st)
+	for n in entities.get_children():
+		if n is IsoBlock or not (n is Node2D) or n.has_node("Upright") or n is CharacterBody2D:
+			continue
+		Iso.stand_up(n)
+
 func _add_prop(p: Dictionary) -> void:
 	var key: String = p["key"]
 	var node := Node2D.new()

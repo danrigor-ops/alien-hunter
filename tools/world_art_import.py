@@ -47,7 +47,7 @@ def shrink(im: Image.Image, h: int) -> Image.Image:
 
 
 # Nexus District hub dressing (batch 1). Feet positions in px; bodies block movement.
-HUB_SKIN = {"atlas": "nexus_street", "fill": [9]}  # floor is street; the plaza rug stays a sunken square
+HUB_SKIN = {"atlas": "nexus_street", "fill": [9], "sunken": [10]}  # floor is street; the plaza rug stays a sunken square
 HUB_DECOR = [
     {"key": "prop-lamp", "x": 56, "y": 152, "glow": "#bfefff", "body": {"w": 6, "h": 4}},
     {"key": "prop-lamp", "x": 712, "y": 152, "glow": "#bfefff", "body": {"w": 6, "h": 4}},

@@ -4,6 +4,9 @@ extends Node2D
 ## gate out, and the story cast. Amber markers point at the next story step, cyan ones at side quests.
 
 const ZOOM := 2.0
+## Isometric view prototype (Dennis picked the isometric look, 2026-12-11). Flat view if false.
+const ISO := true
+const ISO_ZOOM := 1.6
 ## Which panel, and which tab of it, each station opens.
 const FACILITIES := {"board": ["board", ""], "gate": ["board", ""], "forge": ["forge", "craft"], "clinic": ["forge", "augment"],
 	"quarters": ["forge", "equip"], "kiosk": ["kiosk", "supplies"], "institute": ["kiosk", "exchange"]}
@@ -104,7 +107,36 @@ func _ready() -> void:
 		Game.field_result = {"banked": {}, "lost": {}}
 		get_tree().create_timer(0.4).timeout.connect(func():
 			prompt_label.text = ("BANKED: " + Gathering.pack_line(fr["banked"])) if not fr["banked"].is_empty() else ("UNBANKED PACK LOST: " + Gathering.pack_line(fr["lost"])))
+	if ISO:
+		_go_iso()
 	Dev.on_hub_ready(self)
+
+func _go_iso() -> void:
+	Iso.active = true
+	world.transform = Iso.BASIS
+	world.entities.y_sort_enabled = false
+	overlay.z_index = 4050
+	hunter.visual.transform = Iso.UPRIGHT
+	for n in world.entities.get_children():
+		# Shop signs live on the building faces: bring them in front of the wall and lift them up it.
+		if n is Node2D and n.position.y < 72 and not (n is CharacterBody2D):
+			n.set_meta("iso_bias", 12)
+	world.iso_blocks()
+	for n in world.entities.get_children():
+		if n.has_meta("iso_bias") and n.has_node("Upright") and n.position.y < 40:
+			n.position.y = 66
+			n.get_node("Upright").position = Iso.UPRIGHT.basis_xform(Vector2(0, -34))
+	var px := world.pixel_size()
+	camera.zoom = Vector2(ISO_ZOOM, ISO_ZOOM)
+	camera.limit_left = int(-px.y) - 16
+	camera.limit_right = int(px.x) + 16
+	camera.limit_top = -80
+	camera.limit_bottom = int((px.x + px.y) * 0.5) + 16
+	camera.position = world.to_global(hunter.position)
+	camera.reset_smoothing()
+
+func _exit_tree() -> void:
+	Iso.active = false
 
 ## Plays story cutscenes over the hub.
 func play_story(scenes: Array) -> void:
@@ -136,6 +168,8 @@ func _physics_process(dt: float) -> void:
 		hunter.step(dt, {"moveX": 0.0, "moveY": 0.0})
 		return
 	var v := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if Iso.active:
+		v = Iso.screen_dir_to_flat(v)
 	var f := {"moveX": v.x, "moveY": v.y, "interact": Input.is_action_just_pressed("interact")}
 	if bot != null:
 		f = bot.frame(self, f)
@@ -180,7 +214,11 @@ func _process(_dt: float) -> void:
 		c["marker"].visible = (story or quest) and panel == null
 		c["marker"].color = Pal.AMBER if story else Pal.CYAN
 		c["marker"].position.y = -56 + bob
-	camera.position = camera.position.lerp(hunter.position + Vector2(0, -12), 0.12)
+	if Iso.active:
+		Iso.sort(world.entities)
+		camera.position = camera.position.lerp(world.to_global(hunter.position) + Vector2(0, -20), 0.12)
+	else:
+		camera.position = camera.position.lerp(hunter.position + Vector2(0, -12), 0.12)
 	var st: Dictionary = Game.save
 	info.text = "CREDITS %d   MEDGELS %d\nHR %d   %d HRXP" % [int(st["credits"]), int(st["inventory"].get("medgel", 0)), int(st["progression"]["hunterRank"]), int(st["progression"]["hrXp"])]
 
