@@ -1,0 +1,58 @@
+{
+ "nexus_slabs": {
+  "size": [
+   64,
+   64
+  ],
+  "source": "54abcc51-4585-4e0b-b4e2-66ef92381859"
+ },
+ "nexus_street": {
+  "size": [
+   64,
+   64
+  ],
+  "source": "bc47e427-9bab-4a5b-9a86-038f6280c7e5"
+ },
+ "prop-crates": {
+  "size": [
+   31,
+   48
+  ],
+  "source": "cf16a0dd-a496-4608-80a2-22c526c76bfa"
+ },
+ "prop-lamp": {
+  "size": [
+   26,
+   72
+  ],
+  "source": "198d9608-3bcf-41cb-a647-b0374a018338"
+ },
+ "prop-neon-sign": {
+  "size": [
+   36,
+   58
+  ],
+  "source": "3df428bc-ca8d-4c34-8f09-104c124d1d91"
+ },
+ "prop-planter": {
+  "size": [
+   28,
+   46
+  ],
+  "source": "49a62671-41b5-4cc4-931f-0fcf9adab8d0"
+ },
+ "prop-terminal": {
+  "size": [
+   19,
+   44
+  ],
+  "source": "ce9561e4-0683-430a-a9c0-44ab6f12ae9c"
+ },
+ "prop-vending": {
+  "size": [
+   40,
+   60
+  ],
+  "source": "23ad3780-a463-4d4a-9789-788720185017"
+ }
+}

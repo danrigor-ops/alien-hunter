@@ -1513,22 +1513,158 @@
     "label": "BIOFORGE"
    },
    {
-    "key": "lamp",
+    "key": "prop-lamp",
     "x": 56,
     "y": 152,
-    "glow": "#fff2c0"
+    "glow": "#bfefff",
+    "body": {
+     "w": 6,
+     "h": 4
+    }
    },
    {
-    "key": "lamp",
+    "key": "prop-lamp",
     "x": 712,
     "y": 152,
-    "glow": "#fff2c0"
+    "glow": "#bfefff",
+    "body": {
+     "w": 6,
+     "h": 4
+    }
    },
    {
-    "key": "lamp",
+    "key": "prop-lamp",
     "x": 392,
-    "y": 392,
-    "glow": "#fff2c0"
+    "y": 400,
+    "glow": "#bfefff",
+    "body": {
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "key": "prop-lamp",
+    "x": 264,
+    "y": 400,
+    "glow": "#bfefff",
+    "body": {
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "key": "prop-lamp",
+    "x": 520,
+    "y": 400,
+    "glow": "#bfefff",
+    "body": {
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "key": "prop-vending",
+    "x": 300,
+    "y": 86,
+    "glow": "#ff4fd8",
+    "body": {
+     "w": 28,
+     "h": 8
+    }
+   },
+   {
+    "key": "prop-neon-sign",
+    "x": 34,
+    "y": 74,
+    "glow": "#ff4fd8",
+    "body": {
+     "w": 20,
+     "h": 6
+    }
+   },
+   {
+    "key": "prop-neon-sign",
+    "x": 736,
+    "y": 74,
+    "glow": "#ff4fd8",
+    "body": {
+     "w": 20,
+     "h": 6
+    }
+   },
+   {
+    "key": "prop-planter",
+    "x": 346,
+    "y": 84,
+    "body": {
+     "w": 22,
+     "h": 8
+    }
+   },
+   {
+    "key": "prop-planter",
+    "x": 438,
+    "y": 84,
+    "body": {
+     "w": 22,
+     "h": 8
+    }
+   },
+   {
+    "key": "prop-planter",
+    "x": 40,
+    "y": 340,
+    "body": {
+     "w": 22,
+     "h": 8
+    }
+   },
+   {
+    "key": "prop-planter",
+    "x": 728,
+    "y": 340,
+    "body": {
+     "w": 22,
+     "h": 8
+    }
+   },
+   {
+    "key": "prop-terminal",
+    "x": 664,
+    "y": 402,
+    "glow": "#3ff0ff",
+    "body": {
+     "w": 12,
+     "h": 6
+    }
+   },
+   {
+    "key": "prop-terminal",
+    "x": 108,
+    "y": 402,
+    "glow": "#3ff0ff",
+    "body": {
+     "w": 12,
+     "h": 6
+    }
+   },
+   {
+    "key": "prop-crates",
+    "x": 44,
+    "y": 412,
+    "body": {
+     "w": 22,
+     "h": 8
+    }
+   },
+   {
+    "key": "prop-crates",
+    "x": 724,
+    "y": 412,
+    "body": {
+     "w": 22,
+     "h": 8
+    }
    }
   ],
   "points": {
@@ -1584,6 +1720,12 @@
     "x": 136,
     "y": 282
    }
+  },
+  "skin": {
+   "atlas": "nexus_street",
+   "fill": [
+    9
+   ]
   }
  },
  "ghost_rail": {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.60.0 (2026-12-11) - Nexus District world art (SpriteCook batch 1)
+- Hub floor is now the SpriteCook neon street tileset, drawn with a dual-grid autotile skin over the old tiles (collision and pathing unchanged). The guild plaza is a sunken square with cyan trim.
+- New hub props: 5 street lamps, vending machine, 2 neon signs, 4 planters, 2 holo terminals, 2 crate stacks, all lit by the v0.59 light spill.
+- tools/world_art_import.py imports SpriteCook tilesets and props into art/world/ and lays out the hub; a second tileset (nexus_slabs) is imported for later areas.
+- Credits: World art line.
+
 ## 0.59.0 (2026-12-10) - Night lighting pass
 - Mood (scripts/fx/mood.gd): floor tiles and prop bodies dimmed to night (hunter, aliens and telegraphs stay full bright), coloured light spill from every glowing prop (PointLight2D), a faint light on the hunter, puddles that catch the nearest neon colour with ripples (still with Fewer Flashes), and a screen vignette. Hub, hunts and free roam.
 - First SpriteCook world-art test batch generated (Nexus District street tileset x2, 6 props) for Dennis to review.

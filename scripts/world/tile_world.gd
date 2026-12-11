@@ -24,8 +24,36 @@ var props_by_id := {}
 var _map_nodes: Array[Node] = []
 ## [position, colour] of each glowing prop, for puddle reflections.
 var _glows: Array = []
+## Painted SpriteCook dual-grid ground drawn over the code tiles (maps with a "skin").
+var skin_layer: TileMapLayer
 
 static var _tileset: TileSet
+static var _skin_sets := {}
+## SpriteCook dual-grid 15-piece lookup: mask (TL=1, TR=2, BL=4, BR=8) to atlas frame.
+const FRAME_BY_MASK := [12, 15, 8, 9, 0, 11, 14, 7, 13, 4, 1, 10, 3, 2, 5, 6]
+
+## A 4x4 dual-grid atlas from res://art/world/<key>.png, as a TileSet without collision.
+static func skin_tileset(key: String) -> TileSet:
+	if _skin_sets.has(key):
+		return _skin_sets[key]
+	var path := "res://art/world/%s.png" % key
+	if not ResourceLoader.exists(path):
+		return null
+	var ts := TileSet.new()
+	ts.tile_size = Vector2i(TILE, TILE)
+	var src := TileSetAtlasSource.new()
+	src.texture = load(path)
+	src.texture_region_size = Vector2i(TILE, TILE)
+	ts.add_source(src, 0)
+	for i in 16:
+		src.create_tile(Vector2i(i % 4, i / 4))
+	# Mirrored copies of the plain interior and base tiles, so big open areas don't show a grid.
+	for f in [6, 12]:
+		var c := Vector2i(f % 4, f / 4)
+		src.create_alternative_tile(c, 1)
+		src.get_tile_data(c, 1).flip_h = true
+	_skin_sets[key] = ts
+	return ts
 
 static func tileset() -> TileSet:
 	if _tileset:
@@ -78,6 +106,8 @@ func build(m: Dictionary) -> void:
 
 func _clear_map() -> void:
 	layer.clear()
+	if skin_layer != null:
+		skin_layer.clear()
 	for n in _map_nodes:
 		if is_instance_valid(n):
 			n.queue_free()
@@ -98,11 +128,50 @@ func _fill(m: Dictionary) -> void:
 			layer.set_cell(Vector2i(x, y), 0, Vector2i(t, 0))
 			if solids.has(t):
 				solid[Vector2i(x, y)] = true
+	_apply_skin(m)
 	_glows = []
 	for p in m.get("props", []):
 		_add_prop(p)
 	_build_nav()
 	_map_nodes.append_array(Mood.puddles(self, ground_fx, _glows))
+
+## Dual-grid render: the rendered tile at (x, y) sits between logical cells (x-1..x, y-1..y), so the
+## skin layer is shifted half a tile up-left and is one tile wider and taller than the map. Cells whose
+## tile id is in skin.fill are the raised surface; the rest show the atlas base (frame 12).
+func _apply_skin(m: Dictionary) -> void:
+	var sk: Dictionary = m.get("skin", {})
+	var ts: TileSet = skin_tileset(sk.get("atlas", "")) if not sk.is_empty() else null
+	layer.self_modulate.a = 0.0 if ts != null else 1.0
+	if ts == null:
+		return
+	if skin_layer == null:
+		skin_layer = TileMapLayer.new()
+		skin_layer.name = "Skin"
+		skin_layer.z_index = -9
+		skin_layer.position = Vector2(-TILE / 2.0, -TILE / 2.0)
+		skin_layer.modulate = Mood.NIGHT.lightened(0.12)
+		add_child(skin_layer)
+		move_child(skin_layer, layer.get_index() + 1)
+	skin_layer.tile_set = ts
+	var fill := {}
+	for t in sk.get("fill", []):
+		fill[int(t)] = true
+	var filled := func(x: int, y: int) -> bool:
+		if x < 0 or y < 0 or x >= w or y >= h:
+			return false
+		return fill.has(int(m["tiles"][y][x]))
+	for y in h + 1:
+		for x in w + 1:
+			var mask := 0
+			if filled.call(x - 1, y - 1): mask |= 1
+			if filled.call(x, y - 1): mask |= 2
+			if filled.call(x - 1, y): mask |= 4
+			if filled.call(x, y): mask |= 8
+			var f: int = FRAME_BY_MASK[mask]
+			var alt := 0
+			if f == 6 or f == 12:
+				alt = int(absf(sin(x * 12.9898 + y * 78.233) * 43758.5453)) % 2
+			skin_layer.set_cell(Vector2i(x, y), 0, Vector2i(f % 4, f / 4), alt)
 
 func _add_prop(p: Dictionary) -> void:
 	var key: String = p["key"]
@@ -110,6 +179,8 @@ func _add_prop(p: Dictionary) -> void:
 	node.position = Vector2(float(p["x"]), float(p["y"]))
 	node.name = p.get("id", key)
 	var t := Art.tex(key)
+	if t == null and ResourceLoader.exists("res://art/world/%s.png" % key):
+		t = load("res://art/world/%s.png" % key)
 	if t:
 		var s := Sprite2D.new()
 		s.texture = t
