@@ -121,11 +121,16 @@ func _go_iso() -> void:
 		# Shop signs live on the building faces: bring them in front of the wall and lift them up it.
 		if n is Node2D and n.position.y < 72 and not (n is CharacterBody2D):
 			n.set_meta("iso_bias", 12)
+	world.iso_floor()
 	world.iso_blocks()
 	for n in world.entities.get_children():
-		if n.has_meta("iso_bias") and n.has_node("Upright") and n.position.y < 40:
+		if not n.has_node("Upright"):
+			continue
+		if n.has_meta("iso_bias") and n.position.y < 40:
 			n.position.y = 66
 			n.get_node("Upright").position = Iso.UPRIGHT.basis_xform(Vector2(0, -34))
+		else:
+			_lift(n, n.get_node("Upright"))
 	var px := world.pixel_size()
 	camera.zoom = Vector2(ISO_ZOOM, ISO_ZOOM)
 	camera.limit_left = int(-px.y) - 16
@@ -134,6 +139,15 @@ func _go_iso() -> void:
 	camera.limit_bottom = int((px.x + px.y) * 0.5) + 16
 	camera.position = world.to_global(hunter.position)
 	camera.reset_smoothing()
+
+## Raises (or lowers) an upright holder to the floor height under its node.
+func _lift(n: Node2D, up: Node2D) -> void:
+	var hh := world.height_at(n.position)
+	up.position = Iso.UPRIGHT.basis_xform(Vector2(0, -hh))
+	if hh > 0.0:
+		n.set_meta("iso_bias", int(hh / 2.0) + 1)
+	elif n.has_meta("iso_bias") and int(n.get_meta("iso_bias")) > 0:
+		n.remove_meta("iso_bias")
 
 func _exit_tree() -> void:
 	Iso.active = false
@@ -215,6 +229,8 @@ func _process(_dt: float) -> void:
 		c["marker"].color = Pal.AMBER if story else Pal.CYAN
 		c["marker"].position.y = -56 + bob
 	if Iso.active:
+		_lift(hunter, hunter.visual)
+		hunter.visual.transform = Transform2D(Iso.UPRIGHT.x, Iso.UPRIGHT.y, hunter.visual.position)
 		Iso.sort(world.entities)
 		camera.position = camera.position.lerp(world.to_global(hunter.position) + Vector2(0, -20), 0.12)
 	else:

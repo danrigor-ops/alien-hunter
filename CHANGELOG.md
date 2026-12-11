@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.62.0 (2026-12-11) - Isometric Nexus District with SpriteCook buildings (batch 2)
+- Hub floor uses the SpriteCook isometric street diamonds; the guild plaza is sunken with the Hunter Hub emblem painted in it.
+- Seven SpriteCook storefronts stand on the back walls: Hunter Guild (contracts), Supply Market, Deploy Gate, Bioforge, Augment Clinic, Locker, Xenobiology Institute. Each has a footprint and its use point in front of a face.
+- A raised walkway on the east side with stairs: the hunter really climbs it (heights and ramps in maps.json elev; edges block).
+- Pillars with neon signs, lamps, planters, crates and terminals re-placed for the new layout. tools/world_art_import.py imports batch 2 and lays out the hub.
+
 ## 0.61.0 (2026-12-11) - Isometric hub prototype
 - Nexus District now draws in an isometric view (Dennis picked the isometric look from his concepts). Gameplay still runs on the flat grid: collision, pathing, ranges and saves are unchanged; only drawing changed (scripts/world/iso.gd).
 - Walls are raised blocks (tall back buildings with neon strips, low front railings), the guild plaza is a sunken square with drop faces, shop signs sit on the building fronts. All code placeholders until SpriteCook isometric art.

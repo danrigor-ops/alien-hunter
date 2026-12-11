@@ -1,4 +1,109 @@
 {
+ "iso-bioforge": {
+  "size": [
+   208,
+   169
+  ],
+  "source": "7e246b9c-cb99-4ec2-b38d-7796452ac6d9"
+ },
+ "iso-clinic": {
+  "size": [
+   235,
+   235
+  ],
+  "source": "e0151c3d-0193-435f-bf9b-4867c7ad0149"
+ },
+ "iso-corner": {
+  "size": [
+   146,
+   154
+  ],
+  "source": "4dbc2eaf-b28a-477e-b463-9981d5e76eb0"
+ },
+ "iso-emblem": {
+  "size": [
+   240,
+   122
+  ],
+  "source": "b99d09cb-3298-4684-91cd-ba4f55ab1db5"
+ },
+ "iso-gate": {
+  "size": [
+   190,
+   227
+  ],
+  "source": "d03084f9-cd8c-4d5c-8b57-669716857661"
+ },
+ "iso-guild": {
+  "size": [
+   201,
+   210
+  ],
+  "source": "2a3d317d-1235-403b-a61c-d2ff55580cc7"
+ },
+ "iso-institute": {
+  "size": [
+   227,
+   199
+  ],
+  "source": "d14f2fdc-4d5e-4228-96cc-aabf0547c064"
+ },
+ "iso-locker": {
+  "size": [
+   208,
+   217
+  ],
+  "source": "4e50808a-c283-4a7f-b285-71780bd20092"
+ },
+ "iso-market": {
+  "size": [
+   224,
+   229
+  ],
+  "source": "46ef2cd9-38b6-48ce-bab0-7da3360b4e55"
+ },
+ "iso-pillar": {
+  "size": [
+   53,
+   191
+  ],
+  "source": "a3b560ad-ff39-4b79-a9e2-479515a4d0be"
+ },
+ "iso-railing": {
+  "size": [
+   215,
+   183
+  ],
+  "source": "f509891f-0551-41da-8247-3deea48befb2"
+ },
+ "iso-stairs": {
+  "size": [
+   172,
+   147
+  ],
+  "source": "270211b7-aeaa-42f3-a071-347988870278"
+ },
+ "iso-walkway": {
+  "size": [
+   158,
+   102
+  ],
+  "source": "412bfb28-3fbd-4c3d-94c3-3bd06aa66b34"
+ },
+ "iso-wall": {
+  "size": [
+   98,
+   179
+  ],
+  "source": "95112d23-d003-4259-aec0-c1e13c9a62fb"
+ },
+ "iso_floor": {
+  "size": [
+   450,
+   16
+  ],
+  "source": "68b6536c-5e5d-4e09-81ed-b7f1fa6e63b3"
+ },
  "nexus_slabs": {
   "size": [
    64,

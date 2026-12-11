@@ -26,6 +26,10 @@ var _map_nodes: Array[Node] = []
 var _glows: Array = []
 ## Painted SpriteCook dual-grid ground drawn over the code tiles (maps with a "skin").
 var skin_layer: TileMapLayer
+## Isometric view: floor height per cell in screen px (sunken plaza < 0, raised walkway > 0),
+## and stair ramps as [Rect2 px, side the ramp starts from, top height].
+var heights := {}
+var _ramps: Array = []
 
 static var _tileset: TileSet
 static var _skin_sets := {}
@@ -129,6 +133,7 @@ func _fill(m: Dictionary) -> void:
 			if solids.has(t):
 				solid[Vector2i(x, y)] = true
 	_apply_skin(m)
+	_build_heights(m)
 	_glows = []
 	for p in m.get("props", []):
 		_add_prop(p)
@@ -178,6 +183,15 @@ func _apply_skin(m: Dictionary) -> void:
 func iso_blocks() -> void:
 	for c in solid:
 		var cell: Vector2i = c
+		# Walls behind a building's footprint are hidden by it (and would cover its front if drawn).
+		var cr := Rect2(cell.x * TILE, cell.y * TILE, TILE, TILE)
+		var under := false
+		for b in blockers:
+			if b.size.x >= 40 and b.grow(-2).intersects(cr):
+				under = true
+				break
+		if under:
+			continue
 		var b := IsoBlock.new()
 		b.transform = Transform2D(Iso.UPRIGHT.x, Iso.UPRIGHT.y, Vector2(cell.x * TILE + TILE / 2.0, cell.y * TILE + TILE / 2.0))
 		var front := cell.y >= h - 2 or cell.x >= w - 2
@@ -214,10 +228,130 @@ func iso_blocks() -> void:
 				st.transform = Transform2D(Iso.UPRIGHT.x, Iso.UPRIGHT.y, Vector2(x * TILE + TILE / 2.0, y * TILE + TILE / 2.0))
 				ground_fx.add_child(st)
 				_map_nodes.append(st)
+	# Raised walkways: one block per cell, topped with floor diamonds.
+	var ftex: Texture2D = load("res://art/world/iso_floor.png") if ResourceLoader.exists("res://art/world/iso_floor.png") else null
+	for c in heights:
+		var cell: Vector2i = c
+		var hh := float(heights[c])
+		if hh <= 0.0:
+			continue
+		var b := IsoBlock.new()
+		b.transform = Transform2D(Iso.UPRIGHT.x, Iso.UPRIGHT.y, Vector2(cell.x * TILE + TILE / 2.0, cell.y * TILE + TILE / 2.0))
+		b.height = hh
+		b.face_s = float(heights.get(cell + Vector2i(0, 1), 0.0)) < hh
+		b.face_e = float(heights.get(cell + Vector2i(1, 0), 0.0)) < hh
+		b.top_tex = ftex
+		b.top_idx = (cell.x * 7 + cell.y * 3) % 15
+		b.trim = Pal.AMBER
+		b.side_s = Color("#2a2f4a")
+		b.side_e = Color("#1c2036")
+		b.strip = 0.5
+		b.strip_col = Pal.AMBER
+		entities.add_child(b)
+		_map_nodes.append(b)
 	for n in entities.get_children():
 		if n is IsoBlock or not (n is Node2D) or n.has_node("Upright") or n is CharacterBody2D:
 			continue
 		Iso.stand_up(n)
+	for n in ground_fx.get_children():
+		if n.has_meta("iso_floor") and not n.has_node("Upright"):
+			var up := Iso.stand_up(n)
+			up.position = Iso.UPRIGHT.basis_xform(Vector2(0, -height_at(n.position)))
+
+func _build_heights(m: Dictionary) -> void:
+	heights = {}
+	_ramps = []
+	for t in m.get("skin", {}).get("sunken", []):
+		for y in h:
+			for x in w:
+				if int(m["tiles"][y][x]) == int(t):
+					heights[Vector2i(x, y)] = -12.0
+	for e in m.get("elev", []):
+		var r: Array = e["rect"]
+		var top := float(e["h"])
+		for y in range(int(r[1]), int(r[1]) + int(r[3])):
+			for x in range(int(r[0]), int(r[0]) + int(r[2])):
+				heights[Vector2i(x, y)] = top
+		var pr := Rect2(float(r[0]) * TILE, float(r[1]) * TILE, float(r[2]) * TILE, float(r[3]) * TILE)
+		var st: Dictionary = e.get("stairs", {})
+		var sr := Rect2()
+		if not st.is_empty():
+			var a: Array = st["rect"]
+			sr = Rect2(float(a[0]) * TILE, float(a[1]) * TILE, float(a[2]) * TILE, float(a[3]) * TILE)
+			_ramps.append([sr, st["from"], top])
+		# The platform's open edges block movement except where the stairs meet it.
+		var segs := [
+			[pr.position, Vector2(pr.end.x, pr.position.y)], [Vector2(pr.position.x, pr.end.y), pr.end],
+			[pr.position, Vector2(pr.position.x, pr.end.y)], [Vector2(pr.end.x, pr.position.y), pr.end]]
+		for sg in segs:
+			_edge_walls(sg[0], sg[1], sr)
+		if not st.is_empty():
+			if st["from"] in ["w", "e"]:
+				_edge_walls(sr.position, Vector2(sr.end.x, sr.position.y), Rect2())
+				_edge_walls(Vector2(sr.position.x, sr.end.y), sr.end, Rect2())
+			else:
+				_edge_walls(sr.position, Vector2(sr.position.x, sr.end.y), Rect2())
+				_edge_walls(Vector2(sr.end.x, sr.position.y), sr.end, Rect2())
+
+## A thin wall along a+b (axis aligned), leaving out the part that touches gap.
+func _edge_walls(a: Vector2, b: Vector2, gap: Rect2) -> void:
+	var pieces := [[a, b]]
+	if gap.size != Vector2.ZERO:
+		if is_equal_approx(a.x, b.x) and a.x >= gap.position.x - 0.5 and a.x <= gap.end.x + 0.5:
+			pieces = [[a, Vector2(a.x, maxf(a.y, gap.position.y))], [Vector2(a.x, minf(b.y, gap.end.y)), b]]
+		elif is_equal_approx(a.y, b.y) and a.y >= gap.position.y - 0.5 and a.y <= gap.end.y + 0.5:
+			pieces = [[a, Vector2(maxf(a.x, gap.position.x), a.y)], [Vector2(minf(b.x, gap.end.x), a.y), b]]
+	for pc in pieces:
+		var r := Rect2(pc[0], Vector2.ZERO).expand(pc[1]).grow(1.5)
+		if r.size.x < 3.5 and r.size.y < 3.5:
+			continue
+		var body := StaticBody2D.new()
+		body.collision_layer = 1
+		body.collision_mask = 0
+		var cs := CollisionShape2D.new()
+		var rs := RectangleShape2D.new()
+		rs.size = r.size
+		cs.shape = rs
+		cs.position = r.get_center()
+		body.add_child(cs)
+		add_child(body)
+		_map_nodes.append(body)
+
+## Height of the floor under a point (isometric view), in screen px.
+func height_at(p: Vector2) -> float:
+	for rp in _ramps:
+		var r: Rect2 = rp[0]
+		if r.has_point(p):
+			var k := 0.0
+			match rp[1]:
+				"w": k = (p.x - r.position.x) / r.size.x
+				"e": k = (r.end.x - p.x) / r.size.x
+				"n": k = (p.y - r.position.y) / r.size.y
+				_: k = (r.end.y - p.y) / r.size.y
+			return float(rp[2]) * clampf(k, 0.0, 1.0)
+	return float(heights.get(cell_of(p), 0.0))
+
+## Isometric floor from SpriteCook diamonds (art/world/iso_floor.png), lowered or raised by height.
+func iso_floor() -> void:
+	if not ResourceLoader.exists("res://art/world/iso_floor.png"):
+		return
+	if skin_layer != null:
+		skin_layer.visible = false
+	var f := IsoBlock.Floor.new()
+	f.tex = load("res://art/world/iso_floor.png")
+	f.transform = Iso.UPRIGHT
+	f.z_index = -8
+	for y in h:
+		for x in w:
+			var c := Vector2i(x, y)
+			if solid.has(c) or float(heights.get(c, 0.0)) > 0.0:
+				continue
+			var hh := float(heights.get(c, 0.0))
+			var n := absf(sin(x * 12.9898 + y * 78.233) * 43758.5453)
+			f.cells.append([Iso.to_screen(Vector2(x * TILE + TILE / 2.0, y * TILE + TILE / 2.0)) + Vector2(0, -hh), int(n) % 15, hh < 0.0])
+	add_child(f)
+	move_child(f, layer.get_index() + 1)
+	_map_nodes.append(f)
 
 func _add_prop(p: Dictionary) -> void:
 	var key: String = p["key"]
@@ -231,12 +365,20 @@ func _add_prop(p: Dictionary) -> void:
 		var s := Sprite2D.new()
 		s.texture = t
 		s.centered = false
-		s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
-		s.modulate = Mood.NIGHT.lightened(0.15)
+		var anc: Array = p.get("anchor", [0.5, 1.0])
+		s.offset = Vector2(-t.get_width() * float(anc[0]), -t.get_height() * float(anc[1]))
+		s.modulate = Mood.NIGHT.lightened(float(p.get("light", 0.15)))
+		s.flip_h = p.get("flip", false)
+		if p.has("scale"):
+			s.scale = Vector2.ONE * float(p["scale"])
 		node.add_child(s)
+	var th := (t.get_height() * float(p.get("scale", 1.0))) if t else 16.0
+	if p.get("ground", false):
+		# A decal painted on the floor (drawn on the ground layer, never over characters).
+		node.set_meta("iso_floor", true)
 	if p.has("glow"):
-		var g := Art.glow_sprite(Color(p["glow"]), 1.4, 0.35)
-		g.position = Vector2(0, -(t.get_height() if t else 16) * 0.6)
+		var g := Art.glow_sprite(Color(p["glow"]), 1.4 if th < 80 else 2.6, 0.35)
+		g.position = Vector2(0, -th * 0.6)
 		g.z_index = 1
 		node.add_child(g)
 		# Coloured light spill on the ground around it (Mood).
@@ -252,6 +394,22 @@ func _add_prop(p: Dictionary) -> void:
 		l.scale = Vector2(0.5, 0.5)
 		l.position.x = -30
 		node.add_child(l)
+	if p.has("foot"):
+		# A building: a square footprint whose front (south-east) corner is the node position.
+		var fs := float(p["foot"])
+		var fb := StaticBody2D.new()
+		fb.collision_layer = 1
+		fb.collision_mask = 0
+		var fcs := CollisionShape2D.new()
+		var frs := RectangleShape2D.new()
+		frs.size = Vector2(fs, fs)
+		fcs.shape = frs
+		fcs.position = Vector2(-fs / 2.0, -fs / 2.0)
+		fb.add_child(fcs)
+		node.add_child(fb)
+		blockers.append(Rect2(node.position.x - fs, node.position.y - fs, fs, fs))
+		# Sort by the footprint's nearest front point, so anyone in front of either face draws over it.
+		node.set_meta("iso_bias", -int(fs / 2.0) - 1)
 	if p.has("body"):
 		var bw := float(p["body"]["w"])
 		var bh := float(p["body"]["h"])
@@ -266,7 +424,10 @@ func _add_prop(p: Dictionary) -> void:
 		body.add_child(cs)
 		node.add_child(body)
 		blockers.append(Rect2(node.position.x - bw / 2.0, node.position.y - bh, bw, bh))
-	entities.add_child(node)
+	if p.get("ground", false):
+		ground_fx.add_child(node)
+	else:
+		entities.add_child(node)
 	_map_nodes.append(node)
 	if p.has("id"):
 		props_by_id[p["id"]] = node
