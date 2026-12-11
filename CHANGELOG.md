@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.63.0 (2026-12-11) - Isometric hunts and free roam
+- Hunts and free roam now use the isometric view (same as the hub). Gameplay stays on the flat grid; walls are raised blocks that turn see-through when they would hide the hunter; telegraphs project onto the floor.
+- Aliens stand upright; their part hit spots follow where the parts are drawn (screen-up = behind the alien), with distances kept so part balance is unchanged.
+- Damage numbers, warnings and area labels stay upright. Movement keys follow the screen.
+- SpriteCook isometric hunter (design A) generated: base + idle, walk, run, attack, hurt, death (front and back); waiting on Dennis's upload.
+
 ## 0.62.0 (2026-12-11) - Isometric Nexus District with SpriteCook buildings (batch 2)
 - Hub floor uses the SpriteCook isometric street diamonds; the guild plaza is sunken with the Hunter Hub emblem painted in it.
 - Seven SpriteCook storefronts stand on the back walls: Hunter Guild (contracts), Supply Market, Deploy Gate, Bioforge, Augment Clinic, Locker, Xenobiology Institute. Each has a footprint and its use point in front of a face.

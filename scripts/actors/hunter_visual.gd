@@ -329,7 +329,7 @@ func _draw_trail() -> void:
 	if h == null:
 		return
 	var ci := trail
-	var o := h.global_position
+	var o := h.position
 	var t := h.state_ms
 	var face := atan2(vfy, vfx)
 	var wcol := Color(Hunter.WEAPON_COLOR.get(looks.get("weapon", "salvage"), "#ffffff"))
@@ -397,7 +397,7 @@ func _draw_trail() -> void:
 			ci.draw_arc(c16, rr - 2, minf(a0, a), maxf(a0, a), 16, Color(1, 1, 1, 0.8 * fade), 1)
 	# Shots and clouds live in world space; draw them relative to the hunter.
 	for s in h.shots:
-		var p := Vector2(s["x"], s["y"]) - o
+		var p := Iso.rel(Vector2(s["x"], s["y"]) - o)
 		var col := Color(s["color"])
 		if s["bursting"]:
 			ci.draw_circle(p, s["burstR"], Color(col, 0.35))
@@ -413,7 +413,7 @@ func _draw_trail() -> void:
 			ci.draw_line(p - u * ln, p, col, 4 if s["pierce"] else 2)
 			ci.draw_line(p - u * ln * 0.5, p, Color.WHITE, 1)
 	for c in h.clouds:
-		var p := Vector2(c["x"], c["y"]) - o
+		var p := Iso.rel(Vector2(c["x"], c["y"]) - o)
 		var fade: float = 1.0 - c["ms"] / c["durationMs"]
 		var pulse := 1.0 + 0.08 * sin(c["ms"] / 70.0)
 		FX.ellipse(ci, p, c["r"] * pulse, c["r"] * 0.65 * pulse, Color(Pal.LIME, 0.22 * fade + 0.05), 1, true)

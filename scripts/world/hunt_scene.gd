@@ -150,6 +150,8 @@ func _ready() -> void:
 	hunter = Hunter.new()
 	hunter.setup(stats, world, overlay)
 	world.entities.add_child(hunter)
+	if Iso.FIELD:
+		Iso.enter(world, hunter)
 	hunter.countered.connect(_on_counter)
 	hunter.burned.connect(func(n): FX.damage_number(overlay, hunter.position + Vector2(0, -36), n, Pal.AMBER))
 	hunter.lock_target = _lock_target
@@ -291,6 +293,10 @@ func _load_area(id: String, via_exit := "") -> void:
 	camera.limit_right = int(world.pixel_size().x)
 	camera.limit_bottom = int(world.pixel_size().y)
 	camera.position = hunter.position
+	if Iso.active:
+		world.iso_blocks()
+		Iso.limit_camera(camera, world)
+		camera.position = world.to_global(hunter.position)
 	camera.reset_smoothing()
 
 ## Targets flee through exits where there are any, otherwise to cover points.
@@ -688,6 +694,8 @@ static func _reaction_label(r: float) -> String:
 
 func _input_frame() -> Dictionary:
 	var v := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if Iso.active:
+		v = Iso.screen_dir_to_flat(v)
 	var f := {"moveX": v.x, "moveY": v.y}
 	for a in ["attack", "dodge", "interact", "item", "skill", "trap"]:
 		f[a] = Input.is_action_just_pressed(a)
@@ -716,6 +724,10 @@ func _process(dt: float) -> void:
 	look.x += (-hunter.fx * 28 - look.x) * 0.04
 	look.y += (-hunter.fy * 18 + 18 - look.y) * 0.04
 	var target := hunter.position - look * 0.5 + Vector2(0, -12) + phase_lean
+	if Iso.active:
+		target = world.to_global(target)
+		Iso.sort(world.entities)
+		Iso.fade_occluders(world, hunter)
 	camera.position = camera.position.lerp(target, 0.1)
 	camera.offset = Shake.offset(dt)
 	for q in quarries:
@@ -946,7 +958,7 @@ func _on_down() -> void:
 	tw.tween_interval(0.9)
 	tw.tween_callback(func():
 		hunter.revive(spawn)
-		camera.position = hunter.position
+		camera.position = world.to_global(hunter.position)
 		down_handled = false)
 	tw.tween_property(_fade, "modulate:a", 0.0, 0.6)
 
@@ -1063,3 +1075,6 @@ func _draw_debug() -> void:
 	for q in in_play():
 		var fp: Vector2 = q["a"].footprint()
 		debug_draw.draw_rect(Rect2(q["a"].position + Vector2(-fp.x / 2, -fp.y), fp), Pal.RED, false, 1)
+
+func _exit_tree() -> void:
+	Iso.active = false

@@ -10,12 +10,21 @@ extends RefCounted
 ## Flat x goes down-right on screen, flat y down-left; a 16px tile becomes a 32x16 diamond.
 const BASIS := Transform2D(Vector2(1, 0.5), Vector2(-1, 0.5), Vector2.ZERO)
 static var UPRIGHT := BASIS.affine_inverse()
+## Screen offset to flat offset with lengths kept (screen up = flat north-west). Used for alien part
+## hit spots: UPRIGHT would stretch height offsets by 1.41x and change the balance of part hits.
+const ROT := Transform2D(Vector2(0.70710678, -0.70710678), Vector2(0.70710678, 0.70710678), Vector2.ZERO)
 ## True while an isometric scene is up (HunterVisual reads it for facing).
 static var active := false
+## Hunts and free roam use the iso view too (Dennis picked the isometric look, 2026-12-11).
+const FIELD := true
 
 ## Flat point to screen point (relative to the world origin).
 static func to_screen(p: Vector2) -> Vector2:
 	return BASIS * p
+
+## A flat offset as drawn on screen (unchanged outside the iso view).
+static func rel(v: Vector2) -> Vector2:
+	return BASIS.basis_xform(v) if active else v
 
 ## Screen direction (from the stick or keys) to the flat direction that moves that way on screen.
 static func screen_dir_to_flat(v: Vector2) -> Vector2:
@@ -44,6 +53,44 @@ static func stand_up(n: Node2D) -> Node2D:
 		up.add_child(c)
 	n.add_child(up)
 	return up
+
+## In the iso view a label under the (projected) world would be sheared: this makes an upright
+## holder at a flat point and returns [parent to use, position to use inside it].
+static func host(parent: Node, at: Vector2) -> Array:
+	if not active or not (parent is Node2D):
+		return [parent, at]
+	var hld := Node2D.new()
+	hld.transform = Transform2D(UPRIGHT.x, UPRIGHT.y, at)
+	hld.z_index = 60
+	parent.add_child(hld)
+	return [hld, Vector2.ZERO]
+
+## Puts a scene's world into the isometric view: projection, depth by z_index, upright hunter.
+static func enter(world: TileWorld, hunter: Node2D) -> void:
+	active = true
+	world.transform = BASIS
+	world.entities.y_sort_enabled = false
+	if hunter != null and hunter.get("visual") != null:
+		hunter.visual.transform = UPRIGHT
+
+## Camera limits around the projected map.
+static func limit_camera(cam: Camera2D, world: TileWorld) -> void:
+	var px := world.pixel_size()
+	cam.limit_left = int(-px.y) - 16
+	cam.limit_right = int(px.x) + 16
+	cam.limit_top = -120
+	cam.limit_bottom = int((px.x + px.y) * 0.5) + 16
+
+## Walls standing in front of the hunter (on screen) turn see-through when they would hide him.
+static func fade_occluders(world: TileWorld, hunter: Node2D) -> void:
+	var hp := to_screen(hunter.position)
+	var hz := int((hunter.position.x + hunter.position.y) * 0.5)
+	for c in world.entities.get_children():
+		if c is IsoBlock:
+			var b: IsoBlock = c
+			var sp := to_screen(b.position)
+			var near := b.z_index > hz and absf(sp.x - hp.x) < 40.0 and sp.y > hp.y - 8.0 and sp.y - b.height < hp.y + 4.0
+			b.modulate.a = 0.35 if near else 1.0
 
 ## Depth order for an isometric entity layer.
 static func sort(entities: Node2D) -> void:

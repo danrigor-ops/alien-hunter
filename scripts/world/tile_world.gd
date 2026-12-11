@@ -194,8 +194,12 @@ func iso_blocks() -> void:
 			continue
 		var b := IsoBlock.new()
 		b.transform = Transform2D(Iso.UPRIGHT.x, Iso.UPRIGHT.y, Vector2(cell.x * TILE + TILE / 2.0, cell.y * TILE + TILE / 2.0))
+		var tid := int(map["tiles"][cell.y][cell.x])
+		if tid == int(Content.maps["T"]["VOID"]):
+			b.free()
+			continue  # a pit: the floor layer shows it
 		var front := cell.y >= h - 2 or cell.x >= w - 2
-		b.height = 10.0 if front else 44.0
+		b.height = 10.0 if front else (18.0 if tid == int(Content.maps["T"]["CRATE"]) else 44.0)
 		b.face_s = not solid.has(cell + Vector2i(0, 1))
 		b.face_e = not solid.has(cell + Vector2i(1, 0))
 		if front:

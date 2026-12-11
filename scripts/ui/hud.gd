@@ -306,7 +306,7 @@ func _draw_guides(ci: CanvasItem, h: Hunter) -> void:
 		var a: AlienBase = q["a"]
 		if not a.alive or not a.revealed or a.parked:
 			continue
-		var p: Vector2 = xf * (a.position + Vector2(0, -a.footprint().y * 0.5))
+		var p: Vector2 = xf * scene.world.to_global(a.position + Vector2(0, -a.footprint().y * 0.5))
 		var winding: bool = a.ai == "telegraph" or a.ai == "active"
 		if Rect2(0, 0, UI.W, UI.H).grow(-10).has_point(p):
 			continue
@@ -330,7 +330,7 @@ func _draw_guides(ci: CanvasItem, h: Hunter) -> void:
 			best = tr["pos"]
 	if best == null:
 		return
-	var sp: Vector2 = xf * best
+	var sp: Vector2 = xf * scene.world.to_global(best)
 	if Rect2(0, 0, UI.W, UI.H).grow(-10).has_point(sp):
 		# On screen: a bobbing chevron over the tracks.
 		var y := sp.y - 26 + sin(t * 5.0) * 4

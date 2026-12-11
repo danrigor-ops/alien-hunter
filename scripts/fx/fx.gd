@@ -62,6 +62,10 @@ static func damage_number(parent: Node, at: Vector2, value: int, color: Color, b
 	if parent == null or value <= 0:
 		return
 	var l := UI.label(str(value), 16 if big else 12, color, true, 4)
+	var hs := Iso.host(parent, at)
+	var held: bool = hs[0] != parent
+	parent = hs[0]
+	at = hs[1]
 	l.position = at - Vector2(30, 10)
 	l.size = Vector2(60, 16)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -72,10 +76,14 @@ static func damage_number(parent: Node, at: Vector2, value: int, color: Color, b
 	var tw := l.create_tween()
 	tw.tween_property(l, "position:y", l.position.y - 18, 0.7).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.7).set_delay(0.3)
-	tw.tween_callback(l.queue_free)
+	tw.tween_callback((parent if held else l).queue_free)
 
 static func float_text(parent: Node, at: Vector2, text: String, color: Color) -> void:
 	var l := UI.label(text, 8, color, true, 4)
+	var hs := Iso.host(parent, at)
+	var held: bool = hs[0] != parent
+	parent = hs[0]
+	at = hs[1]
 	l.position = at - Vector2(40, 6)
 	l.size = Vector2(80, 10)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -86,7 +94,7 @@ static func float_text(parent: Node, at: Vector2, text: String, color: Color) ->
 	var tw := l.create_tween()
 	tw.tween_property(l, "position:y", l.position.y - 14, 0.7)
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.7)
-	tw.tween_callback(l.queue_free)
+	tw.tween_callback((parent if held else l).queue_free)
 
 ## Ellipse outline helper for _draw.
 static func ellipse(ci: CanvasItem, c: Vector2, rx: float, ry: float, color: Color, width := 1.0, filled := false, seg := 40) -> void:

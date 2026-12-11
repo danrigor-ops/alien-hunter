@@ -58,6 +58,8 @@ func _ready() -> void:
 	hunter.setup(stats, world, overlay)
 	hunter.combat_enabled = false
 	world.entities.add_child(hunter)
+	if Iso.FIELD:
+		Iso.enter(world, hunter)
 	camera = Camera2D.new()
 	camera.zoom = Vector2(ZOOM, ZOOM)
 	add_child(camera)
@@ -133,6 +135,10 @@ func _load_area(id: String, via := "") -> void:
 	camera.limit_right = int(world.pixel_size().x)
 	camera.limit_bottom = int(world.pixel_size().y)
 	camera.position = hunter.position
+	if Iso.active:
+		world.iso_blocks()
+		Iso.limit_camera(camera, world)
+		camera.position = world.to_global(hunter.position)
 	camera.reset_smoothing()
 	var img := Image.create(world.w, world.h, false, Image.FORMAT_RGBA8)
 	for y in world.h:
@@ -186,6 +192,8 @@ func _physics_process(dt: float) -> void:
 	if transit:
 		return
 	var v := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if Iso.active:
+		v = Iso.screen_dir_to_flat(v)
 	var f := {"moveX": v.x, "moveY": v.y, "interact": Input.is_action_just_pressed("interact"), "dodge": Input.is_action_just_pressed("dodge")}
 	if bot != null:
 		f = bot.frame(self, f)
@@ -233,7 +241,12 @@ func _process(dt: float) -> void:
 		return
 	look.x += (-hunter.fx * 28 - look.x) * 0.04
 	look.y += (-hunter.fy * 18 + 18 - look.y) * 0.04
-	camera.position = camera.position.lerp(hunter.position - look * 0.5 + Vector2(0, -12), 0.1)
+	var target := hunter.position - look * 0.5 + Vector2(0, -12)
+	if Iso.active:
+		target = world.to_global(target)
+		Iso.sort(world.entities)
+		Iso.fade_occluders(world, hunter)
+	camera.position = camera.position.lerp(target, 0.1)
 	camera.offset = Shake.offset(dt)
 	top.text = "%s // %s\nHP %d/%d   PACK %d" % [Content.regions[region_id]["name"].to_upper(), stage.area_name().to_upper(), hunter.hp, int(stats["maxHp"]), Gathering.pack_count(Game.field)]
 	mapc.queue_redraw()
@@ -256,3 +269,6 @@ func _draw_map() -> void:
 		mapc.draw_rect(Rect2(mx + stage.beacon.x * sc - 2, my + stage.beacon.y * sc - 3, 4, 6), Pal.CYAN)
 	mapc.draw_rect(Rect2(mx + hunter.position.x * sc - 2, my + hunter.position.y * sc - 2, 4, 4), Pal.CYAN)
 	objective_l.position.y = 24 + mh + 8
+
+func _exit_tree() -> void:
+	Iso.active = false

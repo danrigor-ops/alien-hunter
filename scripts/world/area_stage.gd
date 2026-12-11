@@ -115,8 +115,9 @@ func _label(text: String, at: Vector2, col: Color) -> Label:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var sc := 0.5 * k  # readable when the camera pulls back for big targets
 	l.scale = Vector2(sc, sc)
-	l.position = at - Vector2(120, 5) * sc
-	overlay.add_child(l)
+	var hs := Iso.host(overlay, at)
+	l.position = hs[1] - Vector2(120, 5) * sc
+	hs[0].add_child(l)
 	return l
 
 static func rect_of(e: Dictionary) -> Rect2:

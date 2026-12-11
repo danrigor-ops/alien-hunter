@@ -22,6 +22,8 @@ var def: Dictionary
 var state: Dictionary
 var world: TileWorld
 var fx_layer: Node
+## Iso view: the "!" warning sits in an upright holder so it isn't sheared.
+var warn_holder: Node2D
 var rig: Node2D
 ## Size: species base scale (aliens.json "sizeScale") x this hunt's roll (AlienSize). The rig and its
 ## hurtboxes sit under `sizer`, so they grow together; gameplay distances multiply by S.
@@ -103,6 +105,8 @@ func setup(d: Dictionary, w: TileWorld, fx_parent: Node, seed_rng: Rng.Mulberry3
 	sizer = Node2D.new()
 	sizer.name = "Size"
 	sizer.scale = Vector2(S, S)
+	if Iso.active:
+		sizer.transform = Transform2D(Iso.UPRIGHT.x * S, Iso.UPRIGHT.y * S, Vector2.ZERO)
 	add_child(sizer)
 	shadow = Sprite2D.new()
 	shadow.texture = HunterVisual._shadow_tex()
@@ -128,7 +132,14 @@ func setup(d: Dictionary, w: TileWorld, fx_parent: Node, seed_rng: Rng.Mulberry3
 	warn.size = Vector2(20, 20)
 	warn_base = 0.5 * clampf(sqrt(S), 1.0, 2.0)
 	warn.scale = Vector2(warn_base, warn_base)
-	fx_parent.add_child(warn)
+	if Iso.active:
+		warn_holder = Node2D.new()
+		warn_holder.transform = Iso.UPRIGHT
+		warn_holder.z_index = 70
+		fx_parent.add_child(warn_holder)
+		warn_holder.add_child(warn)
+	else:
+		fx_parent.add_child(warn)
 	rig.scale.x = facing
 	apply_hidden_visual()
 
@@ -230,7 +241,11 @@ func regions() -> Array:
 				continue
 		elif not AlienState.is_zone_exposed(def, state, id):
 			continue
-		out.append({"id": id, "x": hb.global_position.x, "y": hb.global_position.y, "r": hb.radius * S})
+		# World-local, so in the iso view a part is hit where it is drawn on screen.
+		var gp := world.to_local(hb.global_position)
+		if Iso.active:
+			gp = position + Iso.ROT.basis_xform(Iso.BASIS.basis_xform(gp - position))
+		out.append({"id": id, "x": gp.x, "y": gp.y, "r": hb.radius * S})
 	out.append_array(extra_regions())
 	# Huge bodies can always be struck at the base (legs / underside), so one standing against a top
 	# wall, with its upper hurtboxes inside the wall, never becomes unhittable.
@@ -596,7 +611,11 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 				warn.visible = int(ai_ms / 90) % 2 == 0
 				var pop := warn_base * (1.0 + 0.35 * (1.0 - k))
 				warn.scale = Vector2(pop, pop)
-				warn.position = warn_at() - Vector2(10, 32) * pop
+				if warn_holder != null:
+					warn_holder.position = position
+					warn.position = (warn_at() - position) - Vector2(10, 32) * pop
+				else:
+					warn.position = warn_at() - Vector2(10, 32) * pop
 			if ai_ms >= T:
 				warn.visible = false
 				hit_done = false
@@ -701,3 +720,5 @@ func _exit_tree() -> void:
 		tele.queue_free()
 	if is_instance_valid(warn):
 		warn.queue_free()
+	if is_instance_valid(warn_holder):
+		warn_holder.queue_free()

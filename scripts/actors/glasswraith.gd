@@ -370,7 +370,7 @@ func show_part_broken(id: String) -> void:
 		"halo":
 			# The halo shatters: its shards scatter and fall.
 			for s in halo_shards:
-				var g := s.global_position
+				var g := world.to_local(s.global_position)
 				s.visible = false
 				var drop := Sprite2D.new()
 				drop.texture = s.texture
