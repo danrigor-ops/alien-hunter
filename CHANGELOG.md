@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.65.0 (2026-12-11) - Weapon held in hand (Mono Blade trial)
+Empty-hand slash motions (front/back) for the Mono Blade; the equipped weapon stays its own sprite and follows per-frame grip points (art/hunter/grips.json).
+
 ## 0.64.0 (2026-12-11) - Isometric hunter art
 SpriteCook isometric hunter (design A): front/back idle, walk, run (also dodge), attack, hurt and death, mirrored for the left diagonals. tools/sc_import.py --iso imports it.
 
