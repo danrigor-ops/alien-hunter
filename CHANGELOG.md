@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.64.0 (2026-12-11) - Isometric hunter art
+SpriteCook isometric hunter (design A): front/back idle, walk, run (also dodge), attack, hurt and death, mirrored for the left diagonals. tools/sc_import.py --iso imports it.
+
 ## 0.63.0 (2026-12-11) - Isometric hunts and free roam
 - Hunts and free roam now use the isometric view (same as the hub). Gameplay stays on the flat grid; walls are raised blocks that turn see-through when they would hide the hunter; telegraphs project onto the floor.
 - Aliens stand upright; their part hit spots follow where the parts are drawn (screen-up = behind the alien), with distances kept so part balance is unchanged.

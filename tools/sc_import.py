@@ -31,10 +31,29 @@ MAP = {
     "death":        [("down", 0, None, 10, False)],
 }
 
+# Isometric set (SpriteCook "isometric" workflow): front = facing screen down-left, back = up-right;
+# the game mirrors them for the other two diagonals. SpriteCook calls the front walk "walk_right"
+# and the back walk "walk_down".
+ISO_MAP = {
+    "idle":         [("idle_front", 0, None, 7, True), ("heal_front", 0, None, 7, False)],
+    "idle_back":    [("idle_back", 0, None, 7, True), ("heal_back", 0, None, 7, False)],
+    "walk_right":   [("walk_front", 0, None, 11, True)],
+    "walk_down":    [("walk_back", 0, None, 11, True)],
+    "run_right":    [("run_front", 0, None, 14, True), ("dodge_front", 0, None, 26, False)],
+    "run_down":     [("run_back", 0, None, 14, True), ("dodge_back", 0, None, 26, False)],
+    "attack":       [("attack_windup_front", 0, 3, 12, False), ("attack_front", 4, None, 18, False)],
+    "attack_back":  [("attack_windup_back", 0, 3, 12, False), ("attack_back", 4, None, 18, False)],
+    "hurt":         [("hurt_front", 0, None, 16, False), ("hurt_back", 0, None, 16, False)],
+    "death":        [("down", 0, None, 10, False)],
+}
+PRESCALE_HEIGHT = 92.0  # iso: shrink sheets so the body is 2x game height (1:1 on screen at zoom 2)
+
+
 def preset_of(name):
     """Preset id from a sheet file name. Works with SpriteCook's own names
     ("character_back_idle_attack_back.png" -> attack_back) and with names that start with the id."""
     base = re.sub(r"_\d+x\d+$", "", os.path.splitext(name)[0].lower().replace("-", "_").replace(" ", "_"))
+    base = re.sub(r"_sheet$", "", base)
     ids = sorted(MAP, key=len, reverse=True)  # "idle_back" before "idle"
     for pid in ids:
         if base == pid or base.endswith("_" + pid):
@@ -48,7 +67,11 @@ def main():
     args = sys.argv[1:]
     if not args:
         sys.exit(__doc__)
+    global MAP
     src = args[0]
+    iso = "--iso" in args
+    if iso:
+        MAP = ISO_MAP
     target = "base"
     if "--target" in args:
         target = args[args.index("--target") + 1]
@@ -72,6 +95,18 @@ def main():
         m = re.search(r"_(\d+)x(\d+)\.png$", f)
         w, h = (int(m.group(1)), int(m.group(2))) if m else (img.height, img.height)
         n = img.width // w
+        if iso:
+            if "k" not in globals():
+                ref = Image.open(os.path.join(src, found.get("idle", f))).convert("RGBA")
+                bb = ref.crop((0, 0, ref.height, ref.height)).getbbox()
+                globals()["k"] = PRESCALE_HEIGHT / (bb[3] - bb[1])
+            k = globals()["k"]
+            nw, nh = round(w * k), round(h * k)
+            frames_img = Image.new("RGBA", (nw * n, nh))
+            for i in range(n):
+                fr = img.crop((i * w, 0, (i + 1) * w, h)).resize((nw, nh), Image.LANCZOS)
+                frames_img.paste(fr, (i * nw, 0))
+            img, w, h = frames_img, nw, nh
         if fw is None:
             fw, fh = w, h
         dest = "%s.png" % pid
@@ -92,6 +127,7 @@ def main():
     open(os.path.join(out, "hunter_frames.tres"), "w").write(tres)
     print("wrote %s with %d sheets; missing: %s" % (os.path.join(out, "hunter_frames.tres"), len(found), ", ".join(missing) or "none"))
     if target == "base" and "idle" in found:
+        global GAME_HEIGHT
         img = Image.open(os.path.join(sheets_dir, "idle.png")).convert("RGBA").crop((0, 0, fw, fh))
         box = img.getbbox()
         top, bottom = box[1], box[3]

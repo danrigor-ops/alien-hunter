@@ -26,6 +26,8 @@ var shadow: Sprite2D
 var looks: Dictionary
 var cls_id := "mono_blade"
 var final_art := false
+## Isometric final art: front (faces screen down-right) and back (faces up-right) sets, mirrored for left.
+var iso_art := false
 var _h: Hunter
 ## Facing used for drawing: the hunter's flat facing, or its on-screen direction in the iso view.
 var vfx: float:
@@ -81,6 +83,7 @@ func set_looks(l: Dictionary, cls: String, gear := {}) -> void:
 	cls_id = cls
 	var base := final_frames_for("")
 	final_art = base != null
+	iso_art = final_art and base.has_animation(&"idle_front")
 	if final_art:
 		var cfg := layer_config()
 		var h := float(base.get_frame_texture(base.get_animation_names()[0], 0).get_height())
@@ -93,6 +96,7 @@ func set_looks(l: Dictionary, cls: String, gear := {}) -> void:
 			lay.centered = true
 			lay.offset = Vector2(0, top + h / 2.0)
 			lay.scale = Vector2.ONE * float(cfg["scale"])
+			lay.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if iso_art else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 			lay.visible = true
 			var m := ShaderMaterial.new()
 			m.shader = BAND_SHADER
@@ -176,7 +180,7 @@ static func placeholder_frames(sheet_key: String) -> SpriteFrames:
 
 func _play(logical: String, dir: String) -> void:
 	var sf := body.sprite_frames
-	for n in ["%s_%s" % [logical, dir], "%s_side" % logical, logical, "idle_%s" % dir, "idle_down", "idle"]:
+	for n in ["%s_%s" % [logical, dir], "%s_side" % logical, "%s_front" % logical, logical, "idle_%s" % dir, "idle_down", "idle_front", "idle"]:
 		if sf.has_animation(n):
 			if body.animation != StringName(n) or not body.is_playing():
 				body.play(n)
@@ -208,8 +212,12 @@ func refresh(h: Hunter) -> void:
 			logical = "heal"
 		"down":
 			logical = "down"
-	_play(logical, "side" if logical == "down" else dir)
 	var flip := (dir == "side" or logical == "down") and vfx < 0
+	if iso_art:
+		_play(logical, "back" if vfy < -0.05 else "front")
+		flip = body.flip_h if absf(vfx) < 0.05 else vfx < 0
+	else:
+		_play(logical, "side" if logical == "down" else dir)
 	var blink := h.iframe_ms > 0 and h.state != "dodge" and int(h.state_ms / 60) % 2 == 1
 	var tint := Color(1, 1, 1, 0.4 if blink else 1.0)
 	if h.flash_ms > 0:
