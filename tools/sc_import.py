@@ -45,6 +45,8 @@ ISO_MAP = {
     "attack_back":  [("attack_windup_back", 0, 3, 12, False), ("attack_back", 4, None, 18, False)],
     "hurt":         [("hurt_front", 0, None, 16, False), ("hurt_back", 0, None, 16, False)],
     "death":        [("down", 0, None, 10, False)],
+    # Optional sword-in-hand slash (custom animation "attack_blade_front"): used by blade classes.
+    "attack_blade_front": [("blade_windup_front", 0, 2, 12, False), ("blade_front", 3, None, 18, False)],
 }
 PRESCALE_HEIGHT = 92.0  # iso: shrink sheets so the body is 2x game height (1:1 on screen at zoom 2)
 

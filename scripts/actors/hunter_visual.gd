@@ -28,6 +28,8 @@ var cls_id := "mono_blade"
 var final_art := false
 ## Isometric final art: front (faces screen down-right) and back (faces up-right) sets, mirrored for left.
 var iso_art := false
+## Classes whose attacks use the sword-in-hand art (blade_windup_<dir>, blade_<dir>) when it exists.
+const BLADE_ART_CLASSES := ["mono_blade"]
 var _h: Hunter
 ## Facing used for drawing: the hunter's flat facing, or its on-screen direction in the iso view.
 var vfx: float:
@@ -213,8 +215,12 @@ func refresh(h: Hunter) -> void:
 		"down":
 			logical = "down"
 	var flip := (dir == "side" or logical == "down") and vfx < 0
+	var art_blade := false
 	if iso_art:
-		_play(logical, "back" if vfy < -0.05 else "front")
+		var side := "back" if vfy < -0.05 else "front"
+		var blade := "blade_windup" if logical == "attack_windup" else "blade"
+		art_blade = logical.begins_with("attack") and cls_id in BLADE_ART_CLASSES and body.sprite_frames.has_animation("%s_%s" % [blade, side])
+		_play(blade if art_blade else logical, side)
 		flip = body.flip_h if absf(vfx) < 0.05 else vfx < 0
 	else:
 		_play(logical, "side" if logical == "down" else dir)
@@ -230,6 +236,9 @@ func refresh(h: Hunter) -> void:
 		if final_art and lay != body and lay.animation == body.animation:
 			lay.set_frame_and_progress(body.frame, body.frame_progress)
 	_update_weapon(h, dir)
+	# The sword is part of the art during an art slash: hide the code-drawn one.
+	if art_blade:
+		weapon.visible = false
 	trail.queue_redraw()
 
 func _skill_lead(h: Hunter) -> float:
