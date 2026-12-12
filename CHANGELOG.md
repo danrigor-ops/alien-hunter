@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.67.0 (2026-12-11) - Pixel-style hunter
+Hunter redrawn in code in the style of Dennis's reference GIF (tools/draw_hunter_px.py): horned helmet with cyan visor slit, angular pauldrons, jagged tasset, small slate palette. Down/up/side facings; idle, idle break (weapon twirl after 6 s still), run, attack with anticipation + white smear frames, rifle aim, roll, hurt, pixel-dissolve death. Weapon held at exact grip points; attack frames follow attack timing.
+
 ## 0.66.1 (2026-12-11) - Original placeholder sprites back
 Dennis asked to go back to the original coded placeholder hunter and Hexstalker; the v0.66 drawn art and the SpriteCook hunter sheets are removed (tools/draw_hunter.py and tools/draw_hexstalker.py kept, unused).
 

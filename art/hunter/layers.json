@@ -1,0 +1,11 @@
+{
+ "footY": 46,
+ "scale": 1.0,
+ "headBottom": 0.33,
+ "upperBottom": 0.6,
+ "frameSize": [
+  48,
+  48
+ ],
+ "pixelStyle": true
+}

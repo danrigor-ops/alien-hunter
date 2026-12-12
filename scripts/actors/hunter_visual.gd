@@ -235,7 +235,18 @@ func refresh(h: Hunter) -> void:
 		_time_attack(h, logical)
 		flip = body.flip_h if absf(vfx) < 0.05 else vfx < 0
 	else:
-		_play(logical, "side" if logical == "down" else dir)
+		var d2 := "side" if logical == "down" else dir
+		if final_art:
+			# Pixel-style art (tools/draw_hunter_px.py): ranged classes use the aim motion, and after a
+			# while standing still the hunter plays an idle break (weapon twirl) once.
+			if logical.begins_with("attack") and str(h.cls.get("swing", "")) == "shot":
+				var m2 := "aim_windup" if logical == "attack_windup" else "aim"
+				if body.sprite_frames.has_animation("%s_%s" % [m2, d2]):
+					logical = m2
+			logical = _idle_break(logical, d2)
+		_play(logical, d2)
+		if final_art:
+			_time_attack(h, logical)
 	var blink := h.iframe_ms > 0 and h.state != "dodge" and int(h.state_ms / 60) % 2 == 1
 	var tint := Color(1, 1, 1, 0.4 if blink else 1.0)
 	if h.flash_ms > 0:
@@ -252,6 +263,29 @@ func refresh(h: Hunter) -> void:
 	_apply_grip()
 	trail.queue_redraw()
 
+var _idle_since := -1
+const IDLE_BREAK_MS := 6000
+
+## Swaps a long idle for one play of idle_break_<dir>, then goes back to idle.
+func _idle_break(logical: String, d: String) -> String:
+	var now := Time.get_ticks_msec()
+	if logical != "idle":
+		_idle_since = -1
+		return logical
+	if _idle_since < 0:
+		_idle_since = now
+	var brk := "idle_break_%s" % d
+	if not body.sprite_frames.has_animation(brk):
+		return logical
+	if body.animation == StringName(brk):
+		if body.is_playing():
+			return "idle_break"
+		_idle_since = now  # finished: back to idle, wait again
+		return logical
+	if now - _idle_since > IDLE_BREAK_MS:
+		return "idle_break"
+	return logical
+
 ## Attack frames follow the attack's own timing (windup, then active + recover), so the swing in
 ## the art lands when the hit does, whatever the class's speed.
 func _time_attack(h: Hunter, logical: String) -> void:
@@ -266,7 +300,7 @@ func _time_attack(h: Hunter, logical: String) -> void:
 		wu = minf(_skill_lead(h), 900.0)
 		rest = 450.0
 	var k: float
-	if logical.ends_with("_windup") or logical == "attack_windup":
+	if logical.ends_with("_windup"):
 		k = h.state_ms / maxf(1.0, wu)
 	else:
 		k = (h.state_ms - wu) / maxf(1.0, rest)
