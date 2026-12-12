@@ -16,3 +16,8 @@ with `<dir>` = `down`, `up`, `side`. Missing names fall back (attack_windup > at
 
 Every set must use the same animations, frame counts and frame size as the base, so the layers stay in step.
 `tools/sc_import.py` builds these .tres files from SpriteCook sheets.
+
+## Code-drawn looks (v0.68)
+
+`tools/draw_hunter_px.py` draws the base look (`base/`) and the armor looks `gear/knight/`, `gear/neon/`,
+`gear/ronin/`. `gear_looks.json` maps armor piece ids to a look folder (items.json `"art"` still wins).

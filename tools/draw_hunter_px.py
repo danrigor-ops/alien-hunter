@@ -13,7 +13,7 @@ kneels and dissolves into drifting pixels.
 Draws at 1x game pixels (frame 48x48, feet at y 46) in the three facings the game's top-down
 placeholder already used: down, up, side (side faces right; the game mirrors it).
 Writes art/hunter/base/{sheets/*.png, hunter_frames.tres}, art/hunter/layers.json, art/hunter/grips.json.
-Usage: python3 tools/draw_hunter_px.py [slate|knight|neon|ronin]
+Usage: python3 tools/draw_hunter_px.py   (writes the base look and every armor look)
 """
 import json
 import math
@@ -458,15 +458,26 @@ def death():
 
 # ---------------------------------------------------------------------------------------------
 
+# Armor looks: the base outfit is "slate"; each other style is a gear reskin at art/hunter/gear/<style>/.
+# HunterVisual shows each armor piece's band (helmet / upper / lower) in that piece's look, so pieces of
+# different looks mix cleanly (all looks share the same poses, frames and grips).
+GEAR_LOOKS = ("knight", "neon", "ronin")
+
+
 def main():
-    import sys
-    if len(sys.argv) > 1:
-        use_style(sys.argv[1])
-    out_dir = os.path.join(ROOT, "art", "hunter", "base")
+    write_look("slate", os.path.join(ROOT, "art", "hunter", "base"), res="res://art/hunter/base", cfg=True)
+    for name in GEAR_LOOKS:
+        write_look(name, os.path.join(ROOT, "art", "hunter", "gear", name), res="res://art/hunter/gear/" + name, cfg=False)
+    use_style("slate")
+
+
+def write_look(style, out_dir, res, cfg):
+    use_style(style)
     sheets = os.path.join(out_dir, "sheets")
     os.makedirs(sheets, exist_ok=True)
     for f in os.listdir(sheets):
-        os.remove(os.path.join(sheets, f))
+        if f.endswith(".png"):
+            os.remove(os.path.join(sheets, f))
     anims = []  # (name, imgs, fps, loop, grips)
 
     def add(name, poses, view, fps, loop):
@@ -496,7 +507,7 @@ def main():
             sheet.paste(f, (i * FW, 0))
         sheet.save(os.path.join(sheets, name + ".png"))
         rid = "sheet_" + name
-        ext.append('[ext_resource type="Texture2D" path="res://art/hunter/base/sheets/%s.png" id="%s"]' % (name, rid))
+        ext.append('[ext_resource type="Texture2D" path="%s/sheets/%s.png" id="%s"]' % (res, name, rid))
         fr = []
         for i in range(len(frames)):
             sid = "%s_%d" % (name, i)
@@ -508,10 +519,11 @@ def main():
     tres = '[gd_resource type="SpriteFrames" load_steps=%d format=3]\n\n%s\n\n%s\n[resource]\nanimations = [%s]\n' % (
         len(ext) + len(subs) + 1, "\n".join(ext), "\n".join(subs), ", ".join(alist))
     open(os.path.join(out_dir, "hunter_frames.tres"), "w").write(tres)
-    json.dump(grips, open(os.path.join(ROOT, "art", "hunter", "grips.json"), "w"), indent=0)
-    cfg = {"footY": FOOT, "scale": 1.0, "headBottom": 0.33, "upperBottom": 0.6, "frameSize": [FW, FH], "pixelStyle": True}
-    json.dump(cfg, open(os.path.join(ROOT, "art", "hunter", "layers.json"), "w"), indent=1)
-    print("wrote %d animations" % len(anims))
+    if cfg:
+        json.dump(grips, open(os.path.join(ROOT, "art", "hunter", "grips.json"), "w"), indent=0)
+        lc = {"footY": FOOT, "scale": 1.0, "headBottom": 0.33, "upperBottom": 0.6, "frameSize": [FW, FH], "pixelStyle": True}
+        json.dump(lc, open(os.path.join(ROOT, "art", "hunter", "layers.json"), "w"), indent=1)
+    print("%s: wrote %d animations" % (style, len(anims)))
 
 
 if __name__ == "__main__":

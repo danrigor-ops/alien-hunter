@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.68.0 (2026-12-12) - Armor looks: Dark Knight, Neon Hunter, Ronin Scout
+- tools/draw_hunter_px.py writes the base look plus three armor looks to art/hunter/gear/<look>/ (same poses, frames and grips).
+- art/hunter/gear_looks.json maps each armor piece to a look; each worn piece shows its look on its band (helmet, upper, lower), so mixed pieces mix cleanly. Guild starter gear keeps the base look.
+- The mapping is a proposal for Dennis to review.
+
 ## 0.67.0 (2026-12-11) - Pixel-style hunter
 Hunter redrawn in code in the style of Dennis's reference GIF (tools/draw_hunter_px.py): horned helmet with cyan visor slit, angular pauldrons, jagged tasset, small slate palette. Down/up/side facings; idle, idle break (weapon twirl after 6 s still), run, attack with anticipation + white smear frames, rifle aim, roll, hurt, pixel-dissolve death. Weapon held at exact grip points; attack frames follow attack timing.
 

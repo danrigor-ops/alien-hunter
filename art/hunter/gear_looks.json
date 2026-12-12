@@ -1,0 +1,10 @@
+{
+ "_note": "Armor piece -> hunter look (art/hunter/gear/<look>/). Pieces not listed use the base look. items.json \"art\" wins if set.",
+ "chitin_plate": "knight", "maw_hauberk": "knight", "ironclad_carapace": "knight", "hex_plate_rig": "knight",
+ "reaper_plate": "knight", "colossus_carapace": "knight", "stalker_visor": "knight", "wyrmcrown_helm": "knight",
+ "hex_greaves": "knight", "lodestone_greaves": "knight", "broodqueen_greaves": "knight",
+ "prism_visor": "neon", "sensor_visor": "neon", "shrike_mantle": "neon", "veil_mantle": "neon",
+ "voidwing_mantle": "neon", "glass_greaves": "neon",
+ "sporeveil_hood": "ronin", "nullweave_hood": "ronin", "synapse_hood": "ronin", "riftfang_mask": "ronin",
+ "riftfang_coat": "ronin", "ashweave_gauntlets": "ronin", "mire_waders": "ronin", "rift_boots": "ronin"
+}

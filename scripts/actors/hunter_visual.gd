@@ -129,13 +129,26 @@ static func final_frames_for(item_id: String) -> SpriteFrames:
 	var paths := []
 	if item_id != "":
 		# Pieces of one armor family can share a reskin: items.json "art" names the folder (default: the id).
-		var folder := str(Content.items.get(item_id, {}).get("art", item_id))
+		var folder := str(Content.items.get(item_id, {}).get("art", gear_looks().get(item_id, item_id)))
 		paths.append("res://art/hunter/gear/%s/hunter_frames.tres" % folder)
 	paths.append_array([BASE_FRAMES, LEGACY_FRAMES])
 	for p in paths:
 		if ResourceLoader.exists(p):
 			return load(p)
 	return null
+
+const GEAR_LOOKS_CFG := "res://art/hunter/gear_looks.json"
+static var _gear_looks = null
+
+## Armor piece id -> look folder under art/hunter/gear/ (art/hunter/gear_looks.json, from the style picks).
+static func gear_looks() -> Dictionary:
+	if _gear_looks == null:
+		_gear_looks = {}
+		if FileAccess.file_exists(GEAR_LOOKS_CFG):
+			var d = JSON.parse_string(FileAccess.get_file_as_string(GEAR_LOOKS_CFG))
+			if d is Dictionary:
+				_gear_looks = d
+	return _gear_looks
 
 ## Band split points and placement, from art/hunter/layers.json (written by tools/sc_import.py).
 static func layer_config() -> Dictionary:
