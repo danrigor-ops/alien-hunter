@@ -13,7 +13,7 @@ kneels and dissolves into drifting pixels.
 Draws at 1x game pixels (frame 48x48, feet at y 46) in the three facings the game's top-down
 placeholder already used: down, up, side (side faces right; the game mirrors it).
 Writes art/hunter/base/{sheets/*.png, hunter_frames.tres}, art/hunter/layers.json, art/hunter/grips.json.
-Usage: python3 tools/draw_hunter_px.py
+Usage: python3 tools/draw_hunter_px.py [slate|knight|neon|ronin]
 """
 import json
 import math
@@ -35,6 +35,27 @@ WH = (236, 240, 246)      # blade white / smear
 GR = (150, 160, 178)      # smear tail
 VIS = (96, 236, 244)      # visor
 MAG = (214, 70, 170)      # trim accent
+
+# Style variants (2026-12-12, Dennis asked for 3 styles to compare). "slate" is the v0.67 look.
+# Shape keys: helm (horns|bighorns|crest|hood), trim (neon edge colour or None), scarf (colour or None),
+# hem (extra tasset length), core (chest light colour or None).
+STYLES = {
+    "slate": dict(K=K, D1=D1, D2=D2, D3=D3, VIS=VIS, MAG=MAG, helm="horns", trim=None, scarf=None, hem=0, core=None),
+    "knight": dict(K=(7, 7, 9), D1=(22, 22, 27), D2=(36, 37, 44), D3=(104, 108, 120), VIS=(124, 255, 132), MAG=(124, 255, 132),
+                   helm="bighorns", trim=None, scarf=None, hem=3, core=None),
+    "neon": dict(K=(9, 10, 20), D1=(20, 24, 46), D2=(32, 40, 76), D3=(56, 74, 128), VIS=(90, 240, 255), MAG=(255, 64, 196),
+                 helm="crest", trim=(70, 220, 255), scarf=None, hem=0, core=(255, 64, 196)),
+    "ronin": dict(K=(16, 12, 12), D1=(40, 36, 38), D2=(62, 56, 58), D3=(104, 94, 92), VIS=(255, 184, 64), MAG=(206, 46, 54),
+                  helm="hood", trim=None, scarf=(206, 46, 54), hem=2, core=None),
+}
+STYLE = dict(STYLES["slate"])
+
+
+def use_style(name):
+    global K, D1, D2, D3, VIS, MAG
+    STYLE.clear()
+    STYLE.update(STYLES[name])
+    K, D1, D2, D3, VIS, MAG = (STYLE[k] for k in ("K", "D1", "D2", "D3", "VIS", "MAG"))
 
 
 def P(**kw):
@@ -107,7 +128,7 @@ def draw(view, p):
     top = 4 + b + cr          # helmet top
     sh_y = 15 + b + cr        # shoulders
     waist = 27 + b + cr * 0.8
-    hem = 37 + b + cr * 0.5
+    hem = 37 + b + cr * 0.5 + STYLE["hem"]
     sw = p["sway"]
     if view == "side":
         cx = CX + ln
@@ -117,6 +138,19 @@ def draw(view, p):
         hipL, hipR = (cx - 3, waist + 5), (cx + 3, waist + 5)
     footL = p["footL"] or ((cx - 6, FOOT) if view != "side" else (cx - 4, FOOT))
     footR = p["footR"] or ((cx + 6, FOOT) if view != "side" else (cx + 4, FOOT))
+
+    # --- scarf tails (behind everything), trail opposite the lean and wave with sway/bob
+    if STYLE["scarf"]:
+        sc = STYLE["scarf"]
+        nx, ny = cx + (1 if view == "side" else 2), sh_y - 1
+        back = -1 if view == "side" else 1
+        for k, ln_ in ((0, 11), (1, 8)) if view != "up" else ((0, 12), (1, 9)):
+            pts = [(nx, ny + k)]
+            for i in range(1, 5):
+                t_ = i / 4
+                pts.append((nx + back * (ln_ * t_ + max(0, ln) * 1.5 * t_),
+                            ny + k + 2 * t_ + math.sin(t_ * 3 + sw + b + k) * 1.2 * t_ + (3 * t_ if view != "side" else 0)))
+            c.line(pts, sc, 2 - k)
 
     # --- legs (behind the tasset)
     for hip, ft, side in ((hipL, footL, -1), (hipR, footR, 1)):
@@ -149,12 +183,16 @@ def draw(view, p):
         c.poly([(cx - 3, sh_y + 2), (cx + 3, sh_y + 2), (cx + 2, sh_y + 8), (cx - 1, sh_y + 9)], D2)   # chest plate
         c.line([(cx - 3, sh_y + 2), (cx + 2, sh_y + 2)], D3)
         c.px(cx, sh_y + 5, MAG)
+        if STYLE["core"]:
+            c.rect(cx - 1, sh_y + 4, cx, sh_y + 5, STYLE["core"])
     elif view == "up":
         c.poly([(cx - 4, sh_y + 1), (cx + 4, sh_y + 1), (cx + 3, waist - 1), (cx - 3, waist - 1)], D1)   # back plate
         c.line([(cx, sh_y + 2), (cx, waist - 2)], D2)
     else:
         c.poly([(cx - 2, sh_y + 2), (cx + 4, sh_y + 2), (cx + 3, sh_y + 8), (cx - 1, sh_y + 8)], D2)
         c.px(cx + 3, sh_y + 4, MAG)
+        if STYLE["core"]:
+            c.rect(cx + 2, sh_y + 4, cx + 3, sh_y + 5, STYLE["core"])
 
     # --- tasset: jagged cloth panels that sway
     pts_l = [(cx - 4, waist), (cx, waist + 1), (cx - 1 + sw, hem - 1), (cx - 3 + sw, hem + 2), (cx - 5 + sw, hem), (cx - 8 + sw, hem + 1), (cx - 7 + sw * 0.5, waist + 4)]
@@ -162,13 +200,17 @@ def draw(view, p):
     if view == "side":
         pts_l = [(cx - 4, waist), (cx + 3, waist), (cx + 4 + sw * 0.3, hem - 2), (cx + 1 + sw, hem + 1), (cx - 2 + sw, hem - 1), (cx - 6 + sw * 1.4, hem + 2), (cx - 7 + sw * 1.2, waist + 5)]
         c.poly(pts_l, D2)
-        c.line([pts_l[0], pts_l[-1]], D3)
+        c.line([pts_l[0], pts_l[-1]], STYLE["trim"] or D3)
         c.px(pts_l[3][0], pts_l[3][1] - 1, D1)
+        if STYLE["trim"]:
+            c.line([pts_l[-1], pts_l[-2]], STYLE["trim"])
     else:
         c.poly(pts_l, D2 if view == "down" else D1)
         c.poly(pts_r, D1 if view == "down" else D2)
-        c.line([(cx - 4, waist), (cx - 7 + sw * 0.5, waist + 4)], D3)
+        c.line([(cx - 4, waist), (cx - 7 + sw * 0.5, waist + 4)], STYLE["trim"] or D3)
         c.px(cx, waist + 2, D1)
+        if STYLE["trim"]:
+            c.line([(cx + 4, waist), (cx + 7 + sw * 0.5, waist + 4)], STYLE["trim"])
 
     # --- pauldrons: big angular plates with lit top edges
     def pauldron(x, y, dirn, col, lit):
@@ -176,6 +218,8 @@ def draw(view, p):
                (x + 6 * dirn, y + 6), (x + 1 * dirn, y + 5), (x - 3 * dirn, y + 4)]
         c.poly(pts, col)
         c.line([pts[0], pts[1], pts[2]], lit)
+        if STYLE["trim"]:
+            c.line([pts[3], pts[4]], STYLE["trim"])
 
     if view == "side":
         pauldron(cx - 1, sh_y, -1, D2, D3)
@@ -187,14 +231,40 @@ def draw(view, p):
     hcx = cx + hx + (1 if view == "side" else 0)
     t = top + hy
     c.poly([(hcx - 4, t + 4), (hcx + 4, t + 4), (hcx + 4, t + 10), (hcx + 2, t + 11), (hcx - 2, t + 11), (hcx - 4, t + 10)], K)
+    helm = STYLE["helm"]
+    if helm == "hood":
+        # rounded hood with a peak that falls back, face in shadow
+        if view == "side":
+            c.poly([(hcx - 5, t + 11), (hcx - 5, t + 4), (hcx - 2, t + 1), (hcx + 3, t + 2), (hcx + 5, t + 5), (hcx + 5, t + 11)], K)
+            c.poly([(hcx - 5, t + 4), (hcx - 8, t + 7), (hcx - 5, t + 8)], K)
+            c.line([(hcx - 2, t + 2), (hcx + 3, t + 3)], D2)
+        else:
+            c.poly([(hcx - 5, t + 11), (hcx - 5, t + 4), (hcx - 2, t + 1), (hcx + 2, t + 1), (hcx + 5, t + 4), (hcx + 5, t + 11)], K)
+            c.line([(hcx - 2, t + 2), (hcx + 2, t + 2)], D2)
+            if view == "up":
+                c.poly([(hcx - 3, t + 5), (hcx + 3, t + 5), (hcx, t + 12)], D1)
+    elif view == "side":
+        if helm == "crest":
+            c.poly([(hcx - 3, t + 4), (hcx - 1, t - 3), (hcx + 2, t + 4)], K)          # fin crest
+            c.px(hcx - 1, t - 1, STYLE["trim"] or D3)
+        else:
+            big = helm == "bighorns"
+            c.poly([(hcx - 3, t + 4), (hcx - (9 if big else 6), t - (4 if big else 2)), (hcx - 1, t + 3)], K)        # swept horn
+            c.poly([(hcx + 1, t + 4), (hcx + 1, t - (2 if big else 0)), (hcx + 3, t + 4)], K)
+    else:
+        if helm == "crest":
+            c.poly([(hcx - 1, t + 4), (hcx, t - 3), (hcx + 1, t + 4)], K)
+            c.px(hcx, t - 1, STYLE["trim"] or D3)
+        elif helm == "bighorns":
+            c.poly([(hcx - 3, t + 4), (hcx - 7, t - 3), (hcx - 1, t + 4)], K)
+            c.poly([(hcx + 1, t + 4), (hcx + 7, t - 3), (hcx + 3, t + 4)], K)
+        else:
+            c.poly([(hcx - 3, t + 4), (hcx - 3, t), (hcx - 1, t + 4)], K)
+            c.poly([(hcx + 1, t + 4), (hcx + 3, t - 1), (hcx + 3, t + 4)], K)
+            c.px(hcx, t + 2, K)
     if view == "side":
-        c.poly([(hcx - 3, t + 4), (hcx - 6, t - 2), (hcx - 1, t + 3)], K)        # swept horn
-        c.poly([(hcx + 1, t + 4), (hcx + 1, t), (hcx + 3, t + 4)], K)
         vis = [(hcx + 2, t + 6), (hcx + 5, t + 6)]
     else:
-        c.poly([(hcx - 3, t + 4), (hcx - 3, t), (hcx - 1, t + 4)], K)
-        c.poly([(hcx + 1, t + 4), (hcx + 3, t - 1), (hcx + 3, t + 4)], K)
-        c.px(hcx, t + 2, K)
         vis = [(hcx - 3, t + 6), (hcx + 3, t + 6)] if view == "down" else None
     if vis:
         col = tuple(int(v * p["visor"] + 30 * (1 - p["visor"])) for v in VIS)
@@ -389,6 +459,9 @@ def death():
 # ---------------------------------------------------------------------------------------------
 
 def main():
+    import sys
+    if len(sys.argv) > 1:
+        use_style(sys.argv[1])
     out_dir = os.path.join(ROOT, "art", "hunter", "base")
     sheets = os.path.join(out_dir, "sheets")
     os.makedirs(sheets, exist_ok=True)
