@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.69.0 (2026-12-18) - Back to top-down 3/4 and the placeholder hunter
+- Iso.FIELD and HubScene.ISO off: hub, hunts and free roam are top-down 3/4 again; hub layout restored from v0.60 (SpriteCook street tiles + props).
+- Code-drawn hunter art (art/hunter/base, gear looks, grips, layers) removed; the original placeholder hunter is back. Drawing tools stay in tools/; iso code and iso art stay in the repo, unused.
+
 ## 0.68.0 (2026-12-12) - Armor looks: Dark Knight, Neon Hunter, Ronin Scout
 - tools/draw_hunter_px.py writes the base look plus three armor looks to art/hunter/gear/<look>/ (same poses, frames and grips).
 - art/hunter/gear_looks.json maps each armor piece to a look; each worn piece shows its look on its band (helmet, upper, lower), so mixed pieces mix cleanly. Guild starter gear keeps the base look.

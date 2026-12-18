@@ -16,7 +16,7 @@ const ROT := Transform2D(Vector2(0.70710678, -0.70710678), Vector2(0.70710678, 0
 ## True while an isometric scene is up (HunterVisual reads it for facing).
 static var active := false
 ## Hunts and free roam use the iso view too (Dennis picked the isometric look, 2026-12-11).
-const FIELD := true
+const FIELD := false
 
 ## Flat point to screen point (relative to the world origin).
 static func to_screen(p: Vector2) -> Vector2:

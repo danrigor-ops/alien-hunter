@@ -5,7 +5,7 @@ extends Node2D
 
 const ZOOM := 2.0
 ## Isometric view prototype (Dennis picked the isometric look, 2026-12-11). Flat view if false.
-const ISO := true
+const ISO := false
 const ISO_ZOOM := 1.6
 ## Which panel, and which tab of it, each station opens.
 const FACILITIES := {"board": ["board", ""], "gate": ["board", ""], "forge": ["forge", "craft"], "clinic": ["forge", "augment"],
