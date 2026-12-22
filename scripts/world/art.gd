@@ -17,6 +17,13 @@ static func tex(key: String) -> Texture2D:
 	_cache[key] = t
 	return t
 
+## Hunter face for the HUD vitals panel (48x45, cut from Dennis's story portrait), or null.
+static var _hud_face: Texture2D
+static func hunter_hud_portrait() -> Texture2D:
+	if _hud_face == null and ResourceLoader.exists("res://art/portraits/hunter-hud.png"):
+		_hud_face = load("res://art/portraits/hunter-hud.png")
+	return _hud_face
+
 static func has(key: String) -> bool:
 	return tex(key) != null
 
