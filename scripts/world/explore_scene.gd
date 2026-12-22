@@ -95,13 +95,13 @@ func _build_ui() -> void:
 	prompt_l.size = Vector2(UI.W, 20)
 	prompt_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(UI.place(prompt_l, 0, UI.H - 56))
-	banner_t = UI.label("", 22, Pal.CYAN, true, 6)
+	banner_t = UI.label("", 16, Pal.CYAN, true, 5)
 	banner_t.size.x = UI.W
 	banner_t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(UI.place(banner_t, 0, 352))
-	banner_s = UI.para("", 640, 26)
+	root.add_child(UI.place(banner_t, 0, Hud.BANNER_Y))
+	banner_s = UI.para("", 520, 22)
 	banner_s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(UI.place(banner_s, 160, 392))
+	root.add_child(UI.place(banner_s, 220, Hud.BANNER_Y + 24))
 	mapc = Control.new()
 	mapc.size = root.size
 	mapc.mouse_filter = Control.MOUSE_FILTER_IGNORE

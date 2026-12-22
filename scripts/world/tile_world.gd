@@ -97,6 +97,7 @@ func build(m: Dictionary) -> void:
 	layer.tile_set = tileset()
 	layer.z_index = -10
 	layer.modulate = Mood.NIGHT
+	layer.material = Mood.ground_material()
 	add_child(layer)
 	ground_fx = Node2D.new()
 	ground_fx.name = "GroundFx"
@@ -138,7 +139,29 @@ func _fill(m: Dictionary) -> void:
 	for p in m.get("props", []):
 		_add_prop(p)
 	_build_nav()
+	_neon_wall_reflections(m)
 	_map_nodes.append_array(Mood.puddles(self, ground_fx, _glows))
+
+## Neon wall faces reflect in the wet floor in front of them (every other cell, so big maps stay light).
+func _neon_wall_reflections(m: Dictionary) -> void:
+	var neon := int(Content.maps["T"]["WALL_FACE_NEON"])
+	var cols := [Color("#ff4fd8"), Color("#ffb347"), Color("#4fe3ff")]
+	for y in h - 1:
+		for x in w:
+			if int(m["tiles"][y][x]) != neon or solid.has(Vector2i(x, y + 1)) or (x + y) % 2 == 1:
+				continue
+			var p := Vector2(x * TILE + TILE / 2.0, (y + 1) * TILE + 1)
+			_add_reflection(p, cols[(x * 7 + y) % cols.size()], 26.0, 6.0)
+
+func _add_reflection(p: Vector2, col: Color, length: float, width: float) -> void:
+	var r := Mood.Reflection.new()
+	r.position = p
+	r.tint = col
+	r.length = length
+	r.width = width
+	r.phase = fmod(p.x * 0.37 + p.y * 0.11, TAU)
+	ground_fx.add_child(r)
+	_map_nodes.append(r)
 
 ## Dual-grid render: the rendered tile at (x, y) sits between logical cells (x-1..x, y-1..y), so the
 ## skin layer is shifted half a tile up-left and is one tile wider and taller than the map. Cells whose
@@ -155,6 +178,7 @@ func _apply_skin(m: Dictionary) -> void:
 		skin_layer.z_index = -9
 		skin_layer.position = Vector2(-TILE / 2.0, -TILE / 2.0)
 		skin_layer.modulate = Mood.NIGHT.lightened(0.12)
+		skin_layer.material = Mood.ground_material()
 		add_child(skin_layer)
 		move_child(skin_layer, layer.get_index() + 1)
 	skin_layer.tile_set = ts
@@ -390,6 +414,8 @@ func _add_prop(p: Dictionary) -> void:
 		lt.position = Vector2(0, -4)
 		node.add_child(lt)
 		_glows.append([node.position, Color(p["glow"])])
+		if not p.get("ground", false):
+			_add_reflection(node.position + Vector2(0, 2), Color(p["glow"]), clampf(th * 0.8, 24.0, 90.0), clampf(th * 0.12, 5.0, 14.0))
 	if p.has("label"):
 		var l := UI.label(p["label"], 8, Color(p.get("glow", "#ffffff")), true)
 		l.position = Vector2(-60, -(t.get_height() if t else 16) * 0.5 - 6)

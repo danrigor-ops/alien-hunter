@@ -326,7 +326,7 @@ func face_to(dx: float) -> void:
 		rig.scale.x = facing * absf(rig.scale.x)
 
 func _break_part(id: String) -> void:
-	Sfx.play("break")
+	Sfx.play("partBreak")
 	Shake.add(3.4, 0.22)
 	for m in AlienState.part_def(def, id).get("onBreakDisableMoves", []):
 		disabled_moves[m] = true

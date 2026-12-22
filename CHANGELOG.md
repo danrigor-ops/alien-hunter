@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.70.0 (2026-12-22) - Wet streets, pop-ups at the edges, real sound effects
+- World look: floors are calmer (the placeholder floor lost its tile seams; puddle tiles are soft wet patches instead of stamped ovals), and a wet-street shader (shaders/wet_ground.gdshader) adds large darker, glossier wet patches with a slow sheen that break up the tile repeat (sheen off with Fewer Flashes). Glowing props and neon wall faces reflect in the wet ground as shimmering streaks (Mood.Reflection). The hub gets four plaza lamps, two more neon signs, a vending machine and two planters. tools/calm_tiles.py redraws the floor tiles.
+- Pop-ups: event banners (TARGET SIGHTED, ENRAGED, FREE ROAM...) are smaller and sit under the target bar instead of over the fight; tips moved to a compact box at the bottom left; achievement and item toasts slide in at the bottom right instead of covering the objective and the Forge text.
+- Sound: the synthesized beeps are replaced by 45 real samples (audio/sfx/, built by tools/build_sfx.py): swooshes, punch and armour-plate impacts, a bone-and-metal crunch for part breaks (new partBreak sound), creature roars, energy pulses, sci-fi UI clicks, an anvil for crafting and electronic win/lose stingers. Sounds with several files pick a different one each time, and combat sounds vary their pitch slightly. Sources: Oculus Audio Pack 01 (CC BY 4.0, credited), Kenney Impact Sounds (CC0), Wyzowl SFX Kit (CC0). The studio sting stays synthesized.
+
 ## 0.69.0 (2026-12-18) - Back to top-down 3/4 and the placeholder hunter
 - Iso.FIELD and HubScene.ISO off: hub, hunts and free roam are top-down 3/4 again; hub layout restored from v0.60 (SpriteCook street tiles + props).
 - Code-drawn hunter art (art/hunter/base, gear looks, grips, layers) removed; the original placeholder hunter is back. Drawing tools stay in tools/; iso code and iso art stay in the repo, unused.

@@ -16,7 +16,7 @@ const LINES := [
 	["Interface art", "Dennis Yong, made with SpriteCook"],
 	["World art", "Dennis Yong, made with SpriteCook"],
 	["In-game art", "Code-drawn placeholders, to be replaced"],
-	["Sound effects", "Synthesized placeholder effects"],
+	["Sound effects", "\"Oculus Audio Pack 01\" by Oculus VR, LLC (CC BY 4.0); Kenney Impact Sounds (CC0); Wyzowl SFX Kit (CC0). Studio sting synthesized"],
 	["Music", "Original soundtrack composed in code (tools/compose.py) by Claude (Anthropic) for Dennis Yong"],
 	["Engine", "Godot Engine %s (MIT license)"],
 	["Fonts", "Press Start 2P by CodeMan38 and VT323 by Peter Hull, SIL Open Font License 1.1"],
