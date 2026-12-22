@@ -1,0 +1,82 @@
+{
+ "frame": [
+  64,
+  80
+ ],
+ "foot": 74,
+ "poses": [
+  "idle0",
+  "idle1",
+  "walk0",
+  "walk1",
+  "walk2",
+  "walk3",
+  "atk0",
+  "atk1",
+  "dodge",
+  "down"
+ ],
+ "dirs": [
+  "down",
+  "up",
+  "side"
+ ],
+ "weapons": {
+  "salvage": "mono_blade",
+  "talon": "mono_blade",
+  "phase": "mono_blade",
+  "razors": "twin_razors",
+  "hammer": "impact_hammer",
+  "guild_hammer": "impact_hammer",
+  "lance": "mag_lance",
+  "guild_lance": "mag_lance",
+  "greatsword": "great_sword",
+  "guild_greatsword": "great_sword",
+  "rifle": "rail_rifle",
+  "wraith_rifle": "rail_rifle",
+  "cinder_rifle": "rail_rifle",
+  "caster": "bio_caster",
+  "guild_caster": "bio_caster",
+  "mire_caster": "bio_caster",
+  "brood_caster": "bio_caster",
+  "siegebreaker": "impact_hammer",
+  "gutcrusher": "impact_hammer",
+  "rift_razors": "twin_razors",
+  "storm": "mono_blade",
+  "lodestone_lance": "mag_lance",
+  "nullweave_caster": "bio_caster",
+  "railreaper_cannon": "rail_rifle",
+  "swarm_razors": "twin_razors",
+  "gravity_lance": "mag_lance",
+  "sovereign_wyrmblade": "mono_blade",
+  "mindlance_rifle": "rail_rifle",
+  "colossus_breaker": "impact_hammer",
+  "primordial_talons": "twin_razors",
+  "alpha_lodestar_lance": "mag_lance",
+  "mutant_bloom_caster": "bio_caster"
+ },
+ "heads": [
+  "cyan",
+  "prism",
+  "rift",
+  "spore",
+  "stalker"
+ ],
+ "uppers": [
+  "jacket",
+  "chitin",
+  "glass",
+  "iron",
+  "maw",
+  "riftfang",
+  "shrike",
+  "ash"
+ ],
+ "legs": [
+  "guild",
+  "glass",
+  "hex",
+  "mire",
+  "rift"
+ ]
+}
