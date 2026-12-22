@@ -202,12 +202,16 @@ func _draw_hud() -> void:
 		ci.draw_rect(Rect2(15, 11, 284, 74), Color(Pal.CYAN, 0.55), false, 2)
 	for c in [Vector2(14, 10), Vector2(290, 10), Vector2(14, 92), Vector2(290, 92)]:
 		ci.draw_rect(Rect2(c, Vector2(10, 10)), Color(Pal.CYAN, 0.0))
-	if _portrait == null:
+	var face := Art.hunter_hud_portrait()
+	if face != null:
+		ci.draw_texture_rect(face, Rect2(20, 19, 48, 45), false)
+	elif _portrait == null:
 		_portrait = AtlasTexture.new()
 		var knight := Art.hunter_chibi_sheet(st["looks"], str(st["weaponClass"]))
 		_portrait.atlas = knight if knight != null else Art.tex(Art.hunter_sheet_key(st["looks"]))
 		_portrait.region = Rect2(14, 23, 36, 34) if knight != null else Rect2(0, 0, 32, 30)
-	ci.draw_texture_rect(_portrait, Rect2(20, 19, 48, 45), false)
+	if face == null:
+		ci.draw_texture_rect(_portrait, Rect2(20, 19, 48, 45), false)
 	var hpf := float(h.hp) / float(st["maxHp"])
 	Bars.draw_bar(ci, 104, 20, 128, 10, hpf, Pal.RED if hpf <= 0.3 else Color("#ff3b5c"), Color("#1a1830"), ghost_hp)
 	Bars.draw_bar(ci, 104, 42, 128, 10, h.stamina / h.max_stamina, Color("#2a8cff") if h.stamina >= h.dodge_cost else Pal.AMBER_DIM)

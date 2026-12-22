@@ -1,7 +1,7 @@
 class_name DialoguePanel
 extends Overlay
 ## Story conversations (port of scenes/DialogueScene.ts): plays a queue of cutscenes with typed
-## lines and a code-drawn portrait. Any line can be skipped; SKIP jumps past the rest, but a choice
+## lines and the speaker's portrait (art/portraits/<id>.png, code-drawn stand-in if missing). Any line can be skipped; SKIP jumps past the rest, but a choice
 ## always waits for an answer. Side quest offers end in ACCEPT / NOT NOW.
 
 const CHAR_MS := 22.0
@@ -16,6 +16,7 @@ var shown := 0
 var type_ms := 0.0
 var in_choice := false
 var portrait: Control
+var placeholder_l: Label
 var who := "hunter"
 var name_l: Label
 var title_l: Label
@@ -36,9 +37,11 @@ func _ready() -> void:
 	portrait = Control.new()
 	portrait.position = Vector2(16, 14)
 	portrait.size = Vector2(120, 132)
+	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	portrait.draw.connect(_draw_portrait)
 	p.add_child(portrait)
-	p.add_child(UI.place(UI.label("PLACEHOLDER", 14, Pal.MUTED), 42, 146))
+	placeholder_l = UI.label("PLACEHOLDER", 14, Pal.MUTED)
+	p.add_child(UI.place(placeholder_l, 42, 146))
 	name_l = UI.label("", 11, Pal.AMBER, true)
 	p.add_child(UI.place(name_l, 164, 16))
 	title_l = UI.label("", 18, Pal.MUTED)
@@ -116,13 +119,28 @@ func _speaker(w: String) -> void:
 		title_l.text = "%s // %s" % [npc["title"], fac["name"]]
 	portrait.queue_redraw()
 
-## Code-drawn stand-in: shoulders, head and hair blocks in the cast member's colours.
+## Portrait art for a speaker id ("hunter" is the player), drawn at 2x into the 120x132 frame.
+## Cached: a texture loaded inside _draw and dropped is freed before it renders (white square).
+static var _portraits := {}
+static func portrait_tex(id: String) -> Texture2D:
+	if not _portraits.has(id):
+		var p := "res://art/portraits/%s.png" % id
+		_portraits[id] = load(p) if ResourceLoader.exists(p) else null
+	return _portraits[id]
+
+## The speaker's portrait on a tint of their faction colour; code-drawn stand-in when there is no art.
 func _draw_portrait() -> void:
 	var npc: Dictionary = Content.story["NPCS"].get(who, {})
 	var accent: Color = Color(Content.story["FACTIONS"][npc["faction"]]["color"]) if not npc.is_empty() else Pal.CYAN
 	var w := 120.0
 	var h := 132.0
 	portrait.draw_rect(Rect2(0, 0, w, h), Color(accent, 0.16))
+	var art := portrait_tex(who if not npc.is_empty() else "hunter")
+	placeholder_l.visible = art == null
+	if art != null:
+		portrait.draw_texture_rect(art, Rect2(0, 0, w, h), false)
+		portrait.draw_rect(Rect2(0, 0, w, h), Color(accent, 0.8), false, 2)
+		return
 	portrait.draw_rect(Rect2(0, 0, w, h), Color(accent, 0.8), false, 2)
 	var tone := Color(npc.get("tone", "#2a2c4a"))
 	var hair := Color(npc.get("hair", "#1a1c34"))

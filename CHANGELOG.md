@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.75.0 (2026-12-22) - Story portraits
+- Dennis's ChatGPT portraits for the story cast (Mara Voss, Jax Mercer, Dr Sera Kade, Nyx Calder, Lucien Vale, Marshal Rhea Strake, the Listener) and the hunter replace the code-drawn stand-ins in the dialogue box. The PLACEHOLDER tag shows only for a speaker without art.
+- art/portraits/<id>.png are 240x264, cut from his 1254px masters with the same framing as his 120x132 versions, and drawn at half size with linear filtering so they stay sharp in big windows.
+- The HUD vitals panel shows the hunter's helmet portrait (art/portraits/hunter-hud.png, 48x45).
 ## 0.74.0 (2026-12-22) - Original hunter back
 - Dennis asked for the original hunter sprites again: the knight art (art/hunter/chibi/) is removed, so the hunter, HUD portrait and hub cast use the original code-drawn placeholder sheets, with the floating weapon sprite. The bigger size, outline and fight zoom from 0.71 stay.
 - The code keeps its fallback: Art.hunter_chibi_sheet returns null without the art, and tools/draw_hunter_chibi.py stays in tools/, unused.
