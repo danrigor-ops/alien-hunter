@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.72.0 (2026-12-22) - Unlock hints, next goal, first-hour polish
+- Contract board: open contracts are listed first, then locked ones, then finished story missions. A locked contract shows TO UNLOCK with exactly what is missing (clear a contract, finish a story chapter or step, Hunter Rank, species research level), in place of the drop odds (Hunt.lock_reasons / Hunt.flag_text).
+- Next goal: the story's next step is always on screen in the hub (a panel under the credits) and on the board under Hunter Rank (when no promotion is waiting).
+- Results: reward rows worth only items no longer show "+0 cr".
+- Board detail: more room under the bonuses line so the next heading doesn't touch it. Dev tour: also screenshots a locked contract (04b-board-locked).
+
+## 0.71.0 (2026-12-22) - Easier-to-read fights
+- Aliens stand out: every rig piece gets a glowing rim and glowing seams in the species' own colour (shaders/alien_glow.gdshader; aliens.json "glow" per species, variants use their aura). It pulses slowly, and faster and brighter when the alien is enraged; off while cloaked.
+- Clear part hits: the part you strike lights up (a bright ring and glow), and glowing cracks spread across it as its durability drops (scripts/fx/part_mark.gd, on each part's hurtbox, so it works for all 18 species). Cracks vanish when the part breaks.
+- Bigger hunter: the placeholder hunter (and the hub cast) is drawn 1.3x larger with a light outline (shaders/outline.gdshader). Visual only: collision, reach and hit spots are unchanged.
+- Fight zoom: the camera eases in 15% while a revealed target is close and back out when the fight moves away (off with Reduce Motion). The apex phase push now stacks on top of it.
+
+## 0.70.0 (2026-12-22) - Wet streets, pop-ups at the edges, real sound effects
+- World look: floors are calmer (the placeholder floor lost its tile seams; puddle tiles are soft wet patches instead of stamped ovals), and a wet-street shader (shaders/wet_ground.gdshader) adds large darker, glossier wet patches with a slow sheen that break up the tile repeat (sheen off with Fewer Flashes). Glowing props and neon wall faces reflect in the wet ground as shimmering streaks (Mood.Reflection). The hub gets four plaza lamps, two more neon signs, a vending machine and two planters. tools/calm_tiles.py redraws the floor tiles.
+- Pop-ups: event banners (TARGET SIGHTED, ENRAGED, FREE ROAM...) are smaller and sit under the target bar instead of over the fight; tips moved to a compact box at the bottom left; achievement and item toasts slide in at the bottom right instead of covering the objective and the Forge text.
+- Sound: the synthesized beeps are replaced by 45 real samples (audio/sfx/, built by tools/build_sfx.py): swooshes, punch and armour-plate impacts, a bone-and-metal crunch for part breaks (new partBreak sound), creature roars, energy pulses, sci-fi UI clicks, an anvil for crafting and electronic win/lose stingers. Sounds with several files pick a different one each time, and combat sounds vary their pitch slightly. Sources: Oculus Audio Pack 01 (CC BY 4.0, credited), Kenney Impact Sounds (CC0), Wyzowl SFX Kit (CC0). The studio sting stays synthesized.
+
 ## 0.69.0 (2026-12-18) - Back to top-down 3/4 and the placeholder hunter
 - Iso.FIELD and HubScene.ISO off: hub, hunts and free roam are top-down 3/4 again; hub layout restored from v0.60 (SpriteCook street tiles + props).
 - Code-drawn hunter art (art/hunter/base, gear looks, grips, layers) removed; the original placeholder hunter is back. Drawing tools stay in tools/; iso code and iso art stay in the repo, unused.

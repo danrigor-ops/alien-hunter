@@ -31,3 +31,12 @@ The full license texts ship with the game: `fonts/OFL-PressStart2P.txt` and `fon
 
 ## Studio brand assets
 The Cybernetic Gorilla logo, emblem and splash animation belong to the studio (TCG Brand Kit v1).
+
+## Sound effects (v0.70)
+The files in `audio/sfx/` are mixed and edited (trimmed, layered, pitch-shifted, level-matched) by
+`tools/build_sfx.py` from:
+- "Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/),
+  licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Taken from
+  https://github.com/facebookincubator/Meta-open-sound. Modified: trimmed, layered, pitch-shifted, re-levelled.
+- Kenney Impact Sounds by Kenney (www.kenney.nl), CC0 1.0, via https://github.com/Boyquotes/kenney-impact-sounds-for-godot.
+- Wyzowl SFX Kit, CC0 1.0, https://github.com/wyzowl/sfx-kit.

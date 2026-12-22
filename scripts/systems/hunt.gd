@@ -24,6 +24,53 @@ static func is_contract_unlocked(save: Dictionary, c: Dictionary) -> bool:
 			return false
 	return gate_met(save, c)
 
+## What still stands between the player and a locked contract, in plain words (v0.71.1), for the
+## board. Empty when the contract is open (or a finished story mission).
+static func lock_reasons(save: Dictionary, c: Dictionary) -> Array:
+	if storymission_done(save, c) or is_contract_unlocked(save, c):
+		return []
+	var out := []
+	for f in c.get("unlockConditions", []):
+		if not save["flags"].has(f):
+			out.append(flag_text(str(f)))
+	if c.has("gate"):
+		var alien: Dictionary = Content.aliens[c["targetAlienId"]]
+		var hr := int(save["progression"]["hunterRank"])
+		if hr < int(c["gate"]["hr"]):
+			out.append("Reach Hunter Rank %d (you are HR %d)" % [int(c["gate"]["hr"]), hr])
+		var rl: int = Research.research_of(save, Content.species_key(alien))["rl"]
+		if rl < int(c["gate"]["rl"]):
+			out.append("%s research level %d (you have %d): hunt or capture more of them" % [Content.aliens[Content.species_key(alien)]["species"], int(c["gate"]["rl"]), rl])
+	if out.is_empty():
+		out.append("Opened by the Guild later")
+	return out
+
+## A progress flag as a goal the player can act on.
+static func flag_text(f: String) -> String:
+	if f == "tutorial.hexstalker.completed":
+		return "Clear the training hunt HX-017"
+	if f.begins_with("cleared:"):
+		var id := f.substr(8)
+		var cc: Dictionary = Content.contracts_by_id.get(id, {})
+		return "Clear %s (%s)" % [id, Content.aliens[cc["targetAlienId"]]["species"]] if not cc.is_empty() else "Clear %s" % id
+	var m := RegEx.create_from_string("^story\\.chapter_(\\d+)\\.completed$").search(f)
+	if m:
+		for ch in Story.chapters():
+			if int(ch["n"]) == int(m.get_string(1)):
+				return "Finish story Chapter %s: %s" % [m.get_string(1), ch["title"]]
+		return "Finish story Chapter %s" % m.get_string(1)
+	m = RegEx.create_from_string("^story\\.ch(\\d+)\\.finale_open$").search(f)
+	if m:
+		return "Reach the Chapter %s finale in the story" % m.get_string(1)
+	# A flag granted by a story step: that step's objective.
+	for ch in Story.chapters():
+		for st in ch["steps"]:
+			if st.get("grants", []).has(f):
+				return "Story, Chapter %d: %s" % [int(ch["n"]), st["objective"]]
+	if f == "region.ghost_rail.full_access":
+		return "Full Ghost Rail access, from the story (Chapter 4)"
+	return f
+
 ## Returns {save, hunt}. The save's hunt counter goes up by one.
 static func start(save: Dictionary, contract_id: String, nonce: String, mods: Array = []) -> Dictionary:
 	var c: Dictionary = Content.contracts_by_id[contract_id]

@@ -1,12 +1,19 @@
 extends Node
-## Synthesized placeholder sound effects, same recipes as the Phaser build's WebAudio synth.
-## Each sound is rendered once into an AudioStreamWAV. Swap any name for a real sample by
-## dropping res://audio/<name>.wav (or .ogg) into the project.
+## Sound effects. Since v0.70 most sounds are real samples in res://audio/sfx/<name>_<n>.ogg
+## (built by tools/build_sfx.py); a sound with several files plays a different one each time, and
+## combat sounds get a small random pitch shift so repeats don't sound copied. Any sound without a
+## file falls back to the synthesized recipe below (the Phaser build's WebAudio synth), rendered
+## once into an AudioStreamWAV. res://audio/<name>.wav (or .ogg) still overrides a single sound.
+
+## Sounds that vary their pitch slightly on every play.
+const JITTER := {"slash": true, "dodge": true, "hit": true, "hitPart": true, "hurt": true, "break": true,
+	"partBreak": true, "roar": true, "pulse": true}
 
 const RATE := 22050
 var _streams := {}
 var _players: Array[AudioStreamPlayer] = []
 var _next := 0
+var _last := {}
 var volume := 0.7
 
 func _ready() -> void:
@@ -20,17 +27,34 @@ func _ready() -> void:
 func play(name: String) -> void:
 	if volume <= 0:
 		return
-	var s: AudioStream = _streams.get(name)
-	if s == null:
-		s = _load_or_render(name)
-		_streams[name] = s
-	if s == null:
+	if not _streams.has(name):
+		_streams[name] = _variants(name)
+	var list: Array = _streams[name]
+	if list.is_empty():
 		return
+	var i := randi() % list.size()
+	if list.size() > 1 and i == int(_last.get(name, -1)):
+		i = (i + 1) % list.size()
+	_last[name] = i
 	var p := _players[_next]
 	_next = (_next + 1) % _players.size()
-	p.stream = s
+	p.stream = list[i]
+	p.pitch_scale = randf_range(0.94, 1.06) if JITTER.has(name) else 1.0
 	p.volume_db = linear_to_db(volume * 0.8)
 	p.play()
+
+## Every sample file for a sound (audio/sfx/<name>_1.ogg, _2, ...), else the single override or synth.
+func _variants(name: String) -> Array:
+	var out := []
+	var n := 1
+	while ResourceLoader.exists("res://audio/sfx/%s_%d.ogg" % [name, n]):
+		out.append(load("res://audio/sfx/%s_%d.ogg" % [name, n]))
+		n += 1
+	if out.is_empty():
+		var s := _load_or_render(name)
+		if s != null:
+			out.append(s)
+	return out
 
 func _load_or_render(name: String) -> AudioStream:
 	for ext in ["wav", "ogg"]:
@@ -49,7 +73,7 @@ func _load_or_render(name: String) -> AudioStream:
 		"hitPart":
 			_noise(buf, 0.1, 0.5, 1800, 2)
 			_tone(buf, "triangle", 660, 330, 0.1, 0.3)
-		"break":
+		"break", "partBreak":
 			_noise(buf, 0.4, 0.7, 600, 0.6)
 			_tone(buf, "sawtooth", 300, 60, 0.4, 0.35)
 			_tone(buf, "square", 990, 1480, 0.15, 0.2, 0.05)

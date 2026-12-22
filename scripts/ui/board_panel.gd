@@ -16,7 +16,17 @@ func _ready() -> void:
 	var left := UI.panel(18, 16, 300, 508, Pal.AMBER)
 	add_child(left)
 	left.add_child(UI.place(UI.label("CONTRACTS", 14, Pal.AMBER, true), 16, 14))
-	contracts = Content.contracts.duplicate()
+	# Open contracts first, then locked ones, then finished story missions (v0.71.1), so the first
+	# screen shows what you can play instead of a wall of LOCKED rows.
+	var order := func(c: Dictionary) -> int:
+		if Hunt.storymission_done(Game.save, c):
+			return 2
+		return 0 if _playable(c) else 1
+	contracts = []
+	for k in 3:
+		for c in Content.contracts:
+			if order.call(c) == k:
+				contracts.append(c)
 	var rows := []
 	for c in contracts:
 		rows.append({"text": "%s  %s" % [c["id"], _status(c)], "color": _status_color(c)})
@@ -28,13 +38,17 @@ func _ready() -> void:
 	var modb := UI.button("MODIFIERS", func(): _show_mods(contracts[maxi(0, selected)]), 130, 30, 9, Pal.MAGENTA)
 	left.add_child(UI.place(modb, 154, 314))
 	var rank: Dictionary = Game.save["progression"]
-	left.add_child(UI.place(UI.label("HUNTER RANK %d" % int(rank["hunterRank"]), 12, Pal.CYAN, true), 16, 360))
+	left.add_child(UI.place(UI.label("HUNTER RANK %d" % int(rank["hunterRank"]), 12, Pal.CYAN, true), 16, 354))
 	var next := Rank.threshold(int(rank["hunterRank"]) + 1)
-	left.add_child(UI.place(UI.label("%d / %d HRXP" % [int(rank["hrXp"]), next], 20, Pal.PAPER), 16, 380))
+	left.add_child(UI.place(UI.label("%d / %d HRXP" % [int(rank["hrXp"]), next], 20, Pal.PAPER), 16, 372))
 	var pend := Rank.pending_promotion(Game.save)
 	if not pend.is_empty() and not pend["assignment"].is_empty() and int(rank["hrXp"]) >= Rank.threshold(int(rank["hunterRank"]) + 1):
 		var t := UI.para("PROMOTION: %s. %s" % [pend["assignment"]["title"], pend["assignment"]["text"]], 270, 18, Pal.AMBER)
 		left.add_child(UI.place(t, 16, 404))
+	else:
+		# The story's next step, so the board always says what to do next (v0.71.1).
+		left.add_child(UI.place(UI.label("NEXT GOAL", 9, Pal.LIME, true), 16, 400))
+		left.add_child(UI.place(UI.para(Story.objective_line(Game.save), 270, 17, Pal.PAPER), 16, 412))
 	left.add_child(UI.place(UI.button("BACK", close, 268, 32), 16, 462))
 	detail = UI.panel(334, 16, 608, 508, Pal.CYAN)
 	add_child(detail)
@@ -103,11 +117,17 @@ func _select(i: int) -> void:
 		bonuses.append(bn["label"])
 	var bl := UI.para(" // ".join(bonuses), 570, 20)
 	detail.add_child(UI.place(bl, 18, y))
-	y += 46
-	detail.add_child(UI.place(UI.label("HUNTER NOTEBOOK // DROP ODDS", 10, Pal.LIME, true), 18, y))
-	y += 16
-	var odds := UI.para(_odds(c) if clears > 0 else "Clear this contract once to record drop odds in your notebook.", 570, 18, Pal.MUTED if clears == 0 else Pal.PAPER)
-	detail.add_child(UI.place(odds, 18, y))
+	y += 54
+	var why := Hunt.lock_reasons(Game.save, c) if _ported(c) else []
+	if not why.is_empty():
+		detail.add_child(UI.place(UI.label("TO UNLOCK", 10, Pal.AMBER, true), 18, y))
+		y += 16
+		detail.add_child(UI.place(UI.para("\n".join(why.map(func(w): return "> " + w)), 570, 18, Pal.AMBER), 18, y))
+	else:
+		detail.add_child(UI.place(UI.label("HUNTER NOTEBOOK // DROP ODDS", 10, Pal.LIME, true), 18, y))
+		y += 16
+		var odds := UI.para(_odds(c) if clears > 0 else "Clear this contract once to record drop odds in your notebook.", 570, 18, Pal.MUTED if clears == 0 else Pal.PAPER)
+		detail.add_child(UI.place(odds, 18, y))
 	# Loadout
 	var st := Game.stats()
 	var names := []

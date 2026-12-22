@@ -159,6 +159,9 @@ func on_hub_ready(h: HubScene) -> void:
 	await wait(0.6)
 	await shot("04-board")
 	var bp: BoardPanel = h.panel
+	bp._select(1)
+	await wait(0.4)
+	await shot("04b-board-locked")
 	if BoardPanel.chosen_mods.has(""):
 		BoardPanel.chosen_mods[contract_id] = Array(BoardPanel.chosen_mods[""])
 	bp._deploy(Content.contracts_by_id[contract_id])

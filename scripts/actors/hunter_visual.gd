@@ -12,6 +12,11 @@ const BASE_FRAMES := "res://art/hunter/base/hunter_frames.tres"
 const LEGACY_FRAMES := "res://art/hunter/hunter_frames.tres"
 const LAYERS_CFG := "res://art/hunter/layers.json"
 const BAND_SHADER := preload("res://shaders/band_clip.gdshader")
+## v0.71: the placeholder hunter is drawn larger with a light outline so it reads next to huge aliens.
+## Visual only: collision, reach and hit spots are unchanged.
+const PLACEHOLDER_SCALE := 1.3
+const OUTLINE_SHADER := preload("res://shaders/outline.gdshader")
+static var _outline_mat: ShaderMaterial
 ## Layer order bottom to top, and the armor slot each one shows.
 const LAYER_SLOTS := ["legs", "body", "head"]
 const POSES := ["idle0", "idle1", "walk0", "walk1", "walk2", "walk3", "atk0", "atk1", "dodge", "down"]
@@ -110,6 +115,9 @@ func set_looks(l: Dictionary, cls: String, gear := {}) -> void:
 			m.set_shader_parameter("y_max", 10000.0 if i == 0 else (cuts[0] if i == 1 else cuts[1]))
 			lay.material = m
 	else:
+		if _outline_mat == null:
+			_outline_mat = ShaderMaterial.new()
+			_outline_mat.shader = OUTLINE_SHADER
 		for lay in layers:
 			lay.visible = lay == body
 			lay.material = null
@@ -117,6 +125,8 @@ func set_looks(l: Dictionary, cls: String, gear := {}) -> void:
 			lay.centered = false
 		body.sprite_frames = placeholder_frames(Art.hunter_sheet_key(l))
 		body.offset = Vector2(-16, -46)
+		body.material = _outline_mat
+	scale = Vector2.ONE * (1.0 if final_art else PLACEHOLDER_SCALE)
 	var wt := Art.tex("wpn-%s" % l.get("weapon", "salvage"))
 	for s in [weapon, offhand]:
 		s.texture = wt

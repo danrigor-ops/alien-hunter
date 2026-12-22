@@ -6,6 +6,17 @@ class_name Mood
 
 const NIGHT := Color(0.58, 0.6, 0.78)
 static var _light_tex: Texture2D
+static var _ground_mat: ShaderMaterial
+
+## Wet street material for the floor layers (v0.70): soft wet patches break the tile repeat.
+static func ground_material() -> ShaderMaterial:
+	if _ground_mat == null:
+		_ground_mat = ShaderMaterial.new()
+		_ground_mat.shader = load("res://shaders/wet_ground.gdshader")
+	var g = Engine.get_main_loop().root.get_node_or_null(^"/root/Game")
+	var calm: bool = g != null and bool(g.options.get("reduceFlash", false))
+	_ground_mat.set_shader_parameter("sheen", 0.0 if calm else 1.0)
+	return _ground_mat
 static var _vignette: Texture2D
 
 static func light_tex() -> Texture2D:
@@ -117,3 +128,32 @@ class Puddle extends Node2D:
 		if fmod(t * 0.7, 3.0) < 0.6:
 			var r := fmod(t * 0.7, 3.0) / 0.6
 			draw_arc(Vector2.ZERO, r * size.y * 1.4, 0, TAU, 14, Color(0.7, 0.8, 1, 0.35 * (1 - r)), 1.0)
+
+
+## Neon reflected in the wet ground below a light (v0.70): a column of broken horizontal streaks
+## that fades with distance and shimmers. Drawn on the ground layer, under characters.
+class Reflection extends Node2D:
+	var tint := Color.WHITE
+	var length := 40.0
+	var width := 10.0
+	var phase := 0.0
+
+	func _ready() -> void:
+		set_process(not bool(Game.options.get("reduceFlash", false)))
+
+	func _process(_dt: float) -> void:
+		queue_redraw()
+
+	func _draw() -> void:
+		var t := Time.get_ticks_msec() / 1000.0 + phase
+		var rows := int(length / 2.0)
+		for i in rows:
+			var k := float(i) / float(rows)
+			var y := i * 2.0
+			var a := pow(1.0 - k, 1.6) * 0.24
+			var wob := sin(t * 2.1 + i * 0.6) * 1.4 * (0.3 + k)
+			var hw := width * (0.55 + 0.45 * (1.0 - k)) * (0.8 + 0.2 * sin(t * 1.3 + i * 1.1))
+			draw_rect(Rect2(-hw + wob, y, hw * 2.0, 2.0), Color(tint, a))
+			# A brighter glint line now and then, drifting down the column.
+			if fmod(i * 0.37 + t * 0.8, 1.0) < 0.12:
+				draw_line(Vector2(-hw * 0.6 + wob, y), Vector2(hw * 0.6 + wob, y), Color(tint, a * 1.8), 1.0)

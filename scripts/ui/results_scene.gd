@@ -71,7 +71,8 @@ func _ready() -> void:
 		y += 26
 	for o in result["opportunities"]:
 		p.add_child(UI.place(UI.label(o["label"], 20), 20, y))
-		p.add_child(UI.place(UI.label("+%d cr" % int(o["credits"]), 20, Pal.AMBER), 300, y))
+		if int(o["credits"]) > 0:  # a row worth only items shows no "+0 cr" (v0.71.1)
+			p.add_child(UI.place(UI.label("+%d cr" % int(o["credits"]), 20, Pal.AMBER), 300, y))
 		var x := 400.0
 		for id in o["items"]:
 			var ic := Art.icon_rect(id, 20)

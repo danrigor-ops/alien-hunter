@@ -3,6 +3,9 @@ extends CanvasLayer
 ## Hunt HUD (port of scenes/HudScene.ts). Top-left: vitals and supplies. Top-centre: target and
 ## part states. Top-right: minimap, objective and timer. Banners announce events; tips teach.
 
+## Top of the event banner (under the target bar) and the tip box (bottom left, above the skill line).
+const BANNER_Y := 88.0
+const TIP_RECT := Rect2(10, UI.H - 128, 360, 92)
 const COND_COLOR := {"INTACT": Pal.PAPER, "DAMAGED": Pal.AMBER, "CRITICAL": Pal.RED, "BROKEN": Pal.LIME}
 
 var scene  # HuntScene
@@ -81,21 +84,24 @@ func _ready() -> void:
 	prompt_label = _l(UI.label("", 12, Color.WHITE, true, 4), 0, UI.H - 96)
 	prompt_label.size.x = UI.W
 	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	banner_title = _l(UI.label("", 22, Pal.CYAN, true, 6), 0, 352)
+	# Banners sit in the band under the target bar and tips at the bottom left (v0.70), so neither
+	# covers the fight in the middle of the screen.
+	banner_title = _l(UI.label("", 16, Pal.CYAN, true, 5), 0, BANNER_Y)
 	banner_title.size.x = UI.W
 	banner_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	banner_sub = _l(UI.para("", 640, 26), 160, 392)
+	banner_sub = _l(UI.para("", 520, 22), 220, BANNER_Y + 24)
 	banner_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner_sub.add_theme_constant_override(&"outline_size", 5)
 	banner_sub.add_theme_color_override(&"font_outline_color", Pal.INK)
 	banner_title.modulate.a = 0
 	banner_sub.modulate.a = 0
-	tip_panel = UI.panel(130, 100, 560, 70, Pal.LIME)
+	tip_panel = UI.panel(TIP_RECT.position.x, TIP_RECT.position.y, TIP_RECT.size.x, TIP_RECT.size.y, Pal.LIME)
 	tip_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tip_panel.modulate.a = 0.92
 	root.add_child(tip_panel)
-	tip_panel.add_child(UI.place(UI.label("TIP", 10, Pal.LIME, true), 16, 10))
-	tip_label = UI.para("", 470, 22)
-	tip_panel.add_child(UI.place(tip_label, 70, 6))
+	tip_panel.add_child(UI.place(UI.label("TIP", 8, Pal.LIME, true), 10, 8))
+	tip_label = UI.para("", TIP_RECT.size.x - 20, 18)
+	tip_panel.add_child(UI.place(tip_label, 10, 20))
 	tip_panel.visible = false
 	_build_minimap()
 
@@ -121,7 +127,7 @@ func banner(title: String, sub: String, color: Color) -> void:
 	banner_title.modulate.a = 1
 	banner_sub.modulate.a = 1
 	_banner_tween = create_tween()
-	_banner_tween.tween_interval(2.6)
+	_banner_tween.tween_interval(2.4)
 	_banner_tween.tween_property(banner_title, "modulate:a", 0.0, 0.5)
 	_banner_tween.parallel().tween_property(banner_sub, "modulate:a", 0.0, 0.5)
 

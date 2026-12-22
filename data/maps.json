@@ -1665,6 +1665,95 @@
      "w": 22,
      "h": 8
     }
+   },
+   {
+    "key": "prop-lamp",
+    "x": 256,
+    "y": 170,
+    "glow": "#bfefff",
+    "body": {
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "key": "prop-lamp",
+    "x": 512,
+    "y": 170,
+    "glow": "#bfefff",
+    "body": {
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "key": "prop-lamp",
+    "x": 256,
+    "y": 304,
+    "glow": "#bfefff",
+    "body": {
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "key": "prop-lamp",
+    "x": 512,
+    "y": 304,
+    "glow": "#bfefff",
+    "body": {
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "key": "prop-neon-sign",
+    "x": 200,
+    "y": 200,
+    "glow": "#ff4fd8",
+    "body": {
+     "w": 20,
+     "h": 6
+    }
+   },
+   {
+    "key": "prop-neon-sign",
+    "x": 568,
+    "y": 200,
+    "glow": "#ff4fd8",
+    "body": {
+     "w": 20,
+     "h": 6
+    },
+    "flip": true
+   },
+   {
+    "key": "prop-vending",
+    "x": 560,
+    "y": 170,
+    "glow": "#3ff0ff",
+    "body": {
+     "w": 28,
+     "h": 8
+    }
+   },
+   {
+    "key": "prop-planter",
+    "x": 200,
+    "y": 300,
+    "body": {
+     "w": 22,
+     "h": 8
+    }
+   },
+   {
+    "key": "prop-planter",
+    "x": 568,
+    "y": 300,
+    "body": {
+     "w": 22,
+     "h": 8
+    }
    }
   ],
   "points": {
