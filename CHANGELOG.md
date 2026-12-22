@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.74.0 (2026-12-22) - Hub cast in the knight style
+- The six hub characters are redrawn to match the knight hunter: Dex and Ivo are hunters in gear (stalker helmet with chitin plate, horned rift helmet with shrike mantle), and the story cast show their faces: Mara Voss with a hair bun and a red-and-gold officer coat, Jax Mercer with a grey crop and beard in heavy iron plate, Dr Sera Kade with glasses and a lab coat, Nyx Calder with pink hair, cyan goggles and a dark hoodie.
+- tools/draw_hunter_chibi.py: CAST and FACES write art/hunter/chibi/cast-<id>.png; the hub picks them by character id and falls back to the old placeholder.
+
 ## 0.73.0 (2026-12-22) - Knight hunter
 - New hunter look after Dennis's knight picture: a round blue helmet with a wide cyan visor and a white headphone ring, pink collar, light blue shoulder plates and boots, a yellow T on the chest and a glowing yellow sword. It replaces the old placeholder hunter (the hub cast keeps theirs). Front, side and back views with idle, walk, windup, strike, dodge and knocked-down frames.
 - Gear changes the look: every helmet, upper body and lower body look has its own layer (5 helmets with crest, crystal, horns-and-fangs, hood or antennae; 8 upper bodies with their own colours, chest emblem and pauldron shape; 5 lower bodies), and the weapon is drawn in the hand: blade, twin razors, great sword, hammer, lance, rifle and bio-caster each have their own grip and swing pose, coloured from the weapon's icon. The old floating weapon sprite is hidden for this art; swing arcs, thrust lines and shots are unchanged.

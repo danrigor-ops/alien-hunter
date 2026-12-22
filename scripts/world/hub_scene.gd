@@ -61,7 +61,7 @@ func _ready() -> void:
 		var at: Dictionary = pts[c["point"]]
 		var look: String = CAST_LOOKS.get(c["npc"], "npcB-npcA")
 		var parts := look.split("-")
-		var n := _npc_body(parts[0], parts[1], at)
+		var n := _npc_body(parts[0], parts[1], at, c["npc"])
 		var m := Polygon2D.new()
 		m.polygon = PackedVector2Array([Vector2(-4, 0), Vector2(4, 0), Vector2(0, 6)])
 		m.position = Vector2(0, -56)
@@ -171,19 +171,28 @@ func play_story(scenes: Array) -> void:
 	ui_root.add_child(panel)
 
 func _npc(look: String, at: Dictionary, line: String) -> void:
-	var n := _npc_body(look, look, at)
+	var n := _npc_body(look, look, at, look)
 	npcs.append({"pos": n.position, "line": line})
 
-func _npc_body(body: String, head: String, at: Dictionary) -> Node2D:
+## cast_id picks the knight-style sheet art/hunter/chibi/cast-<id>.png (tools/draw_hunter_chibi.py CAST);
+## without it the old placeholder look (body, head) is used.
+func _npc_body(body: String, head: String, at: Dictionary, cast_id := "") -> Node2D:
 	var s := AnimatedSprite2D.new()
-	s.sprite_frames = HunterVisual.placeholder_frames("hunter-%s-%s-guild-guild-guild" % [body, head])
+	var knight := Art.CHIBI_DIR + "cast-%s.png" % cast_id
+	var chibi := cast_id != "" and ResourceLoader.exists(knight)
+	if chibi:
+		s.sprite_frames = HunterVisual.sheet_frames(load(knight), Art.CHIBI_FRAME)
+		s.offset = Vector2(-Art.CHIBI_FRAME.x / 2.0, -Art.CHIBI_FOOT)
+	else:
+		s.sprite_frames = HunterVisual.placeholder_frames("hunter-%s-%s-guild-guild-guild" % [body, head])
+		s.offset = Vector2(-16, -46)
 	s.centered = false
-	s.offset = Vector2(-16, -46)
 	s.play("idle_down")
 	s.speed_scale = 0.6
 	var n := Node2D.new()
 	n.position = Vector2(float(at["x"]), float(at["y"]))
-	n.scale = Vector2.ONE * HunterVisual.PLACEHOLDER_SCALE  # same size as the hunter (v0.71)
+	# same size as the hunter (v0.71, v0.73)
+	n.scale = Vector2.ONE * (HunterVisual.CHIBI_SCALE if chibi else HunterVisual.PLACEHOLDER_SCALE)
 	n.add_child(s)
 	world.entities.add_child(n)
 	return n

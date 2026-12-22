@@ -11,6 +11,7 @@ Gear changes the look. Each armor slot is its own layer sheet and the weapon is 
   art/hunter/chibi/legs-<look>.png          lower body
   art/hunter/chibi/wpnb-<look>.png          weapon parts behind the body
   art/hunter/chibi/wpnf-<look>.png          weapon parts in front of the body
+  art/hunter/chibi/cast-<id>.png            hub characters, already stacked (CAST, FACES)
 The game stacks them (wpnb, legs, upper, head, wpnf) into one sheet per gear set at runtime
 (Art.hunter_chibi_sheet). Every sheet has the placeholder layout: poses
 idle0 idle1 walk0-3 atk0 (windup) atk1 (strike) dodge down, rows down/up/side (side faces right),
@@ -78,6 +79,13 @@ UPPERS = {
                    sl=hx("a8c8e8"), col=hx("3ff0ff"), em=hx("3ff0ff"), emb="bolt", feat="spikes"),
     "ash": dict(bd=hx("1c1a22"), b=hx("2a2830"), bl=hx("3e3a46"), ch=hx("3e3a46"), sd=hx("3e3a46"), s=hx("5a5664"),
                 sl=hx("7a7684"), col=hx("ffb03b"), em=hx("ffb03b"), emb="ember", feat="embers"),
+    # hub cast outfits
+    "officer": dict(bd=hx("4a1420"), b=hx("6e1e2e"), bl=hx("9a2c40"), ch=hx("9a2c40"), sd=hx("8a6a2a"), s=hx("d8b048"),
+                    sl=hx("f8e08a"), col=hx("f8e08a"), em=hx("f8e08a"), emb="bar", feat="coat"),
+    "labcoat": dict(bd=hx("8a96a8"), b=hx("c8d0dc"), bl=hx("eef2f6"), ch=hx("2a5050"), sd=hx("8a96a8"), s=hx("dfe6ee"),
+                    sl=hx("ffffff"), col=hx("3ff0ff"), em=hx("3ff0ff"), emb="stripe", feat="coat"),
+    "hoodie": dict(bd=hx("1a1428"), b=hx("2a2040"), bl=hx("3e3060"), ch=hx("3e3060"), sd=hx("2a2040"), s=hx("3e3060"),
+                   sl=hx("5a4a88"), col=hx("ff4fd8"), em=hx("ff4fd8"), emb="bolt", feat="slim"),
 }
 # Lower bodies: leg dark/mid, boot dark/mid/light, boot height.
 LEGS = {
@@ -86,6 +94,27 @@ LEGS = {
     "hex": dict(ld=hx("16242e"), l=hx("2a3a48"), bd=hx("3f6a7a"), b=hx("8fd3d8"), bl=hx("d0f4f4"), boot=4),
     "mire": dict(ld=hx("3e4a1e"), l=hx("56682a"), bd=hx("4a220e"), b=hx("7a3a18"), bl=hx("d08040"), boot=6),
     "rift": dict(ld=hx("3a1a14"), l=hx("5a2a1c"), bd=hx("7a3a24"), b=hx("c06a3a"), bl=hx("e8d8b0"), boot=4),
+    # hub cast
+    "slacks": dict(ld=hx("1a1a24"), l=hx("2a2a38"), bd=hx("101018"), b=hx("2a2a34"), bl=hx("5a5a6a"), boot=3),
+    "street": dict(ld=hx("1a1a30"), l=hx("2a2a48"), bd=hx("3a1a40"), b=hx("ff4fd8"), bl=hx("ffc8f2"), boot=3),
+}
+# Hub cast faces (no helmet): skin, hair, hair style, extras.
+FACES = {
+    "mara": dict(skin=hx("c89a7a"), hair=hx("3a3440"), style="bun", extra=None),
+    "jax": dict(skin=hx("a87858"), hair=hx("6a6a72"), style="crop", extra="beard"),
+    "sera": dict(skin=hx("e0b898"), hair=hx("1a2e2e"), style="long", extra="glasses"),
+    "nyx": dict(skin=hx("d0a888"), hair=hx("ff4fd8"), style="side", extra="goggles"),
+}
+# Outfits only the hub cast wears (no gear sheets are written for them).
+CAST_ONLY = {"officer", "labcoat", "hoodie", "slacks", "street"}
+# Hub characters: (head look or face id, upper look, lower look). Dex and Ivo are hunters in gear.
+CAST = {
+    "npcA": ("stalker", "chitin", "hex"),
+    "npcB": ("rift", "shrike", "rift"),
+    "mara": ("face:mara", "officer", "slacks"),
+    "jax": ("face:jax", "iron", "rift"),
+    "sera": ("face:sera", "labcoat", "slacks"),
+    "nyx": ("face:nyx", "hoodie", "street"),
 }
 # The starter blade keeps the reference's glowing yellow sword; every other weapon takes its colours
 # from its inventory icon.
@@ -193,7 +222,7 @@ def body_frame(view, pose):
 
 
 FAMILY = {"mono_blade": "blade", "twin_razors": "twin", "great_sword": "heavy", "impact_hammer": "hammer",
-          "mag_lance": "lance", "rail_rifle": "gun", "bio_caster": "gun"}
+          "mag_lance": "lance", "rail_rifle": "gun", "bio_caster": "gun", "none": "none"}
 
 
 def grip(view, pose, cls):
@@ -209,6 +238,14 @@ def grip(view, pose, cls):
     def piece(x, y, a, k=1.0, behind=False):
         g["pieces"].append((x, y, a, k, behind))
 
+    if fam == "none":  # hub cast: empty hands at the sides
+        if view == "down":
+            g["main"] = (c + 11, t + 9 + sw // 2)
+        elif view == "up":
+            g["main"] = (c - 11, t + 9 - sw // 2)
+        else:
+            g["main"] = (c + 3 + sw, t + 9)
+        return g
     if view == "down":
         if fam in ("blade", "twin"):
             m = {"rest": (c + 13, t + 8 + sw // 2, 106), "windup": (c + 11, t - 3, -60), "strike": (c + 3, t + 11, 125),
@@ -305,7 +342,83 @@ def grip(view, pose, cls):
 
 
 # ---------------------------------------------------------------- layers
+def draw_face(view, pose, fid):
+    """A bare chibi head for the hub cast: skin, hair and a simple face."""
+    F = FACES[fid]
+    f = body_frame(view, pose)
+    c = Canvas()
+    hxp, hy, r = f["head_x"], f["head_y"], 9
+    skin, sd = F["skin"], mix(F["skin"], (40, 20, 30), 0.3)
+    hair, hd = F["hair"], mix(F["hair"], (0, 0, 0), 0.35)
+    hl = mix(F["hair"], (255, 255, 255), 0.3)
+    st = F["style"]
+    if st == "long":  # hair falls behind the shoulders
+        c.rect(hxp - r, hy, hxp + r, hy + 9, hd)
+    if st == "bun" and view != "down":
+        for y in range(-3, 4):
+            for x in range(-3, 4):
+                if x * x + y * y <= 9:
+                    c.set(hxp + (-r + 1 if view == "side" else 0) + x, hy - r - 1 + y + (4 if view == "side" else 0), hair)
+    for y in range(-r, r + 1):
+        for x in range(-r, r + 1):
+            if x * x + y * y > r * r + r * 0.6:
+                continue
+            c.set(hxp + x, hy + y, sd if (x + y * 0.6) > r * 0.55 else skin)
+    # hair cap
+    for y in range(-r - 1, r + 1):
+        for x in range(-r - 1, r + 2):
+            d = x * x + y * y
+            if d > (r + 1) * (r + 1) + 1:
+                continue
+            if view == "up":
+                inside = y < r - 2
+            elif view == "side":
+                inside = y < -3 + (0 if st != "crop" else -1) or x < -2
+            else:
+                fringe = -3 if st != "side" else (-1 if x < 2 else -4)
+                inside = y < fringe or (st in ("long", "bun") and abs(x) > r - 2 and y < 4)
+                if st == "crop":
+                    inside = y < -5 or (abs(x) > r - 1 and y < -1)
+            if inside:
+                c.set(hxp + x, hy + y, hl if (x + y) < -r else hd if (x + y * 0.6) > r * 0.5 else hair)
+    if st == "bun" and view == "down":
+        c.rect(hxp - 2, hy - r - 3, hxp + 2, hy - r - 1, hair)
+    if st == "side" and view != "up":  # long swept fringe over one eye
+        c.rect(hxp + 1, hy - 4, hxp + 6, hy - 2, hair)
+        c.set(hxp + 5, hy - 1, hair)
+    if view == "down":
+        for ex in (-3, 3):
+            c.rect(hxp + ex, hy + 1, hxp + ex, hy + 2, (30, 20, 30))
+        c.set(hxp, hy + 5, sd)
+        c.rect(hxp - 1, hy + 5, hxp + 1, hy + 5, mix(skin, (120, 40, 50), 0.5))
+        if F["extra"] == "glasses":
+            for ex in (-3, 3):
+                c.rect(hxp + ex - 2, hy, hxp + ex + 2, hy, (60, 220, 230))
+                c.rect(hxp + ex - 2, hy + 3, hxp + ex + 2, hy + 3, (60, 220, 230))
+                c.set(hxp + ex - 2, hy + 1, (60, 220, 230))
+                c.set(hxp + ex + 2, hy + 1, (60, 220, 230))
+        if F["extra"] == "goggles":
+            c.rect(hxp - 7, hy - 6, hxp + 7, hy - 5, (40, 30, 60))
+            c.rect(hxp - 5, hy - 7, hxp - 2, hy - 5, (64, 228, 255))
+            c.rect(hxp + 2, hy - 7, hxp + 5, hy - 5, (64, 228, 255))
+        if F["extra"] == "beard":
+            c.rect(hxp - 5, hy + 4, hxp + 5, hy + 7, hair)
+            c.rect(hxp - 3, hy + 8, hxp + 3, hy + 8, hd)
+            c.rect(hxp - 1, hy + 5, hxp + 1, hy + 5, mix(skin, (120, 40, 50), 0.5))
+    elif view == "side":
+        c.rect(hxp + 4, hy + 1, hxp + 4, hy + 2, (30, 20, 30))
+        if F["extra"] == "glasses":
+            c.rect(hxp + 2, hy, hxp + 6, hy, (60, 220, 230))
+        if F["extra"] == "goggles":
+            c.rect(hxp + 1, hy - 7, hxp + 6, hy - 5, (64, 228, 255))
+        if F["extra"] == "beard":
+            c.rect(hxp + 1, hy + 4, hxp + 8, hy + 7, hair)
+    return c.image()
+
+
 def draw_head(view, pose, look):
+    if look.startswith("face:"):
+        return draw_face(view, pose, look[5:])
     P = HEADS[look]
     f = body_frame(view, pose)
     c = Canvas()
@@ -421,7 +534,7 @@ def draw_upper(view, pose, look, cls):
     p, top, cx = f["p"], f["top"], f["cx"]
     g = grip(view, pose, cls)
     c = Canvas()
-    w = 7 if view != "side" else 6
+    w = (7 if view != "side" else 6) - (1 if P["feat"] == "slim" else 0)
     bottom = top + 10
     big = P["feat"] == "big"
 
@@ -530,6 +643,12 @@ def draw_upper(view, pose, look, cls):
             c.rect(ex - 1, ey + 1, ex + 1, ey + 3, em)
             c.set(ex, ey, em)
             c.glow.append(((ex, ey - 1), em + (90,)))
+    if P["feat"] == "coat":  # coat tails over the hips
+        c.rect(cx - w, bottom + 2, cx + w, bottom + 6, P["b"])
+        c.rect(cx - w, bottom + 2, cx - w + 1, bottom + 6, P["bd"])
+        if view == "down":
+            c.rect(cx, bottom + 2, cx, bottom + 6, P["bd"])
+        c.rect(cx - w, bottom + 6, cx + w, bottom + 6, P["bd"])
     c.rect(cx - w, bottom + 1, cx + w, bottom + 1, P["bd"])
     if view != "up":
         c.rect(cx - 1, bottom + 1, cx + 1, bottom + 1, P["sl"])
@@ -697,16 +816,20 @@ def main(args):
     if "--preview-only" not in args:
         for look in HEADS:
             sheet(lambda d, pz: draw_head(d, pz, look)).save(w(OUT_DIR, "head-%s.png" % look))
-        for look in LEGS:
+        for look in [k for k in LEGS if k not in CAST_ONLY]:
             sheet(lambda d, pz: draw_legs(d, pz, look)).save(w(OUT_DIR, "legs-%s.png" % look))
-        for look in UPPERS:
-            for cls in FAMILY:
+        for look in [k for k in UPPERS if k not in CAST_ONLY]:
+            for cls in [k for k in FAMILY if k != "none"]:
                 sheet(lambda d, pz: draw_upper(d, pz, look, cls)).save(w(OUT_DIR, "upper-%s-%s.png" % (look, cls)))
         for look, cls in weapon_looks().items():
             for tag, bh in (("wpnb", True), ("wpnf", False)):
                 sheet(lambda d, pz: draw_weapon(d, pz, look, cls, bh)).save(w(OUT_DIR, "%s-%s.png" % (tag, look)))
+        for cid, (h, u, l) in CAST.items():
+            sheet(lambda d, pz: compose([draw_legs(d, pz, l), draw_upper(d, pz, u, "none"), draw_head(d, pz, h)])
+                  ).save(w(OUT_DIR, "cast-%s.png" % cid))
         meta = {"frame": [FW, FH], "foot": FOOT, "poses": POSES, "dirs": DIRS, "weapons": weapon_looks(),
-                "heads": list(HEADS), "uppers": list(UPPERS), "legs": list(LEGS)}
+                "heads": list(HEADS), "uppers": [k for k in UPPERS if k not in CAST_ONLY],
+                "legs": [k for k in LEGS if k not in CAST_ONLY], "cast": list(CAST)}
         json.dump(meta, open(w(OUT_DIR, "chibi.json"), "w"), indent=1)
     if "--preview" in args:
         preview(args[args.index("--preview") + 1])
@@ -743,6 +866,12 @@ def preview(out):
         for r, d in enumerate(DIRS):
             img.alpha_composite(fn(d, "idle0"), (k * FW, r * FH))
     img.resize((img.width * 3, img.height * 3), Image.NEAREST).save(os.path.join(out, "armor.png"))
+    img = Image.new("RGBA", (len(CAST) * FW, 3 * FH), bg)
+    for k, (cid, (h, u, l)) in enumerate(CAST.items()):
+        for r, d in enumerate(DIRS):
+            img.alpha_composite(compose([draw_legs(d, "idle0", l), draw_upper(d, "idle0", u, "none"), draw_head(d, "idle0", h)]),
+                                (k * FW, r * FH))
+    img.resize((img.width * 3, img.height * 3), Image.NEAREST).save(os.path.join(out, "cast.png"))
 
 
 if __name__ == "__main__":

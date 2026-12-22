@@ -78,5 +78,13 @@
   "hex",
   "mire",
   "rift"
+ ],
+ "cast": [
+  "npcA",
+  "npcB",
+  "mara",
+  "jax",
+  "sera",
+  "nyx"
  ]
 }
