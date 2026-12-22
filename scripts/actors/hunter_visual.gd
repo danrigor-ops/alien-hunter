@@ -15,6 +15,10 @@ const BAND_SHADER := preload("res://shaders/band_clip.gdshader")
 ## v0.71: the placeholder hunter is drawn larger with a light outline so it reads next to huge aliens.
 ## Visual only: collision, reach and hit spots are unchanged.
 const PLACEHOLDER_SCALE := 1.3
+## The knight hunter (Art.hunter_chibi_sheet) is drawn on bigger frames; this keeps it about as tall
+## on screen as the scaled placeholder. Its weapon is part of the art, so the weapon sprites stay hidden.
+const CHIBI_SCALE := 1.15
+var chibi := false
 const OUTLINE_SHADER := preload("res://shaders/outline.gdshader")
 static var _outline_mat: ShaderMaterial
 ## Layer order bottom to top, and the armor slot each one shows.
@@ -123,10 +127,16 @@ func set_looks(l: Dictionary, cls: String, gear := {}) -> void:
 			lay.material = null
 			lay.scale = Vector2.ONE
 			lay.centered = false
-		body.sprite_frames = placeholder_frames(Art.hunter_sheet_key(l))
-		body.offset = Vector2(-16, -46)
+		var knight := Art.hunter_chibi_sheet(l, cls)
+		chibi = knight != null
+		if chibi:
+			body.sprite_frames = sheet_frames(knight, Art.CHIBI_FRAME)
+			body.offset = Vector2(-Art.CHIBI_FRAME.x / 2.0, -Art.CHIBI_FOOT)
+		else:
+			body.sprite_frames = placeholder_frames(Art.hunter_sheet_key(l))
+			body.offset = Vector2(-16, -46)
 		body.material = _outline_mat
-	scale = Vector2.ONE * (1.0 if final_art else PLACEHOLDER_SCALE)
+	scale = Vector2.ONE * (1.0 if final_art else (CHIBI_SCALE if chibi else PLACEHOLDER_SCALE))
 	var wt := Art.tex("wpn-%s" % l.get("weapon", "salvage"))
 	for s in [weapon, offhand]:
 		s.texture = wt
@@ -177,13 +187,20 @@ func _ready_now() -> void:
 static func placeholder_frames(sheet_key: String) -> SpriteFrames:
 	if _frame_cache.has(sheet_key):
 		return _frame_cache[sheet_key]
-	var sheet := Art.tex(sheet_key)
+	var sf := sheet_frames(Art.tex(sheet_key), Vector2i(32, 48))
+	_frame_cache[sheet_key] = sf
+	return sf
+
+## SpriteFrames cut from a sheet in the placeholder layout (POSES across, DIRS down) of frame size fs.
+static func sheet_frames(sheet: Texture2D, fs: Vector2i) -> SpriteFrames:
+	if _frame_cache.has(sheet):
+		return _frame_cache[sheet]
 	var sf := SpriteFrames.new()
 	sf.remove_animation(&"default")
 	var cut := func(dir: String, pose: String) -> AtlasTexture:
 		var a := AtlasTexture.new()
 		a.atlas = sheet
-		a.region = Rect2(POSES.find(pose) * 32, DIRS.find(dir) * 48, 32, 48)
+		a.region = Rect2(POSES.find(pose) * fs.x, DIRS.find(dir) * fs.y, fs.x, fs.y)
 		return a
 	for d in DIRS:
 		var anims := {
@@ -204,7 +221,7 @@ static func placeholder_frames(sheet_key: String) -> SpriteFrames:
 	sf.add_animation(&"down")
 	sf.set_animation_loop(&"down", false)
 	sf.add_frame(&"down", cut.call("side", "down"))
-	_frame_cache[sheet_key] = sf
+	_frame_cache[sheet] = sf
 	return sf
 
 func _play(logical: String, dir: String) -> void:
@@ -282,6 +299,9 @@ func refresh(h: Hunter) -> void:
 		if final_art and lay != body and lay.animation == body.animation:
 			lay.set_frame_and_progress(body.frame, body.frame_progress)
 	_update_weapon(h, dir)
+	if chibi:
+		weapon.visible = false
+		offhand.visible = false
 	# The sword is part of the art during an art slash: hide the code-drawn one.
 	_apply_grip()
 	trail.queue_redraw()

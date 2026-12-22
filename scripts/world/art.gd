@@ -58,6 +58,55 @@ static func hunter_sheet_key(looks: Dictionary) -> String:
 	var key := "hunter-%s-%s-guild-guild-guild" % [looks.get("body", "jacket"), looks.get("head", "cyan")]
 	return key if has(key) else "hunter-jacket-cyan-guild-guild-guild"
 
+## The knight hunter (tools/draw_hunter_chibi.py): one sheet per gear set, stacked at runtime from the
+## layer sheets in res://art/hunter/chibi (weapon behind, lower body, upper body + arms posed for the
+## weapon class, helmet, weapon in front). Looks without their own sheet fall back to the starter look.
+## Returns null when the chibi art is missing (the old placeholder sheets are used then).
+const CHIBI_DIR := "res://art/hunter/chibi/"
+const CHIBI_FRAME := Vector2i(64, 80)
+const CHIBI_FOOT := 74
+static var _chibi_cache := {}
+
+static func hunter_chibi_sheet(looks: Dictionary, cls: String) -> Texture2D:
+	var head := _chibi_pick("head-%s", str(looks.get("head", "cyan")), "cyan")
+	var legs := _chibi_pick("legs-%s", str(looks.get("legs", "guild")), "guild")
+	var body := str(looks.get("body", "jacket"))
+	var upper := "upper-%s-%s" % [body, cls]
+	if not ResourceLoader.exists(CHIBI_DIR + upper + ".png"):
+		upper = "upper-jacket-%s" % cls
+	if not ResourceLoader.exists(CHIBI_DIR + upper + ".png"):
+		upper = "upper-jacket-mono_blade"
+	var wlook := str(looks.get("weapon", "salvage"))
+	if not ResourceLoader.exists(CHIBI_DIR + "wpnf-%s.png" % wlook):
+		wlook = "salvage"
+	var parts := ["wpnb-" + wlook, legs, upper, head, "wpnf-" + wlook]
+	var key := "|".join(parts)
+	if _chibi_cache.has(key):
+		return _chibi_cache[key]
+	var out: Image = null
+	for part in parts:
+		var p: String = CHIBI_DIR + part + ".png"
+		if not ResourceLoader.exists(p):
+			if part == head or part == upper:
+				return null
+			continue
+		var img: Image = (load(p) as Texture2D).get_image()
+		if img.is_compressed():
+			img.decompress()
+		img.convert(Image.FORMAT_RGBA8)
+		if out == null:
+			out = Image.create(img.get_width(), img.get_height(), false, Image.FORMAT_RGBA8)
+		out.blend_rect(img, Rect2i(Vector2i.ZERO, img.get_size()), Vector2i.ZERO)
+	if out == null:
+		return null
+	var tex := ImageTexture.create_from_image(out)
+	_chibi_cache[key] = tex
+	return tex
+
+static func _chibi_pick(fmt: String, look: String, fallback: String) -> String:
+	var k := fmt % look
+	return k if ResourceLoader.exists(CHIBI_DIR + k + ".png") else fmt % fallback
+
 ## Icon texture for any item.
 static func icon(id: String) -> Texture2D:
 	var def: Dictionary = Content.items.get(id, {})

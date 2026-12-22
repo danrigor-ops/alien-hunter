@@ -204,8 +204,9 @@ func _draw_hud() -> void:
 		ci.draw_rect(Rect2(c, Vector2(10, 10)), Color(Pal.CYAN, 0.0))
 	if _portrait == null:
 		_portrait = AtlasTexture.new()
-		_portrait.atlas = Art.tex(Art.hunter_sheet_key(st["looks"]))
-		_portrait.region = Rect2(0, 0, 32, 30)
+		var knight := Art.hunter_chibi_sheet(st["looks"], str(st["weaponClass"]))
+		_portrait.atlas = knight if knight != null else Art.tex(Art.hunter_sheet_key(st["looks"]))
+		_portrait.region = Rect2(14, 23, 36, 34) if knight != null else Rect2(0, 0, 32, 30)
 	ci.draw_texture_rect(_portrait, Rect2(20, 19, 48, 45), false)
 	var hpf := float(h.hp) / float(st["maxHp"])
 	Bars.draw_bar(ci, 104, 20, 128, 10, hpf, Pal.RED if hpf <= 0.3 else Color("#ff3b5c"), Color("#1a1830"), ghost_hp)

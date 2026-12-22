@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.73.0 (2026-12-22) - Knight hunter
+- New hunter look after Dennis's knight picture: a round blue helmet with a wide cyan visor and a white headphone ring, pink collar, light blue shoulder plates and boots, a yellow T on the chest and a glowing yellow sword. It replaces the old placeholder hunter (the hub cast keeps theirs). Front, side and back views with idle, walk, windup, strike, dodge and knocked-down frames.
+- Gear changes the look: every helmet, upper body and lower body look has its own layer (5 helmets with crest, crystal, horns-and-fangs, hood or antennae; 8 upper bodies with their own colours, chest emblem and pauldron shape; 5 lower bodies), and the weapon is drawn in the hand: blade, twin razors, great sword, hammer, lance, rifle and bio-caster each have their own grip and swing pose, coloured from the weapon's icon. The old floating weapon sprite is hidden for this art; swing arcs, thrust lines and shots are unchanged.
+- tools/draw_hunter_chibi.py draws the layer sheets into art/hunter/chibi/ (and preview images with --preview DIR); Art.hunter_chibi_sheet stacks them per gear set at runtime. The HUD portrait uses the new helmet.
+
 ## 0.72.0 (2026-12-22) - Unlock hints, next goal, first-hour polish
 - Contract board: open contracts are listed first, then locked ones, then finished story missions. A locked contract shows TO UNLOCK with exactly what is missing (clear a contract, finish a story chapter or step, Hunter Rank, species research level), in place of the drop odds (Hunt.lock_reasons / Hunt.flag_text).
 - Next goal: the story's next step is always on screen in the hub (a panel under the credits) and on the board under Hunter Rank (when no promotion is waiting).
