@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.74.0 (2026-12-22) - Original hunter back
+- Dennis asked for the original hunter sprites again: the knight art (art/hunter/chibi/) is removed, so the hunter, HUD portrait and hub cast use the original code-drawn placeholder sheets, with the floating weapon sprite. The bigger size, outline and fight zoom from 0.71 stay.
+- The code keeps its fallback: Art.hunter_chibi_sheet returns null without the art, and tools/draw_hunter_chibi.py stays in tools/, unused.
+
 ## 0.73.0 (2026-12-22) - Knight hunter
 - New hunter look after Dennis's knight picture: a round blue helmet with a wide cyan visor and a white headphone ring, pink collar, light blue shoulder plates and boots, a yellow T on the chest and a glowing yellow sword. It replaces the old placeholder hunter (the hub cast keeps theirs). Front, side and back views with idle, walk, windup, strike, dodge and knocked-down frames.
 - Gear changes the look: every helmet, upper body and lower body look has its own layer (5 helmets with crest, crystal, horns-and-fangs, hood or antennae; 8 upper bodies with their own colours, chest emblem and pauldron shape; 5 lower bodies), and the weapon is drawn in the hand: blade, twin razors, great sword, hammer, lance, rifle and bio-caster each have their own grip and swing pose, coloured from the weapon's icon. The old floating weapon sprite is hidden for this art; swing arcs, thrust lines and shots are unchanged.
