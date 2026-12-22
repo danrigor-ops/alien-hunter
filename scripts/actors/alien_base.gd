@@ -613,6 +613,64 @@ func steer_to(goal: Vector2, spd: float) -> Vector2:
 		return (goal - position).normalized() * spd
 	return (_path[0] - c).normalized() * spd
 
+# ---------- unpinning (v0.74) ----------
+## Where a cornered alien is heading to get room, and how long until it picks again.
+var _open_spot := Vector2.INF
+var _open_ms := 0.0
+
+func _clearance_tiles() -> int:
+	var fp := footprint()
+	return int(floor(minf(fp.x, fp.y) / 2.0 / TileWorld.TILE))
+
+## Backing away from the hunter without walking into a wall: tries straight away first, then
+## directions turned further and further aside, and stands still if all are blocked.
+func _back_off(delta: Vector2, spd: float) -> Vector2:
+	if world == null:
+		return -delta.normalized() * spd
+	var away := -delta.normalized()
+	var c := position + Vector2(0, -footprint().y / 2.0)
+	var reach := maxf(40.0, footprint().x * 0.6)
+	for deg in [0, 35, -35, 70, -70, 105, -105]:
+		var d := away.rotated(deg_to_rad(deg))
+		if world.line_clear_sized(c, c + d * reach, _clearance_tiles()):
+			return d * spd
+	return Vector2.ZERO
+
+## True when the alien is boxed in by walls with the hunter close: it then walks to the most open
+## spot nearby (away from the hunter where it can), so it can't be pinned in a corner or on a wall.
+func _cornered(dist: float, want: float) -> bool:
+	if world == null or dist > want + approach_slack + 40:
+		_open_spot = Vector2.INF
+		return false
+	var c := position + Vector2(0, -footprint().y / 2.0)
+	var clr := _clearance_tiles()
+	if world.clearance_at(c) > clr + 1 and _open_spot == Vector2.INF:
+		return false
+	if _open_spot != Vector2.INF and (_open_ms > 0 and c.distance_to(_open_spot + Vector2(0, -footprint().y / 2.0)) > 12):
+		return true
+	if _open_spot != Vector2.INF:
+		_open_spot = Vector2.INF  # arrived or timed out
+		return false
+	var best := Vector2.INF
+	var best_score := -INF
+	var away := (position - last_hunter).normalized()
+	var reach := maxf(TileWorld.TILE * 5, footprint().x * 1.2)
+	for i in 12:
+		var d := Vector2.RIGHT.rotated(TAU * i / 12.0)
+		var p := c + d * reach
+		var room := world.clearance_at(p)
+		if room <= clr or not world.line_clear_sized(c, p, maxi(0, clr - 1)):
+			continue
+		var score := float(room) + d.dot(away) * 1.5
+		if score > best_score:
+			best_score = score
+			best = p + Vector2(0, footprint().y / 2.0)
+	if best == Vector2.INF:
+		return false
+	_open_spot = best
+	_open_ms = 1600
+	return true
+
 func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 	if parked:
 		return
@@ -622,6 +680,7 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 	last_hunter = h.position
 	ai_ms += ms
 	cooldown_ms = maxf(0, cooldown_ms - ms)
+	_open_ms = maxf(0, _open_ms - ms)
 	slow_ms = maxf(0, slow_ms - ms)
 	_path_ms -= ms
 	flash_ms = maxf(0, flash_ms - ms)
@@ -649,8 +708,10 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 				var want := float(def["keepDistance"]) * S
 				if dist > want + approach_slack:
 					m = {"v": steer_to(h.position, spd * speed_mul), "walking": true}
-				elif backs_off and dist < want - 24:
-					m = {"v": -delta.normalized() * spd * 0.8, "walking": true}
+				elif backs_off and dist < want - 24 and _back_off(delta, spd * 0.8) != Vector2.ZERO and _open_spot == Vector2.INF:
+					m = {"v": _back_off(delta, spd * 0.8), "walking": true}
+				elif _cornered(dist, want):
+					m = {"v": steer_to(_open_spot, spd * 0.9), "walking": true}
 		"telegraph":
 			var mv := move
 			var T := float(mv["telegraphMs"]) * tele_mul
