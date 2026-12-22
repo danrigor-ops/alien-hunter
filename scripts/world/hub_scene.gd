@@ -248,7 +248,7 @@ func _process(dt: float) -> void:
 		camera.position = camera.position.lerp(Iso.drawn_flat(world, hunter) + Vector2(0, -12), Iso.follow(0.12, dt))
 	var st: Dictionary = Game.save
 	goal_label.text = Story.objective_line(st)
-	goal_panel.size.y = 28.0 + goal_label.get_line_height() * maxf(1.0, goal_label.get_line_count())
+	goal_panel.size.y = 36.0 + goal_label.get_line_height() * maxf(1.0, goal_label.get_line_count())
 	info.text = "CREDITS %d   MEDGELS %d\nHR %d   %d HRXP" % [int(st["credits"]), int(st["inventory"].get("medgel", 0)), int(st["progression"]["hunterRank"]), int(st["progression"]["hrXp"])]
 
 func _unhandled_input(e: InputEvent) -> void:
