@@ -3,14 +3,21 @@ extends AlienBase
 ## Hexstalker, the Ghost Rail mantis (port of entities/Hexstalker.ts). Two scythes with their
 ## own attacks, a crest pulse, a long lunge, and a cloak it uses to ambush once enraged.
 ## Placeholder look: the code-drawn part rig (body, crest, two scythes, plating) from the Phaser
-## build. Final art: a SpriteFrames at res://art/hexstalker/hexstalker_frames.tres with the
-## animation names listed in FRAME_ANIMS; the rig hides and the frames play instead.
+## build. Final art (v0.76, Dennis's ChatGPT sheets cut by tools/cut_hexstalker_sheets.py): a
+## SpriteFrames at res://art/hexstalker/hexstalker_frames.tres with the animation names listed in
+## FRAME_ANIMS; the rig hides and the frames play instead. aliens.json regions match that art.
 
 const FINAL_FRAMES := "res://art/hexstalker/hexstalker_frames.tres"
 ## Animation names the final art can provide (missing ones fall back to idle).
 const FRAME_ANIMS := ["idle", "walk", "slash_r_windup", "slash_r", "slash_l_windup", "slash_l", "stump_swipe_windup", "stump_swipe",
 	"lunge_windup", "lunge", "pulse", "cloak", "stagger", "react_crest", "react_sever", "plating_broken", "one_severed", "both_severed",
-	"death", "trapped", "captured"]
+	"death", "trapped", "captured", "one_severed_walk", "both_severed_walk"]
+## Final frames: canvas size and the feet point inside it (tools/cut_hexstalker_sheets.py), and
+## the scale from frame pixels to rig units.
+const FRAME_CANVAS := Vector2(440, 400)
+const FRAME_FEET := Vector2(200, 388)
+const FRAME_SCALE := 0.5
+const FINAL_DIR := "res://art/hexstalker/"
 const CLOAK_ALPHA := 0.06
 const BODY_ORIGIN := Vector2(70, 112)
 const CREST_ANCHOR := Vector2(23, -65)
@@ -65,7 +72,13 @@ func build_sprites() -> void:
 	if ResourceLoader.exists(FINAL_FRAMES):
 		frames = AnimatedSprite2D.new()
 		frames.sprite_frames = load(FINAL_FRAMES)
+		frames.scale = Vector2.ONE * FRAME_SCALE
+		frames.offset = FRAME_CANVAS / 2 - FRAME_FEET
+		# ChatGPT art is painted, not 1:1 pixels: smooth scaling reads better than nearest.
+		frames.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		rig.add_child(frames)
+		rig.move_child(frames, glow.get_index())
+		glow.position = _region("crest") + Vector2(0, -6)
 		for s in [far_blade, body_img, plating, crest, blade]:
 			s.visible = false
 
@@ -106,41 +119,54 @@ func apply_hidden_visual() -> void:
 	shadow.modulate.a = 0.4 if reveal_cloak else 0.15
 
 func decloak_fx() -> void:
-	FX.burst(fx_layer, position + Vector2(0, -40) * S, Pal.CYAN, 16, 120)
+	FX.burst(fx_layer, position + Vector2(0, float(def["bodyRegion"]["y"])) * S, Pal.CYAN, 16, 120)
 
 func warn_at() -> Vector2:
-	return position + Vector2(20 * facing, -98) * S
+	var c := _region("crest")
+	return position + Vector2(c.x * facing, c.y - 22) * S
 
 func hunter_behind(h: Hunter) -> bool:
-	return h.position.y < position.y - 4 * S and h.position.y > position.y - 100 * S and absf(h.position.x - (position.x - 10 * S * facing)) < 70 * S
+	var top := -_region("crest").y + 20
+	return h.position.y < position.y - 4 * S and h.position.y > position.y - top * S and absf(h.position.x - (position.x - 10 * S * facing)) < 70 * S
+
+## A part's hurtbox centre in rig units (aliens.json region).
+func _region(id: String) -> Vector2:
+	var r: Dictionary = AlienState.part_def(def, id)["region"]
+	return Vector2(float(r["x"]), float(r["y"]))
+
+func _at_part(id: String) -> Vector2:
+	var r := _region(id)
+	return position + Vector2(r.x * facing, r.y) * S
 
 func show_part_broken(id: String) -> void:
 	match id:
 		"crest":
 			_swap(crest, "hx-crest-broken")
-			FX.burst(fx_layer, position + Vector2(22 * facing, -80) * S, Color("#7ff8ea"), 24, 160)
+			FX.burst(fx_layer, _at_part("crest"), Color("#7ff8ea"), 24, 160)
+			if frames:
+				_drop_piece("hx-crest-shard", _at_part("crest"), false)
 			_react("react_crest")
 		"scythe_r", "scythe_l":
 			var far := id == "scythe_l"
 			var img := far_blade if far else blade
 			_swap(img, "hx-blade-stump-far" if far else "hx-blade-stump")
 			img.rotation = 0
-			var r: Dictionary = AlienState.part_def(def, id)["region"]
-			var at := position + Vector2(float(r["x"]) * facing, float(r["y"])) * S
+			var at := _at_part(id)
 			FX.burst(fx_layer, at, Pal.LIME, 24, 160)
 			_drop_scythe(at, far)
 			_react("react_sever")
 		"plating":
 			_swap(plating, "hx-plating-broken")
-			var at := position + Vector2(PLATING_ANCHOR.x * facing, PLATING_ANCHOR.y) * S
+			var at := _at_part("plating")
 			FX.burst(fx_layer, at, Color("#7fb8bc"), 20, 150)
 			FX.burst(fx_layer, at, Pal.MAGENTA, 10, 90)
 			_react("plating_broken")
 		"legs":
 			# Placeholder: cracked plates over the hind legs, a dust burst, and it drops low (topple).
-			var cracked := _part("hx-plating-broken", Vector2(-30, -6), Vector2(15, 12))
-			cracked.scale = Vector2(0.8, 0.6) * _ts(cracked)
-			var at := position + Vector2(-30 * facing, -8) * S
+			if not frames:
+				var cracked := _part("hx-plating-broken", Vector2(-30, -6), Vector2(15, 12))
+				cracked.scale = Vector2(0.8, 0.6) * _ts(cracked)
+			var at := _at_part("legs")
 			FX.burst(fx_layer, at, Color("#7fb8bc"), 22, 150)
 			FX.ring(fx_layer, position, Pal.AMBER, 30 * S, 600)
 			Shake.add(5.0, 0.5)
@@ -153,11 +179,21 @@ func show_part_broken(id: String) -> void:
 
 ## The severed scythe spins off and lands on the floor, where it stays.
 func _drop_scythe(at: Vector2, far: bool) -> void:
+	_drop_piece("hx-blade-severed-far" if far else "hx-blade-severed", at, far)
+
+## A broken piece flies off and stays on the floor. Final art pieces live next to the frames.
+func _drop_piece(key: String, at: Vector2, far: bool) -> void:
 	var s := Sprite2D.new()
-	s.texture = Art.tex("hx-blade-severed-far" if far else "hx-blade-severed")
+	var final_path := FINAL_DIR + key + ".png"
+	if frames and ResourceLoader.exists(final_path):
+		s.texture = load(final_path)
+		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		s.scale = Vector2(S, S) * FRAME_SCALE * 0.8
+	else:
+		s.texture = Art.tex(key)
+		s.scale = Vector2(S, S) / _tex_k(s.texture)
 	s.position = at
 	s.flip_h = facing < 0
-	s.scale = Vector2(S, S) / _tex_k(s.texture)
 	world.entities.add_child(s)
 	var drop := Vector2(at.x + 30 * S * facing, position.y + (8 if far else 14) * S)
 	var tw := s.create_tween().set_parallel(true)
@@ -389,6 +425,11 @@ func tick(ms: float, h: Hunter) -> void:
 	_update_rings(ms, h)
 	if ai == "trapped" or ai == "captured":
 		glow.visible = false
+	if frames:
+		if ai == "trapped" or ai == "captured":
+			_frames_show(ai, -1)
+		elif not alive:
+			_frames_show("death", -1)
 	# Heat-shimmer flicker while cloaked.
 	if cloaked and alive and not sight["revealCloak"]:
 		rig.modulate.a = CLOAK_ALPHA + (0.12 if randf() < 0.06 else 0.0)
@@ -470,9 +511,9 @@ func _frames_animate(walking: bool) -> void:
 	elif ai == "stagger":
 		_frames_show("stagger", -1)
 	elif state["parts"]["scythe_r"]["broken"] and state["parts"]["scythe_l"]["broken"]:
-		_frames_show("both_severed", -1)
+		_frames_show("both_severed_walk" if walking else "both_severed", -1)
 	elif state["parts"]["scythe_r"]["broken"] or state["parts"]["scythe_l"]["broken"]:
-		_frames_show("one_severed", -1)
+		_frames_show("one_severed_walk" if walking else "one_severed", -1)
 	else:
 		_frames_show("walk" if walking else "idle", -1)
 

@@ -1,0 +1,433 @@
+[gd_resource type="SpriteFrames" load_steps=79 format=3]
+
+[ext_resource type="Texture2D" path="res://art/hexstalker/idle_0.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/idle_1.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/idle_2.png" id="3"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/idle_3.png" id="4"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/idle_4.png" id="5"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/idle_5.png" id="6"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/walk_0.png" id="7"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/walk_1.png" id="8"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/walk_2.png" id="9"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/walk_3.png" id="10"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/walk_4.png" id="11"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/walk_5.png" id="12"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/walk_6.png" id="13"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/walk_7.png" id="14"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_r_windup_0.png" id="15"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_r_windup_1.png" id="16"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_r_0.png" id="17"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_r_1.png" id="18"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_r_2.png" id="19"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_r_3.png" id="20"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_l_windup_0.png" id="21"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_l_windup_1.png" id="22"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_l_0.png" id="23"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_l_1.png" id="24"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_l_2.png" id="25"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/slash_l_3.png" id="26"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/lunge_windup_0.png" id="27"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/lunge_windup_1.png" id="28"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/lunge_0.png" id="29"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/lunge_1.png" id="30"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/lunge_2.png" id="31"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/lunge_3.png" id="32"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/pulse_0.png" id="33"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/pulse_1.png" id="34"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/pulse_2.png" id="35"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/pulse_3.png" id="36"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/cloak_0.png" id="37"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/cloak_1.png" id="38"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/cloak_2.png" id="39"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/cloak_3.png" id="40"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/stagger_0.png" id="41"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/stagger_1.png" id="42"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/stagger_2.png" id="43"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/stagger_3.png" id="44"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/react_crest_0.png" id="45"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/react_crest_1.png" id="46"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/react_sever_0.png" id="47"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/react_sever_1.png" id="48"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/plating_broken_0.png" id="49"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/plating_broken_1.png" id="50"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/one_severed_0.png" id="51"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/one_severed_1.png" id="52"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/one_severed_2.png" id="53"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/one_severed_3.png" id="54"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/one_severed_walk_0.png" id="55"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/one_severed_walk_1.png" id="56"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/one_severed_walk_2.png" id="57"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/one_severed_walk_3.png" id="58"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/both_severed_0.png" id="59"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/both_severed_1.png" id="60"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/both_severed_walk_0.png" id="61"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/both_severed_walk_1.png" id="62"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/both_severed_walk_2.png" id="63"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/stump_swipe_windup_0.png" id="64"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/stump_swipe_0.png" id="65"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/stump_swipe_1.png" id="66"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/death_0.png" id="67"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/death_1.png" id="68"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/death_2.png" id="69"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/death_3.png" id="70"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/death_4.png" id="71"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/death_5.png" id="72"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/trapped_0.png" id="73"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/trapped_1.png" id="74"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/trapped_2.png" id="75"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/trapped_3.png" id="76"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/captured_0.png" id="77"]
+[ext_resource type="Texture2D" path="res://art/hexstalker/captured_1.png" id="78"]
+
+[resource]
+animations = [
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16")
+}],
+"loop": false,
+"name": &"slash_r_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20")
+}],
+"loop": false,
+"name": &"slash_r",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22")
+}],
+"loop": false,
+"name": &"slash_l_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26")
+}],
+"loop": false,
+"name": &"slash_l",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28")
+}],
+"loop": false,
+"name": &"lunge_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32")
+}],
+"loop": false,
+"name": &"lunge",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36")
+}],
+"loop": false,
+"name": &"pulse",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40")
+}],
+"loop": false,
+"name": &"cloak",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44")
+}],
+"loop": false,
+"name": &"stagger",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46")
+}],
+"loop": false,
+"name": &"react_crest",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("47")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48")
+}],
+"loop": false,
+"name": &"react_sever",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("49")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50")
+}],
+"loop": false,
+"name": &"plating_broken",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("51")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54")
+}],
+"loop": true,
+"name": &"one_severed",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58")
+}],
+"loop": true,
+"name": &"one_severed_walk",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("59")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60")
+}],
+"loop": true,
+"name": &"both_severed",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("61")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63")
+}],
+"loop": true,
+"name": &"both_severed_walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64")
+}],
+"loop": false,
+"name": &"stump_swipe_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("65")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66")
+}],
+"loop": false,
+"name": &"stump_swipe",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("67")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72")
+}],
+"loop": false,
+"name": &"death",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76")
+}],
+"loop": true,
+"name": &"trapped",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("77")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78")
+}],
+"loop": true,
+"name": &"captured",
+"speed": 1.5
+}]

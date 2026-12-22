@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.76.0 (2026-12-22) - Hexstalker final art
+- Dennis's ChatGPT Hexstalker sheets replace the code-drawn rig: 78 frames over 23 animations (idle, walk, right sweep, left chop, rail lunge with wind-ups, crest pulse, cloak, stagger, crest/scythe/plating break reactions, idle and walk with one or both scythes lost, stump swipe, death, trapped, captured). Moves step through their frames in time with the attack; idle and walk loop.
+- Severed scythes and a broken crest shard drop to the floor as Dennis's loose-piece art.
+- Hurtboxes for the body, crest, scythes, rear plating, neural cluster and hind legs now sit where the new art draws them (normal, Alpha and Mutated). Warning marker, decloak burst and break bursts follow the regions.
+- tools/cut_hexstalker_sheets.py removes the white background, cuts the frames, evens out sheet sizes, lines frames up by the feet and writes art/hexstalker/ + hexstalker_frames.tres. The rig stays as the fallback without that folder.
+
 ## 0.75.0 (2026-12-22) - Story portraits
 - Dennis's ChatGPT portraits for the story cast (Mara Voss, Jax Mercer, Dr Sera Kade, Nyx Calder, Lucien Vale, Marshal Rhea Strake, the Listener) and the hunter replace the code-drawn stand-ins in the dialogue box. The PLACEHOLDER tag shows only for a speaker without art.
 - art/portraits/<id>.png are 240x264, cut from his 1254px masters with the same framing as his 120x132 versions, and drawn at half size with linear filtering so they stay sharp in big windows.
