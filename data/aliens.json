@@ -17,9 +17,9 @@
    "speed": 46,
    "phaseTwoAt": 0.5,
    "bodyRegion": {
-    "x": -14,
-    "y": -32,
-    "r": 28
+    "x": 0,
+    "y": -65,
+    "r": 26
    },
    "defense": 0,
    "parts": [
@@ -35,9 +35,9 @@
      ],
      "rewardTableId": "hx2_crest_break",
      "region": {
-      "x": 22,
-      "y": -80,
-      "r": 13
+      "x": 35,
+      "y": -105,
+      "r": 14
      }
     },
     {
@@ -51,8 +51,8 @@
      ],
      "rewardTableId": "hx2_scythe_r_sever",
      "region": {
-      "x": 40,
-      "y": -36,
+      "x": 31,
+      "y": -45,
       "r": 14
      }
     },
@@ -67,9 +67,9 @@
      ],
      "rewardTableId": "hx2_scythe_l_sever",
      "region": {
-      "x": 42,
-      "y": -60,
-      "r": 12
+      "x": 48,
+      "y": -58,
+      "r": 13
      }
     },
     {
@@ -81,9 +81,9 @@
      "onBreakDisableMoves": [],
      "rewardTableId": "hx2_plating_break",
      "region": {
-      "x": -38,
-      "y": -34,
-      "r": 15
+      "x": -33,
+      "y": -74,
+      "r": 20
      }
     },
     {
@@ -97,9 +97,9 @@
      "breakSlow": 0.85,
      "rewardTableId": "hx2_legs_break",
      "region": {
-      "x": -30,
-      "y": -8,
-      "r": 13
+      "x": -40,
+      "y": -25,
+      "r": 14
      }
     }
    ],
@@ -110,9 +110,9 @@
      "exposedBy": "plating",
      "zoneMult": 1.5,
      "region": {
-      "x": -36,
-      "y": -34,
-      "r": 13
+      "x": -30,
+      "y": -68,
+      "r": 14
      }
     }
    ],
@@ -1642,9 +1642,9 @@
    "speed": 50,
    "phaseTwoAt": 0.5,
    "bodyRegion": {
-    "x": -14,
-    "y": -32,
-    "r": 28
+    "x": 0,
+    "y": -65,
+    "r": 26
    },
    "defense": 15,
    "parts": [
@@ -1660,9 +1660,9 @@
      ],
      "rewardTableId": "hx2_crest_break",
      "region": {
-      "x": 22,
-      "y": -80,
-      "r": 13
+      "x": 35,
+      "y": -105,
+      "r": 14
      }
     },
     {
@@ -1676,8 +1676,8 @@
      ],
      "rewardTableId": "hx2_scythe_r_sever",
      "region": {
-      "x": 40,
-      "y": -36,
+      "x": 31,
+      "y": -45,
       "r": 14
      }
     },
@@ -1692,9 +1692,9 @@
      ],
      "rewardTableId": "hx2_scythe_l_sever",
      "region": {
-      "x": 42,
-      "y": -60,
-      "r": 12
+      "x": 48,
+      "y": -58,
+      "r": 13
      }
     },
     {
@@ -1706,9 +1706,9 @@
      "onBreakDisableMoves": [],
      "rewardTableId": "hx2_plating_break",
      "region": {
-      "x": -38,
-      "y": -34,
-      "r": 15
+      "x": -33,
+      "y": -74,
+      "r": 20
      }
     },
     {
@@ -1722,9 +1722,9 @@
      "breakSlow": 0.85,
      "rewardTableId": "hx2_legs_break",
      "region": {
-      "x": -30,
-      "y": -8,
-      "r": 13
+      "x": -40,
+      "y": -25,
+      "r": 14
      }
     }
    ],
@@ -1735,9 +1735,9 @@
      "exposedBy": "plating",
      "zoneMult": 1.5,
      "region": {
-      "x": -36,
-      "y": -34,
-      "r": 13
+      "x": -30,
+      "y": -68,
+      "r": 14
      }
     }
    ],
@@ -2004,9 +2004,9 @@
    "speed": 46,
    "phaseTwoAt": 0.5,
    "bodyRegion": {
-    "x": -14,
-    "y": -32,
-    "r": 28
+    "x": 0,
+    "y": -65,
+    "r": 26
    },
    "defense": 15,
    "parts": [
@@ -2022,9 +2022,9 @@
      ],
      "rewardTableId": "hx2_crest_break",
      "region": {
-      "x": 22,
-      "y": -80,
-      "r": 13
+      "x": 35,
+      "y": -105,
+      "r": 14
      }
     },
     {
@@ -2038,8 +2038,8 @@
      ],
      "rewardTableId": "hx2_scythe_r_sever",
      "region": {
-      "x": 40,
-      "y": -36,
+      "x": 31,
+      "y": -45,
       "r": 14
      }
     },
@@ -2054,9 +2054,9 @@
      ],
      "rewardTableId": "hx2_scythe_l_sever",
      "region": {
-      "x": 42,
-      "y": -60,
-      "r": 12
+      "x": 48,
+      "y": -58,
+      "r": 13
      }
     },
     {
@@ -2070,9 +2070,9 @@
      ],
      "rewardTableId": "hx2_plating_break",
      "region": {
-      "x": -38,
-      "y": -34,
-      "r": 15
+      "x": -33,
+      "y": -74,
+      "r": 20
      }
     },
     {
@@ -2086,9 +2086,9 @@
      "breakSlow": 0.85,
      "rewardTableId": "hx2_legs_break",
      "region": {
-      "x": -30,
-      "y": -8,
-      "r": 13
+      "x": -40,
+      "y": -25,
+      "r": 14
      }
     }
    ],
@@ -2099,9 +2099,9 @@
      "exposedBy": "plating",
      "zoneMult": 1.5,
      "region": {
-      "x": -36,
-      "y": -34,
-      "r": 13
+      "x": -30,
+      "y": -68,
+      "r": 14
      }
     }
    ],
