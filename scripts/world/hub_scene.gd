@@ -27,6 +27,8 @@ var ui_root: Control
 var info: Label
 var prompt_label: Label
 var hint_label: Label
+var goal_panel: NeonPanel
+var goal_label: Label
 var near := ""
 var panel: Overlay
 var npcs: Array = []
@@ -87,6 +89,13 @@ func _ready() -> void:
 	p.add_child(UI.place(UI.label("NEXUS DISTRICT // HUNTER GUILD", 9, Pal.AMBER, true), 14, 12))
 	info = UI.label("", 22)
 	p.add_child(UI.place(info, 14, 30))
+	# Next goal: the story's next step, always on screen in the hub (v0.71.1).
+	goal_panel = UI.panel(10, 106, 330, 62, Pal.LIME, 0.85)
+	goal_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_root.add_child(goal_panel)
+	goal_panel.add_child(UI.place(UI.label("NEXT GOAL", 8, Pal.LIME, true), 14, 9))
+	goal_label = UI.para("", 304, 17)
+	goal_panel.add_child(UI.place(goal_label, 14, 20))
 	hint_label = UI.label(_hint_text(), 18, Pal.MUTED, false, 4)
 	hint_label.size = Vector2(370, 20)
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -238,6 +247,8 @@ func _process(dt: float) -> void:
 	else:
 		camera.position = camera.position.lerp(Iso.drawn_flat(world, hunter) + Vector2(0, -12), Iso.follow(0.12, dt))
 	var st: Dictionary = Game.save
+	goal_label.text = Story.objective_line(st)
+	goal_panel.size.y = 28.0 + goal_label.get_line_height() * maxf(1.0, goal_label.get_line_count())
 	info.text = "CREDITS %d   MEDGELS %d\nHR %d   %d HRXP" % [int(st["credits"]), int(st["inventory"].get("medgel", 0)), int(st["progression"]["hunterRank"]), int(st["progression"]["hrXp"])]
 
 func _unhandled_input(e: InputEvent) -> void:

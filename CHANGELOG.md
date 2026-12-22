@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.72.0 (2026-12-22) - Unlock hints, next goal, first-hour polish
+- Contract board: open contracts are listed first, then locked ones, then finished story missions. A locked contract shows TO UNLOCK with exactly what is missing (clear a contract, finish a story chapter or step, Hunter Rank, species research level), in place of the drop odds (Hunt.lock_reasons / Hunt.flag_text).
+- Next goal: the story's next step is always on screen in the hub (a panel under the credits) and on the board under Hunter Rank (when no promotion is waiting).
+- Results: reward rows worth only items no longer show "+0 cr".
+- Board detail: more room under the bonuses line so the next heading doesn't touch it. Dev tour: also screenshots a locked contract (04b-board-locked).
+
 ## 0.71.0 (2026-12-22) - Easier-to-read fights
 - Aliens stand out: every rig piece gets a glowing rim and glowing seams in the species' own colour (shaders/alien_glow.gdshader; aliens.json "glow" per species, variants use their aura). It pulses slowly, and faster and brighter when the alien is enraged; off while cloaked.
 - Clear part hits: the part you strike lights up (a bright ring and glow), and glowing cracks spread across it as its durability drops (scripts/fx/part_mark.gd, on each part's hurtbox, so it works for all 18 species). Cracks vanish when the part breaks.
