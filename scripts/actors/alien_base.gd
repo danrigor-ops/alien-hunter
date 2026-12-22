@@ -122,6 +122,7 @@ func setup(d: Dictionary, w: TileWorld, fx_parent: Node, seed_rng: Rng.Mulberry3
 	for z in d.get("weakZones", []):
 		_add_hurtbox(z["id"], z["region"], Color(Pal.MAGENTA, 0.9))
 	_add_hurtbox("body", d["bodyRegion"], Color(1, 1, 1, 0.9))
+	apply_glow()
 	tele = TeleDraw.new()
 	tele.width_mul = clampf(sqrt(S) * 1.15, 1.0, 2.6)
 	tele.fill_mul = clampf(0.8 + S * 0.25, 1.0, 1.8)
@@ -156,6 +157,46 @@ func _add_hurtbox(id: String, r: Dictionary, col: Color) -> void:
 	hb.name = "Hurtbox_%s" % id
 	rig.add_child(hb)
 	hurtboxes.append(hb)
+	if state["parts"].has(id):
+		var pm := PartMark.new(hb.radius, glow_color().lightened(0.2), hash(str(def["id"]) + id))
+		pm.name = "Mark"
+		hb.add_child(pm)
+		part_marks[id] = pm
+
+# ---------- species glow (v0.71) ----------
+const GLOW_SHADER := preload("res://shaders/alien_glow.gdshader")
+var glow_mat: ShaderMaterial
+var part_marks := {}
+
+## The species colour: a variant's aura, else the species' "glow" in aliens.json.
+func glow_color() -> Color:
+	var look: Dictionary = def.get("look", {})
+	if look.has("aura"):
+		return Color(look["aura"])
+	if def.has("glow"):
+		return Color(def["glow"])
+	var base: Dictionary = Content.aliens.get(Content.species_key(def), {})
+	return Color(base.get("glow", "#b46bff"))
+
+## Puts the neon glow material on every sprite of the rig (call again after adding sprites).
+func apply_glow() -> void:
+	if glow_mat == null:
+		glow_mat = ShaderMaterial.new()
+		glow_mat.shader = GLOW_SHADER
+		glow_mat.set_shader_parameter("glow_color", glow_color())
+	var stack: Array = [rig]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if (n is Sprite2D or n is AnimatedSprite2D) and n.material == null:
+			(n as CanvasItem).material = glow_mat
+		stack.append_array(n.get_children())
+
+func _update_glow() -> void:
+	if glow_mat == null:
+		return
+	var on := not cloaked and ai != "dead" and ai != "captured" and not parked
+	glow_mat.set_shader_parameter("intensity", (1.35 if enraged else 1.0) * rig.modulate.a if on else 0.0)
+	glow_mat.set_shader_parameter("pulse_speed", 3.2 if enraged else 1.6)
 
 # ---------- species hooks ----------
 func build_sprites() -> void: pass
@@ -277,6 +318,11 @@ func receive_hit(swing_id: int, region: Dictionary, base: float, part_mult: floa
 		return {"mainDamage": on_extra_hit(region, base), "partDamage": 0, "killed": false, "brokePart": ""}
 	var out := AlienState.apply_hit(def, state, region["id"], base * damage_scale(), part_mult)
 	flash_ms = 60
+	var pm: PartMark = part_marks.get(region["id"])
+	if pm != null:
+		var ps: Dictionary = state["parts"][region["id"]]
+		pm.visible = not ps["broken"]
+		pm.hit(1.0 - float(ps["hp"]) / float(ps["maxHp"]))
 	if out["brokePart"] != "":
 		_break_part(out["brokePart"])
 	_after_damage(out["killed"])
@@ -327,10 +373,13 @@ func face_to(dx: float) -> void:
 
 func _break_part(id: String) -> void:
 	Sfx.play("partBreak")
+	if part_marks.has(id):
+		part_marks[id].visible = false
 	Shake.add(3.4, 0.22)
 	for m in AlienState.part_def(def, id).get("onBreakDisableMoves", []):
 		disabled_moves[m] = true
 	show_part_broken(id)
+	apply_glow()  # broken-part art may add sprites
 	var pd := AlienState.part_def(def, id)
 	power["speed"] = float(power["speed"]) * float(pd.get("breakSlow", 1.0))
 	if ai != "retreat" and ai != "rest" and ai != "trapped":
@@ -687,6 +736,7 @@ func step(dt: float, h: Hunter, defense: int, hurt_cb: Callable) -> void:
 	_apply_flash()
 
 func _apply_flash() -> void:
+	_update_glow()
 	if ai == "dead" or ai == "captured":
 		return
 	var a := rig.modulate.a

@@ -174,6 +174,7 @@ func _npc_body(body: String, head: String, at: Dictionary) -> Node2D:
 	s.speed_scale = 0.6
 	var n := Node2D.new()
 	n.position = Vector2(float(at["x"]), float(at["y"]))
+	n.scale = Vector2.ONE * HunterVisual.PLACEHOLDER_SCALE  # same size as the hunter (v0.71)
 	n.add_child(s)
 	world.entities.add_child(n)
 	return n

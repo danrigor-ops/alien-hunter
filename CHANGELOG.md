@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.71.0 (2026-12-22) - Easier-to-read fights
+- Aliens stand out: every rig piece gets a glowing rim and glowing seams in the species' own colour (shaders/alien_glow.gdshader; aliens.json "glow" per species, variants use their aura). It pulses slowly, and faster and brighter when the alien is enraged; off while cloaked.
+- Clear part hits: the part you strike lights up (a bright ring and glow), and glowing cracks spread across it as its durability drops (scripts/fx/part_mark.gd, on each part's hurtbox, so it works for all 18 species). Cracks vanish when the part breaks.
+- Bigger hunter: the placeholder hunter (and the hub cast) is drawn 1.3x larger with a light outline (shaders/outline.gdshader). Visual only: collision, reach and hit spots are unchanged.
+- Fight zoom: the camera eases in 15% while a revealed target is close and back out when the fight moves away (off with Reduce Motion). The apex phase push now stacks on top of it.
+
 ## 0.70.0 (2026-12-22) - Wet streets, pop-ups at the edges, real sound effects
 - World look: floors are calmer (the placeholder floor lost its tile seams; puddle tiles are soft wet patches instead of stamped ovals), and a wet-street shader (shaders/wet_ground.gdshader) adds large darker, glossier wet patches with a slow sheen that break up the tile repeat (sheen off with Fewer Flashes). Glowing props and neon wall faces reflect in the wet ground as shimmering streaks (Mood.Reflection). The hub gets four plaza lamps, two more neon signs, a vending machine and two planters. tools/calm_tiles.py redraws the floor tiles.
 - Pop-ups: event banners (TARGET SIGHTED, ENRAGED, FREE ROAM...) are smaller and sit under the target bar instead of over the fight; tips moved to a compact box at the bottom left; achievement and item toasts slide in at the bottom right instead of covering the objective and the Forge text.

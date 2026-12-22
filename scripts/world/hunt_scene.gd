@@ -186,7 +186,8 @@ func _ready() -> void:
 	camera = Camera2D.new()
 	# Pull the camera back for bigger aliens so the whole body and its telegraphs stay on screen.
 	var z := ZOOM / (1.0 + (max_s - 1.0) * 0.55)
-	camera.zoom = Vector2(z, z)
+	base_zoom = Vector2(z, z)
+	camera.zoom = base_zoom
 	add_child(camera)
 	_load_area(start_area)
 	camera.make_current()
@@ -732,6 +733,7 @@ func _process(dt: float) -> void:
 		Iso.fade_occluders(world, hunter)
 	camera.position = camera.position.lerp(target, Iso.follow(0.1, dt))
 	camera.offset = Shake.offset(dt)
+	_update_fight_zoom(dt)
 	for q in quarries:
 		q["a"].set_debug(Game.options["showHitboxes"] and not q["a"].parked)
 	debug_draw.queue_redraw()
@@ -916,6 +918,24 @@ func _play_cinematic(id: String) -> void:
 		cinematic_open = false)
 	hud.root.add_child(d)
 
+## v0.71: the camera eases in a little while a revealed target is close, so the hunter and the part
+## being hit read better, and back out when the fight moves away. The apex push multiplies on top.
+const FIGHT_ZOOM := 1.15
+const FIGHT_ZOOM_RANGE := 260.0
+var fight_zoom := 1.0
+var push_zoom := 1.0
+var base_zoom := Vector2.ONE
+
+func _update_fight_zoom(dt: float) -> void:
+	var want := 1.0
+	if not Game.options.get("reduceMotion", false):
+		for q in quarries:
+			var a: AlienBase = q["a"]
+			if a.alive and a.revealed and not a.parked and a.position.distance_to(hunter.position) < FIGHT_ZOOM_RANGE * sqrt(a.S):
+				want = FIGHT_ZOOM
+	fight_zoom += (want - fight_zoom) * (1.0 - exp(-dt * 1.8))
+	camera.zoom = base_zoom * fight_zoom * push_zoom
+
 ## Apex phase change: the camera leans toward the boss and pushes in, holds, then eases back.
 func _phase_push(a: AlienBase) -> void:
 	Shake.add(3.5, 0.5)
@@ -923,12 +943,11 @@ func _phase_push(a: AlienBase) -> void:
 	_flash(Pal.MAGENTA, 0.35)
 	if Game.options.get("reduceMotion", false) or Dev.active:
 		return
-	var z0 := camera.zoom
 	phase_lean = (a.position + Vector2(0, -a.footprint().y * 0.5) - hunter.position) * 0.45
 	var tw := create_tween()
-	tw.tween_property(camera, "zoom", z0 * 1.22, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "push_zoom", 1.22, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tw.tween_interval(0.9)
-	tw.tween_property(camera, "zoom", z0, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(self, "push_zoom", 1.0, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.parallel().tween_property(self, "phase_lean", Vector2.ZERO, 0.7)
 
 func _flash(c: Color, secs: float) -> void:
