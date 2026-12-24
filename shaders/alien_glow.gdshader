@@ -8,10 +8,9 @@ uniform vec4 glow_color : source_color = vec4(0.7, 0.4, 1.0, 1.0);
 uniform float intensity = 1.0;
 uniform float pulse_speed = 1.6;
 
-float a_at(sampler2D tex, vec2 uv) {
-	if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) return 0.0;
-	return texture(tex, uv).a;
-}
+// Alpha at uv, 0 outside the texture. A macro, not a function: passing TEXTURE to a function
+// trips a Godot shader-compiler error (custom_samplers).
+#define A_AT(uv) ((uv).x < 0.0 || (uv).y < 0.0 || (uv).x > 1.0 || (uv).y > 1.0 ? 0.0 : texture(TEXTURE, (uv)).a)
 
 void fragment() {
 	vec4 c = COLOR;  // Godot 4: vertex colour x texture
@@ -19,13 +18,13 @@ void fragment() {
 	float pulse = 0.75 + 0.25 * sin(TIME * pulse_speed);
 	float k = intensity * pulse;
 	float a = texture(TEXTURE, UV).a;
-	float n = min(min(a_at(TEXTURE, UV + vec2(px.x, 0.0)), a_at(TEXTURE, UV - vec2(px.x, 0.0))),
-		min(a_at(TEXTURE, UV + vec2(0.0, px.y)), a_at(TEXTURE, UV - vec2(0.0, px.y))));
+	float n = min(min(A_AT(UV + vec2(px.x, 0.0)), A_AT(UV - vec2(px.x, 0.0))),
+		min(A_AT(UV + vec2(0.0, px.y)), A_AT(UV - vec2(0.0, px.y))));
 	if (a > 0.5) {
 		// Rim: an opaque pixel next to a transparent one, plus a softer second ring one pixel in.
 		float rim = step(n, 0.5);
-		float n2 = min(min(a_at(TEXTURE, UV + vec2(px.x * 2.0, 0.0)), a_at(TEXTURE, UV - vec2(px.x * 2.0, 0.0))),
-			min(a_at(TEXTURE, UV + vec2(0.0, px.y * 2.0)), a_at(TEXTURE, UV - vec2(0.0, px.y * 2.0))));
+		float n2 = min(min(A_AT(UV + vec2(px.x * 2.0, 0.0)), A_AT(UV - vec2(px.x * 2.0, 0.0))),
+			min(A_AT(UV + vec2(0.0, px.y * 2.0)), A_AT(UV - vec2(0.0, px.y * 2.0))));
 		float rim2 = step(n2, 0.5) * (1.0 - rim);
 		// Seams: noticeably darker than the pixels around it.
 		vec3 t = texture(TEXTURE, UV).rgb;
