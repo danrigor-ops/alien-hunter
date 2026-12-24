@@ -111,7 +111,8 @@ func set_looks(l: Dictionary, cls: String, gear := {}) -> void:
 			lay.centered = true
 			lay.offset = Vector2(0, top + h / 2.0)
 			lay.scale = Vector2.ONE * float(cfg["scale"])
-			lay.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if iso_art else CanvasItem.TEXTURE_FILTER_PARENT_NODE
+			# Final art frames are stored at 2x and drawn at half size: smooth filtering keeps them clean.
+			lay.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			lay.visible = true
 			var m := ShaderMaterial.new()
 			m.shader = BAND_SHADER
@@ -277,7 +278,13 @@ func refresh(h: Hunter) -> void:
 	else:
 		var d2 := "side" if logical == "down" else dir
 		if final_art:
-			# Pixel-style art (tools/draw_hunter_px.py): ranged classes use the aim motion, and after a
+			# v0.78 art (tools/cut_hunter_sheets.py): each weapon class has its own attack with the
+			# weapon drawn in hand (<class>_windup_<dir>, <class>_<dir>).
+			if logical.begins_with("attack"):
+				var cm := cls_id + ("_windup" if logical == "attack_windup" else "")
+				if body.sprite_frames.has_animation("%s_%s" % [cm, d2]):
+					logical = cm
+			# Older pixel-style art (tools/draw_hunter_px.py): ranged classes use the aim motion, and after a
 			# while standing still the hunter plays an idle break (weapon twirl) once.
 			if logical.begins_with("attack") and str(h.cls.get("swing", "")) == "shot":
 				var m2 := "aim_windup" if logical == "attack_windup" else "aim"
@@ -299,12 +306,17 @@ func refresh(h: Hunter) -> void:
 		if final_art and lay != body and lay.animation == body.animation:
 			lay.set_frame_and_progress(body.frame, body.frame_progress)
 	_update_weapon(h, dir)
-	if chibi:
+	if chibi or weapon_in_art():
 		weapon.visible = false
 		offhand.visible = false
 	# The sword is part of the art during an art slash: hide the code-drawn one.
 	_apply_grip()
 	trail.queue_redraw()
+
+## True when the final art draws the equipped class's weapon itself: the code-drawn weapon is then
+## hidden, and outside attacks the weapon counts as stowed.
+func weapon_in_art() -> bool:
+	return final_art and body.sprite_frames.has_animation("%s_side" % cls_id)
 
 var _idle_since := -1
 const IDLE_BREAK_MS := 6000
