@@ -4,9 +4,21 @@ extends AlienBase
 ## bites, rakes, leaps onto a marked landing circle, fires a quill volley, and when enraged
 ## vanishes into shadow to pounce from behind and calls its Riftling pack.
 ## New in the port: a barbed tail it sweeps at a hunter standing behind it, severable.
-## Placeholder look: the code-drawn rig from the Phaser build plus a drawn tail. Distances in this
-## file are for a size-1 Rifthound and multiply by S.
+## Placeholder look: the code-drawn rig from the Phaser build plus a drawn tail. Final art (v0.77,
+## Dennis's ChatGPT sheets cut by tools/cut_rifthound_sheets.py): a SpriteFrames at FINAL_FRAMES;
+## the rig hides and the frames play instead, with separate idle/walk sets once the tail or the
+## quills are gone. aliens.json regions match that art. Distances in this file are for a size-1
+## Rifthound and multiply by S.
 
+const FINAL_FRAMES := "res://art/rifthound/rifthound_frames.tres"
+const FINAL_DIR := "res://art/rifthound/"
+## Final frames: canvas size and the feet point inside it, and frame pixels to rig units.
+const FRAME_CANVAS := Vector2(500, 400)
+const FRAME_FEET := Vector2(250, 388)
+const FRAME_SCALE := 0.25
+## Riftling pup frames: feet point inside their canvas and their scale (times ps).
+const PUP_FEET := Vector2(80, 112)
+const PUP_SCALE := 0.33
 const BODY_ORIGIN := Vector2(36, 42)
 const HEAD_AT := Vector2(22, -18)
 const QUILLS_AT := Vector2(-6, -30)
@@ -38,6 +50,9 @@ var chained := false
 var chaining := false
 var tail_swing := 0.0
 var life_ms := 0.0
+var frames: AnimatedSprite2D
+var react_name := ""
+var react_ms := 0.0
 
 func _init() -> void:
 	reveal_dist = 80
@@ -62,6 +77,21 @@ func build_sprites() -> void:
 	haunch = _img("rf-haunch", HAUNCH_AT)
 	quills_img = _img("rf-quills", QUILLS_AT)
 	head = _img("rf-head", HEAD_AT)
+	if ResourceLoader.exists(FINAL_FRAMES):
+		frames = AnimatedSprite2D.new()
+		frames.sprite_frames = load(FINAL_FRAMES)
+		frames.scale = Vector2.ONE * FRAME_SCALE
+		frames.offset = FRAME_CANVAS / 2 - FRAME_FEET
+		# ChatGPT art is painted, not 1:1 pixels: smooth scaling reads better than nearest.
+		frames.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		rig.add_child(frames)
+		for n in [tail, tail_barbs, body_img, haunch, quills_img, head]:
+			n.visible = false
+
+## A final-art texture next to the frames, or null without final art.
+func _final_tex(key: String) -> Texture2D:
+	var path := FINAL_DIR + key + ".png"
+	return load(path) if frames and ResourceLoader.exists(path) else null
 
 func _img(key: String, at: Vector2) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -211,9 +241,12 @@ func on_active_start(mv: Dictionary, h: Hunter) -> void:
 		for d in _quill_fan():
 			var a: float = aim + d
 			var img := Sprite2D.new()
-			img.texture = Art.tex("rf-quill")
+			var qt := _final_tex("rf-quill-final")
+			img.texture = qt if qt else Art.tex("rf-quill")
 			img.rotation = a
-			img.scale = Vector2.ONE * ps
+			img.scale = Vector2.ONE * ps * (0.3 if qt else 1.0)
+			if qt:
+				img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			fx_layer.add_child(img)
 			quills.append({"img": img, "p": position, "v": Vector2(cos(a), sin(a)) * QUILL_SPEED * ps, "life": 1100.0 * ps})
 	if id == "ambush":
@@ -298,6 +331,11 @@ func tick(ms: float, h: Hunter) -> void:
 	life_ms += ms
 	ambush_cd = maxf(0, ambush_cd - ms)
 	_update_pups(ms, h)
+	if frames:
+		if ai == "trapped" or ai == "captured":
+			_frames_show(ai, -1)
+		elif not alive:
+			_frames_show("death", -1)
 	if ai != "active" or move.get("id", "") != "pounce":
 		lift = 0
 	var dt := ms / 1000.0
@@ -320,6 +358,7 @@ func tick(ms: float, h: Hunter) -> void:
 # ---------- pack ----------
 ## Calls the pack in from either side of the hunter when it enrages.
 func on_enraged() -> void:
+	_react("howl", 900)
 	if not def.has("pack"):
 		return
 	var pack: Dictionary = def["pack"]
@@ -345,6 +384,10 @@ func on_enraged() -> void:
 		img.centered = false
 		img.offset = Vector2(-15, -20)
 		img.scale = Vector2.ONE * ps
+		if _final_tex("pup_run_0"):
+			img.offset = -PUP_FEET
+			img.scale = Vector2.ONE * ps * PUP_SCALE
+			img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		var node := Node2D.new()
 		node.position = p
 		node.add_child(sh)
@@ -374,12 +417,33 @@ func on_extra_hit(region: Dictionary, base: float) -> int:
 	if p["hp"] <= 0:
 		Sfx.play("break")
 		FX.burst(fx_layer, p["p"] + Vector2(0, -8 * ps), Pal.LIME, 14, 110)
+		_pup_down(p)
 		_remove_pup(p)
 	elif p["state"] != "bite":
 		# Knocked out of its wind-up.
 		p["state"] = "rest"
 		p["ms"] = 0.0
 	return dealt
+
+## A beaten Riftling tumbles over and fades out (final art only).
+func _pup_down(p: Dictionary) -> void:
+	if _final_tex("pup_down_0") == null:
+		return
+	var s := Sprite2D.new()
+	s.texture = _final_tex("pup_down_0")
+	s.centered = false
+	s.offset = -PUP_FEET
+	s.scale = p["img"].scale
+	s.flip_h = p["img"].flip_h
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	s.position = p["p"]
+	world.entities.add_child(s)
+	var tw := s.create_tween()
+	tw.tween_interval(0.15)
+	tw.tween_callback(func(): s.texture = _final_tex("pup_down_1"))
+	tw.tween_interval(0.5)
+	tw.tween_property(s, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(s.queue_free)
 
 func _remove_pup(p: Dictionary) -> void:
 	p["node"].queue_free()
@@ -437,7 +501,17 @@ func _update_pups(ms: float, h: Hunter) -> void:
 		p["p"] = Vector2(clampf(p["p"].x, 10, sz.x - 10), clampf(p["p"].y, 40, sz.y - 10))
 		p["node"].position = p["p"]
 		p["img"].flip_h = d.x < 0
-		p["img"].texture = Art.tex("rf-pup-%d" % (int(p["walk"] / 120) % 2 if p["state"] == "run" else 0))
+		if _final_tex("pup_run_0"):
+			var key := "pup_run_%d" % (int(p["walk"] / 90) % 4)
+			if p["state"] == "wind":
+				key = "pup_bite_0"
+			elif p["state"] == "bite":
+				key = "pup_bite_1"
+			elif p["state"] == "rest":
+				key = "pup_run_0"
+			p["img"].texture = _final_tex(key)
+		else:
+			p["img"].texture = Art.tex("rf-pup-%d" % (int(p["walk"] / 120) % 2 if p["state"] == "run" else 0))
 		p["img"].modulate = Color(4, 4, 4) if p["flash"] > 0 else Color.WHITE
 
 func show_part_broken(id: String) -> void:
@@ -445,14 +519,44 @@ func show_part_broken(id: String) -> void:
 	var at := position + Vector2(float(r["x"]) * facing, float(r["y"])) * S
 	FX.burst(fx_layer, at, Pal.LIME, 18, 130)
 	match id:
-		"jaw": _swap(head, "rf-head-broken")
-		"quills": _swap(quills_img, "rf-quills-broken")
+		"jaw":
+			_swap(head, "rf-head-broken")
+			_react("react_jaw")
+		"quills":
+			_swap(quills_img, "rf-quills-broken")
+			if frames:
+				_drop_piece("rf-quill-shards", at, 0.6)
+			_react("react_quills")
 		"haunches":
 			_swap(haunch, "rf-haunch-broken")
 			Shake.add(4.0, 0.4)
+			_react("react_haunch")
 		"tail":
 			_shape_tail(true)
-			_drop_tail(at)
+			if frames:
+				_drop_piece("rf-tail-severed", at, 0.75)
+			else:
+				_drop_tail(at)
+			_react("react_tail")
+
+func _react(name: String, ms := 650.0) -> void:
+	react_name = name
+	react_ms = ms
+
+## A broken piece of the final art flies off and stays on the floor.
+func _drop_piece(key: String, at: Vector2, k: float) -> void:
+	var s := Sprite2D.new()
+	s.texture = _final_tex(key)
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	s.scale = Vector2(S, S) * FRAME_SCALE * k
+	s.position = at
+	s.flip_h = facing < 0
+	world.entities.add_child(s)
+	var drop := Vector2(at.x - 24 * S * facing, position.y + 6 * S)
+	var tw := s.create_tween().set_parallel(true)
+	tw.tween_property(s, "position:x", drop.x, 0.5)
+	tw.tween_property(s, "position:y", drop.y, 0.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(s, "rotation", -TAU * facing, 0.5)
 
 ## The severed tail flips off and stays on the floor.
 func _drop_tail(at: Vector2) -> void:
@@ -475,7 +579,7 @@ func _drop_tail(at: Vector2) -> void:
 	tw.tween_property(piece, "position:y", drop.y, 0.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	tw.tween_property(piece, "rotation", -TAU * facing, 0.5)
 
-func animate(walking: bool, _ms: float) -> void:
+func animate(walking: bool, ms: float) -> void:
 	var f: int = [0, 1, 0, 2][int(walk_ms / 110) % 4] if walking else 0
 	_swap(body_img, "rf-body-%s%d" % ["rage-" if enraged else "", f])
 	if not state["parts"]["jaw"]["broken"]:
@@ -487,6 +591,10 @@ func animate(walking: bool, _ms: float) -> void:
 		if absf(sway - tail_swing) > 0.04:
 			tail_swing = sway
 			_shape_tail(false)
+	if react_ms > 0:
+		react_ms -= ms
+	if frames:
+		_frames_animate(walking)
 
 func on_park() -> void:
 	for q in quills:
@@ -500,6 +608,54 @@ func on_park() -> void:
 
 func on_death() -> void:
 	head.rotation = 0.3
+	if frames:
+		frames.rotation = 0
+		frames.position = Vector2.ZERO
+		_frames_show("death", -1)
+
+# ---------- final art (SpriteFrames) ----------
+func _broken(id: String) -> bool:
+	return state["parts"].has(id) and state["parts"][id]["broken"]
+
+func _frames_animate(walking: bool) -> void:
+	# A broken haunch makes it limp: a dip and tilt on every other step.
+	var limp := walking and _broken("haunches") and alive
+	var step := absf(sin(walk_ms / 150.0))
+	frames.position = Vector2(0, step * 3.0) if limp else Vector2.ZERO
+	frames.rotation = step * 0.05 if limp else 0.0
+	if not alive or ai == "trapped" or ai == "captured":
+		return
+	if react_ms > 0:
+		_frames_show(react_name, -1)
+		return
+	if not move.is_empty() and (ai == "telegraph" or ai == "active") and move["id"] != "ambush":
+		var tele_phase := ai == "telegraph"
+		var k := minf(0.999, ai_ms / maxf(1.0, float(move["telegraphMs"] if tele_phase else move["activeMs"])))
+		var names := {"bite": "bite", "claw": "claw", "pounce": "pounce", "quillVolley": "quill", "tailSweep": "tail"}
+		var n: String = names.get(move["id"], "idle")
+		_frames_show(n + "_windup" if tele_phase else n, k)
+		return
+	if ai == "stagger":
+		_frames_show("stagger", -1)
+		return
+	var look := "both_lost" if _broken("tail") and _broken("quills") else ("tail_lost" if _broken("tail") else ("quills_lost" if _broken("quills") else ""))
+	if look == "":
+		_frames_show("walk" if walking else "idle", -1)
+	else:
+		_frames_show(look + "_walk" if walking else look, -1)
+
+## Plays a named animation; with progress >= 0 the frame follows the move's timing instead.
+func _frames_show(name: String, progress: float) -> void:
+	var sf := frames.sprite_frames
+	if not sf.has_animation(name):
+		name = "idle"
+	if frames.animation != StringName(name):
+		frames.play(name)
+	if progress >= 0:
+		frames.pause()
+		frames.frame = mini(sf.get_frame_count(name) - 1, int(progress * sf.get_frame_count(name)))
+	elif not frames.is_playing() and sf.get_animation_loop(name):
+		frames.play(name)
 
 func _exit_tree() -> void:
 	super._exit_tree()
