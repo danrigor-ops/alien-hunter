@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797960703|10064742';
+const CACHE_VERSION = '1798100657|10718271';
 /** @type {string} */
 const CACHE_PREFIX = 'Alien Hunter: Ne-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
