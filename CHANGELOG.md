@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.78.0 (2026-12-24) - Hunter final art
+- Dennis's Gemini hunter sheets replace the placeholder hunter: 172 frames over 46 animations, front, back and side (mirrored for left): idle, walk, dodge roll, hurt, heal with a stim, knocked down, and an attack for each of the 7 weapon classes with the weapon drawn in the hunter's hands (wind-up, then strike timed to the hit).
+- The code-drawn floating weapon is hidden while this art is in; outside attacks the weapon is stowed. Slash arcs, shots and skill effects are still drawn by the game.
+- tools/cut_hunter_sheets.py keys out the magenta background, removes magenta spill from the edges, cuts each row into frames and lines them up by the feet. It writes art/hunter/base/ + hunter_frames.tres and art/hunter/layers.json. The placeholder hunter stays as the fallback without that folder. Hub NPCs still use the placeholders.
+
 ## 0.77.0 (2026-12-24) - Rifthound final art
 - Dennis's ChatGPT Rifthound sheets replace the code-drawn rig: 94 frames over 27 animations (idle, walk, snap bite, claw rake, pounce, quill volley and tail sweep with wind-ups, enrage howl, stagger, jaw/quills/haunch/tail break reactions, death, trapped, captured).
 - Broken parts stay visible: separate idle and walk sets once the tail is cut, the quills break, or both. A broken haunch makes it limp.

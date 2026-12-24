@@ -1,4 +1,13 @@
-# Hunter art (SpriteCook)
+# Hunter art
+
+## v0.78: Dennis's Gemini sheets
+`python3 tools/cut_hunter_sheets.py <folder with 02-idle.png ... 14-attack-bio-caster.png>` rebuilds
+`base/` and `layers.json` from the sheets (flat magenta background, rows FRONT/BACK/SIDE). Each weapon
+class has its own attack with the weapon in hand: `<class>_windup_<dir>` and `<class>_<dir>`
+(e.g. `mono_blade_windup_side`); the code-drawn weapon is hidden while these exist.
+Armor sets (one full redraw per set, same frames) would go in `gear/<set>/` the same way.
+
+## Older notes (SpriteCook)
 
 The hunter is drawn in three layers: helmet, upper body and lower body. Each layer uses the art of the
 piece equipped in that slot, so mixed sets look mixed (Monster Hunter style).
