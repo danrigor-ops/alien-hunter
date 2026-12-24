@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.77.0 (2026-12-24) - Rifthound final art
+- Dennis's ChatGPT Rifthound sheets replace the code-drawn rig: 94 frames over 27 animations (idle, walk, snap bite, claw rake, pounce, quill volley and tail sweep with wind-ups, enrage howl, stagger, jaw/quills/haunch/tail break reactions, death, trapped, captured).
+- Broken parts stay visible: separate idle and walk sets once the tail is cut, the quills break, or both. A broken haunch makes it limp.
+- Riftling pups use Dennis's run, bite and knocked-down frames; quills fly as his quill art; the severed tail and snapped quills drop to the floor.
+- Hurtboxes for the body, jaw, quills, haunches and tail now sit where the new art draws them (normal and Alpha).
+- tools/cut_rifthound_sheets.py cuts the sheets into art/rifthound/ + rifthound_frames.tres (same method as the Hexstalker cutter). The rig stays as the fallback without that folder.
+
 ## 0.76.0 (2026-12-22) - Hexstalker final art
 - Dennis's ChatGPT Hexstalker sheets replace the code-drawn rig: 78 frames over 23 animations (idle, walk, right sweep, left chop, rail lunge with wind-ups, crest pulse, cloak, stagger, crest/scythe/plating break reactions, idle and walk with one or both scythes lost, stump swipe, death, trapped, captured). Moves step through their frames in time with the attack; idle and walk loop.
 - Severed scythes and a broken crest shard drop to the floor as Dennis's loose-piece art.
